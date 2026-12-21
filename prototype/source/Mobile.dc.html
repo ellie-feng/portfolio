@@ -320,7 +320,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <!-- the tray: a real plane in perspective, so the disc lies flat in it -->
 <div aria-hidden="true" class="tray" style="position:absolute;z-index:6;left:170px;top:28px;width:240px;height:44px;transform:translateY({{trayY}}) scaleY({{trayS}});transform-origin:top center;opacity:{{trayOp}}">
 <div style="position:absolute;left:0;top:0;width:240px;height:1px;perspective:1300px;perspective-origin:50% 0">
-<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-80deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
+<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-60deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
 <span style="position:absolute;left:42px;top:7px;width:156px;height:156px;border-radius:50%;background:#0B0B0C;box-shadow:inset 0 0 0 2px #333"></span>
 <sc-if value="{{trayU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/557b4604daaa84daa6ad7dfcf3c15d5b" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
 <sc-if value="{{trayB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/61eea6e851c973acdac3f6433c9c9f94" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
@@ -381,11 +381,9 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <div class="row" style="left:16px;zoom:1.25">
 <sc-for list="{{shelf}}" as="d" hint-placeholder-count="20">
 <sc-if value="{{d.isProj}}" hint-placeholder-val="{{ false }}">
-<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="width:17px;padding:0;background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<sc-if value="{{d.isU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/36ba959e3f283bb49b978d7ab82b1449" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/d12dac02f92b9a41fa1a2ee6073623c7" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/cd463e3977d30de6e83109c53682c3ab" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if>
 <span class="gl"></span>
-<span class="sh" style="color:{{d.fg}}">PROJECT</span>
-<span class="st" style="font-family:'Jersey 10',sans-serif;font-size:14px;letter-spacing:1px;color:{{d.fg}}">{{d.title}}</span>
-<span class="rb" style="background:#151413;color:#FFD84D;font-size:7px">★</span>
 </button>
 </sc-if>
 <sc-if value="{{d.isFilm}}" hint-placeholder-val="{{ true }}">
@@ -505,7 +503,7 @@ class Component extends DCLogic {
   spine(e,x){
     const s=this.state;const blank={t:'',f:'inherit',z:'1px',c:'transparent',l:'0px',g:'none',k:'border-box',x:'transparent'};
     if(e.p){const p=this.projects()[e.p];
-      return {isProj:true,isFilm:false,label:'Open the '+p.title+' case (one of my projects)',title:p.title.toUpperCase(),fg:p.fg,
+      return {isProj:true,isFilm:false,isU:e.p==='uqlit',isH:e.p==='hyphae',isB:e.p==='hbh',label:'Open the '+p.title+' case (one of my projects)',title:p.title.toUpperCase(),fg:p.fg,
         bg:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),'+p.bg,
         pull:s.pull===e.p?'translateY(6px) scale(1.12)':'none',op:((s.open===e.p&&s.ret!=='land')||s.playing===e.p)?'0.15':'1',
         pick:()=>this.pick(e.p)};}

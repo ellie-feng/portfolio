@@ -365,11 +365,9 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <div class="row" style="left:0;zoom:1.333">
 <sc-for list="{{shelf}}" as="d" hint-placeholder-count="20">
 <sc-if value="{{d.isProj}}" hint-placeholder-val="{{ false }}">
-<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="width:17px;padding:0;background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<sc-if value="{{d.isU}}" hint-placeholder-val="{{ false }}"><img src="assets/36ba959e3f283bb49b978d7ab82b1449.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isH}}" hint-placeholder-val="{{ false }}"><img src="assets/d12dac02f92b9a41fa1a2ee6073623c7.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isB}}" hint-placeholder-val="{{ false }}"><img src="assets/cd463e3977d30de6e83109c53682c3ab.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if>
 <span class="gl"></span>
-<span class="sh" style="color:{{d.fg}}">PROJECT</span>
-<span class="st" style="font-family:'Jersey 10',sans-serif;font-size:14px;letter-spacing:1px;color:{{d.fg}}">{{d.title}}</span>
-<span class="rb" style="background:#151413;color:#FFD84D;font-size:7px">★</span>
 </button>
 </sc-if>
 <sc-if value="{{d.isFilm}}" hint-placeholder-val="{{ true }}">
@@ -403,7 +401,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <!-- the tray: a real plane in perspective, so the disc lies flat in it -->
 <div aria-hidden="true" class="tray" style="position:absolute;z-index:6;left:170px;top:28px;width:240px;height:44px;transform:translateY({{trayY}}) scaleY({{trayS}});transform-origin:top center;opacity:{{trayOp}}">
 <div style="position:absolute;left:0;top:0;width:240px;height:1px;perspective:1300px;perspective-origin:50% 0">
-<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-80deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
+<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-60deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
 <span style="position:absolute;left:42px;top:7px;width:156px;height:156px;border-radius:50%;background:#0B0B0C;box-shadow:inset 0 0 0 2px #333"></span>
 <sc-if value="{{trayU}}" hint-placeholder-val="{{ false }}"><img src="assets/557b4604daaa84daa6ad7dfcf3c15d5b.png" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
 <sc-if value="{{trayB}}" hint-placeholder-val="{{ false }}"><img src="assets/61eea6e851c973acdac3f6433c9c9f94.png" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
@@ -453,12 +451,8 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <div style="position:absolute;left:-56px;top:0;transform:translateX({{caseShift}});transition:transform .95s cubic-bezier(.4,0,.2,1)">
 <div class="case" style="position:absolute;left:190px;top:200px;width:740px;height:475px;transform:{{caseTf}};transition:{{caseTr}};transform-style:{{caseTs}};perspective:{{caseP}}">
 <!-- spine face: what faces you while the case turns off / back onto the shelf -->
-<div aria-hidden="true" style="position:absolute;left:320px;top:0;width:32px;height:475px;transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px">
-<div class="spine" style="position:absolute;left:0;top:0;height:220px;margin:0;transform:scale(2.134,2.159);transform-origin:0 0;background:{{sel.spineBg}}">
-<span class="sh" style="color:{{sel.fg}}">PROJECT</span>
-<span class="st" style="font-family:'Jersey 10',sans-serif;font-size:14px;letter-spacing:1px;color:{{sel.fg}}">{{sel.upper}}</span>
-<span class="rb" style="background:#151413;color:#FFD84D;font-size:7px">★</span>
-</div>
+<div aria-hidden="true" style="position:absolute;left:316px;top:0;width:36px;height:475px;transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="assets/36ba959e3f283bb49b978d7ab82b1449.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="assets/d12dac02f92b9a41fa1a2ee6073623c7.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="assets/cd463e3977d30de6e83109c53682c3ab.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if>
 </div>
 
 <!-- back half: black plastic with the disc hub -->
@@ -651,7 +645,7 @@ class Component extends DCLogic {
   spine(e,x){
     const s=this.state;const blank={t:'',f:'inherit',z:'1px',c:'transparent',l:'0px',g:'none',k:'border-box',x:'transparent'};
     if(e.p){const p=this.projects()[e.p];
-      return {isProj:true,isFilm:false,label:'Open the '+p.title+' case (one of my projects)',title:p.title.toUpperCase(),fg:p.fg,
+      return {isProj:true,isFilm:false,isU:e.p==='uqlit',isH:e.p==='hyphae',isB:e.p==='hbh',label:'Open the '+p.title+' case (one of my projects)',title:p.title.toUpperCase(),fg:p.fg,
         bg:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),'+p.bg,
         pull:s.pull===e.p?'translateY(6px) scale(1.12)':'none',op:((s.open===e.p&&s.ret!=='land')||s.playing===e.p)?'0.15':'1',
         pick:()=>{if(this.state.pull||this.state.open||this.state.ret)return;const sp=this.spinePos(e.p)||{fx:Math.round(x-720),fy:268};this.fxs[e.p]=sp;if(this.reduce()){this.setState({open:e.p,phase:'open',ct:'rest',about:false});return;}this.setState({pull:e.p,fx:sp.fx,fy:sp.fy,about:false});setTimeout(()=>{this.setState({open:e.p,phase:'front',pull:null,flying:false,drag:null,ct:'spine',ctT:'none'});setTimeout(()=>this.turnFront(),40);this.autoOpen(e.p);},380);}};}
@@ -692,7 +686,7 @@ class Component extends DCLogic {
     const cur=s.playing?this.full(s.playing):blank;
     const d=s.drag;const isOpen=s.phase==='open';
     let discTf='none',discTr='transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .2s';
-    const TRAY='translate(31px,416px) perspective(1300px) rotateX(-80deg) scale(.53)';
+    const TRAY='translate(32px,442px) perspective(1300px) rotateX(-50.5deg) scale(.464)';
     if(s.flying){discTf=TRAY;discTr='transform .72s cubic-bezier(.5,0,.3,1)';}
     else if(s.held||s.ret==='at'){discTf=TRAY;discTr='none';}
     else if(s.ret==='fly'){discTf='none';discTr='transform .75s cubic-bezier(.4,0,.2,1)';}
@@ -703,7 +697,7 @@ class Component extends DCLogic {
       
       look:e=>{if(this.reduce())return;const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;this.mxy=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;const [x,y]=this.mxy;for(const L of el.querySelectorAll('.Lb,.Lm,.Lf')){const k=L.classList.contains('Lb')?[-12,-8]:L.classList.contains('Lm')?[7,5]:[16,11];L.style.transform='translate('+(x*k[0]).toFixed(1)+'px,'+(y*k[1]).toFixed(1)+'px)';}});},
       shelf,index,showTop:!!s.top,toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
-      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+11)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:s.held?'0':'1',
+      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+69)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:s.held?'0':'1',
       selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
       coverTf:(s.phase==='opening'||isOpen)?'rotateY(-180deg)':'rotateY(0deg)',
       caseShift:(s.phase==='opening'||isOpen)?'164px':'0px',
