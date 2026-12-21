@@ -160,5 +160,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </body>
 </html>
 """
-    open(os.path.join(here, "mobile.html"), "w", encoding="utf-8").write(mpage)
-    print("wrote prototype/mobile.html")
+    # an optional third argument names the phone page (for prototypes like ipod.html)
+    mname = sys.argv[3] if len(sys.argv) > 3 else "mobile.html"
+    open(os.path.join(here, mname), "w", encoding="utf-8").write(mpage)
+    print("wrote prototype/" + mname)
