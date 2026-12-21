@@ -30,8 +30,8 @@ helmet = re.sub(r"/_blob/([0-9a-f]{32})", blob, helmet)
 # moves by however much taller (or shorter) than 900px the window is.
 SHIFT = "var(--shift, 0px)"
 for old, new in [
-    ("top:868px;transform:translateY(-100%);",
-     f"top:calc(868px + {SHIFT});transform:translateY(-100%);"),
+    ("top:886px;transform:translateY(-100%);",
+     f"top:calc(886px + {SHIFT});transform:translateY(-100%);"),
     ("height:2374px;position:relative;", f"height:calc(2374px + {SHIFT});position:relative;"),
     ("left:160px;right:160px;top:900px;padding", f"left:160px;right:160px;top:calc(900px + {SHIFT});padding"),
     ("left:160px;top:1280px", f"left:160px;top:calc(1280px + {SHIFT})"),
@@ -72,18 +72,21 @@ function fit() {{
   // never shorter than 640px of design, so the collage can't collapse
   const shift = Math.max(640, window.innerHeight / z) - 900;
   room.style.setProperty('--shift', shift + 'px');
-  // taller window: the collage and the name stay centred in the first screen.
-  // shorter window (a 14" laptop): the collage shrinks toward the nav so the
-  // info row still fits on the bottom edge with nothing covering its text.
+  // the collage fills the band between the nav (plus a gap) and the info row.
+  // taller window: it stays its own size, centred in that band. shorter window
+  // (a 14" laptop): it shrinks so nothing covers the info row's text.
   const collage = [...room.querySelector('.Lb').children, room.querySelector('h1').closest('[style*="top:306px"]')]
     .filter(el => {{ const t = parseFloat(el.style.top); return t > 40 && t < 800; }});
+  const top = Math.min(...collage.map(el => el.offsetTop));
   const bottom = Math.max(...collage.map(el => el.offsetTop + el.offsetHeight));
-  const k = shift < 0 ? 1 + shift / (bottom - 70) : 1;
+  const GAP = 34;  // between the nav buttons and the top of the collage
+  const avail = bottom + shift + 18 - (top + GAP);
+  const k = Math.min(1, avail / (bottom - top));
+  const extra = (avail - (bottom - top) * k) / 2;
   for (const el of collage) {{
-    if (shift >= 0) {{ el.style.translate = `0 ${{shift / 2}}px`; el.style.scale = ''; continue; }}
     const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
-    el.style.translate = `${{((k - 1) * (cx - 720)).toFixed(1)}}px ${{((k - 1) * (cy - 70)).toFixed(1)}}px`;
-    el.style.scale = k.toFixed(3);
+    el.style.translate = `${{((k - 1) * (cx - 720)).toFixed(1)}}px ${{((k - 1) * (cy - top) + GAP + extra).toFixed(1)}}px`;
+    el.style.scale = k < 1 ? k.toFixed(3) : '';
   }}
 }}
 fit();
