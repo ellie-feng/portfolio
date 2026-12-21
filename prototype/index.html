@@ -100,7 +100,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 .sub .bead:nth-child(4){animation-delay:1.35s}
 .pwr{animation:pwr .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes pwr{from{transform:scale(1,.006);filter:brightness(5)}45%{transform:scale(1,.006);filter:brightness(5)}}
-.case{transform-origin:530px 237.5px}
+.case{transform-origin:530px 237.5px;will-change:transform}
 .mq{display:inline-block;padding-left:104px;animation:mq 5.5s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 .cover{transform-style:preserve-3d;transform-origin:left center;transition:transform .95s cubic-bezier(.4,0,.2,1)}
@@ -595,7 +595,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 import { DCLogic, mount } from './runtime.js';
 
 class Component extends DCLogic {
-  constructor(p){super(p);this.state={open:null,phase:'front',peekOpen:false,playing:null,ejecting:null,tab:0,flying:false,drag:null,over:false,about:false,off:false,pull:null,fx:'0px',ret:null,ct:'rest',ctT:'none',held:null,top:false};this.g=null;if(typeof window!=='undefined')window.addEventListener('scroll',()=>{const v=window.scrollY>window.innerHeight*.8;if(v!==this.state.top)this.setState({top:v});},{passive:true});this.skip=false;this.fxs={};}
+  constructor(p){super(p);this.state={open:null,phase:'front',peekOpen:false,playing:null,ejecting:null,tab:0,flying:false,drag:null,over:false,about:false,off:false,pull:null,fx:'0px',ret:null,ct:'rest',ctT:'none',held:null,top:false};this.g=null;if(typeof window!=='undefined'){const warm=()=>{for(const u of ['/_blob/0910e3f7852e7631b64d748fc9792283','/_blob/1125be38ebe58e3c86f54ad9892d1d00','/_blob/271def28194aafd175580770dfff63a9','/_blob/36ba959e3f283bb49b978d7ab82b1449','/_blob/38854f43660f12da952e8dece3796e39','/_blob/503c9cce6028ef053c54c314d2076f54','/_blob/557b4604daaa84daa6ad7dfcf3c15d5b','/_blob/61eea6e851c973acdac3f6433c9c9f94','/_blob/86ec03e832660e812e8e00111e049e34','/_blob/9df3136e6fb0a2764ae59395b2a4a522','/_blob/c813cec504cc150ec1a7125aa5147d87','/_blob/cb729eb62a7f9a7c2b75c1f7844e9199','/_blob/cd463e3977d30de6e83109c53682c3ab','/_blob/d12dac02f92b9a41fa1a2ee6073623c7','/_blob/f06796c0298d402ab1fc381b2c52ebce','/_blob/f4bb90452f4987771550ff2a477e0c05']){const im=new Image();im.src=u;im.decode&&im.decode().catch(()=>{});}};(window.requestIdleCallback||setTimeout)(warm,1200);}if(typeof window!=='undefined')window.addEventListener('scroll',()=>{const v=window.scrollY>window.innerHeight*.8;if(v!==this.state.top)this.setState({top:v});},{passive:true});this.skip=false;this.fxs={};}
   reduce(){return typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
   projects(){return {
     uqlit:{title:'uqlit',led:'UQLIT',num:'01',kind:'web design + build',year:'2026',bg:'#E890AC',case:'#E890AC',caseEdge:'#C9708F',caseDark:'#B4607E',band:'#7A2C45',fg:'#5A1430',ink2:'#A64563',screen:'#2B0F18',accent:'#F7B9C9',
@@ -697,7 +697,7 @@ class Component extends DCLogic {
       
       look:e=>{if(this.reduce())return;const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;this.mxy=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;const [x,y]=this.mxy;for(const L of el.querySelectorAll('.Lb,.Lm,.Lf')){const k=L.classList.contains('Lb')?[-12,-8]:L.classList.contains('Lm')?[7,5]:[16,11];L.style.transform='translate('+(x*k[0]).toFixed(1)+'px,'+(y*k[1]).toFixed(1)+'px)';}});},
       shelf,index,showTop:!!s.top,toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
-      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+69)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:s.held?'0':'1',
+      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+69)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:(s.held||s.phase==='front')?'0':'1',
       selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
       coverTf:(s.phase==='opening'||isOpen)?'translateZ(3px) rotateY(-180deg)':'translateZ(3px) rotateY(0deg)',
       caseShift:(s.phase==='opening'||isOpen)?'164px':'0px',
