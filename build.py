@@ -24,6 +24,7 @@ def blob(m):
     return "assets/" + ext[i]
 markup = re.sub(r"/_blob/([0-9a-f]{32})", blob, markup)
 helmet = re.sub(r"/_blob/([0-9a-f]{32})", blob, helmet)
+logic = re.sub(r"/_blob/([0-9a-f]{32})", blob, logic)
 
 # The mockup's first screen is 900px tall. In a browser it fills the visitor's
 # actual window: the info row sits on its bottom edge, and everything below
@@ -75,8 +76,10 @@ function fit() {{
   // the collage fills the band between the nav (plus a gap) and the info row.
   // taller window: it stays its own size, centred in that band. shorter window
   // (a 14" laptop): it shrinks so nothing covers the info row's text.
-  const collage = [...room.querySelector('.Lb').children, room.querySelector('h1').closest('[style*="top:306px"]')]
-    .filter(el => {{ const t = parseFloat(el.style.top); return t > 40 && t < 800; }});
+  const lb = room.querySelector('.Lb'), h1 = room.querySelector('h1');
+  if (!lb || !h1) return;
+  const collage = [...lb.children, h1.closest('[style*="top:306px"]')]
+    .filter(el => {{ if (!el || !el.style) return false; const t = parseFloat(el.style.top); return t > 40 && t < 800; }});
   const top = Math.min(...collage.map(el => el.offsetTop));
   const bottom = Math.max(...collage.map(el => el.offsetTop + el.offsetHeight));
   const GAP = 34;  // between the nav buttons and the top of the collage
@@ -113,6 +116,7 @@ if len(sys.argv) > 2:
     mhelmet = re.sub(r"/_blob/([0-9a-f]{32})", blob, re.search(r"<helmet>(.*?)</helmet>", msrc, re.S).group(1))
     mmarkup = re.sub(r"/_blob/([0-9a-f]{32})", blob, re.search(r"</helmet>(.*?)</x-dc>", msrc, re.S).group(1))
     mlogic = re.search(r"<script[^>]*data-dc-script[^>]*>(.*?)</script>", msrc, re.S).group(1)
+    mlogic = re.sub(r"/_blob/([0-9a-f]{32})", blob, mlogic)
     mpage = f"""<!doctype html>
 <html lang="en">
 <head>
