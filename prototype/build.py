@@ -54,9 +54,9 @@ page = f"""<!doctype html>
 {helmet}
 <meta name="description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/">
-<meta property="og:title" content="Ellie Feng — product designer &amp; photographer"><meta property="og:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs.">
+<meta property="og:title" content="Ellie Feng"><meta property="og:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs.">
 <meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The jelly letters ellie and the words designs experiences that make u feel, among stickers on dotted cream paper">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng — product designer &amp; photographer"><meta name="twitter:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs."><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs."><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{{margin:0;background:#F6F2EA;overflow-x:clip}}#app{{width:1440px;transform-origin:0 0}}</style>
 </head>
@@ -132,9 +132,9 @@ if len(sys.argv) > 2:
 {mhelmet}
 <meta name="description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/">
-<meta property="og:title" content="Ellie Feng — product designer &amp; photographer"><meta property="og:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs.">
+<meta property="og:title" content="Ellie Feng"><meta property="og:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs.">
 <meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The jelly letters ellie and the words designs experiences that make u feel, among stickers on dotted cream paper">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng — product designer &amp; photographer"><meta name="twitter:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs."><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="designs experiences that make u feel. Selected projects, photos and a shelf of DVDs."><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{{margin:0;background:#F6F2EA;overflow-x:clip}}#app{{width:390px}}</style>
 </head>
