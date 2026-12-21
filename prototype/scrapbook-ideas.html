@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>projects · three scrapbook ideas</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#F6F2EA;overflow-x:clip}
+body{background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:18px 18px;font-family:'Instrument Sans',sans-serif;color:#24201C;-webkit-tap-highlight-color:transparent}
+#app{width:390px;margin:0 auto}
+img{display:block}
+a{color:inherit}
+.hand{font-family:Caveat,cursive}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.caps{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#7A7163}
+.sh{filter:drop-shadow(0 5px 8px rgba(60,40,20,.22))}
+
+.top{position:sticky;top:0;z-index:30;padding:14px 20px 12px;background:rgba(246,242,234,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px dashed #CFC6B6}
+.top h1{margin:0 0 10px;font-size:13px;font-weight:500;color:#6E675C}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1.5px solid #D9CFBF;background:#FFFDF8;border-radius:999px;padding:9px 0;font:600 12px 'Instrument Sans',sans-serif;color:#6E675C;cursor:pointer}
+.seg button[aria-pressed=true]{background:#24201C;color:#FFFDF8;border-color:#24201C}
+.opt{display:none;padding:22px 20px 80px}.opt.on{display:block}
+.opt h2{margin:0;font-size:40px;line-height:1}
+.lede{font-size:13px;color:#6E675C;margin:8px 0 18px}
+
+/* the ticket-stub link, shared by all three */
+.ticket{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;white-space:nowrap;border-radius:6px;text-decoration:none;color:#fff;font-weight:600;font-size:14px;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 9px,#000 9.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 9.5px) right/51% 100% no-repeat;
+          mask:radial-gradient(circle at 0 50%,transparent 9px,#000 9.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 9px,#000 9.5px) right/51% 100% no-repeat}
+.ticket i{font-style:normal;font-size:9px;letter-spacing:1.6px;opacity:.85;padding-right:10px;border-right:1.5px dashed rgba(255,255,255,.6);line-height:30px}
+
+/* A · scrapbook pages you flip through sideways */
+.pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:8px 30px 18px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:none;width:310px;height:590px;position:relative;scroll-snap-align:center;border-radius:4px;background:#FFFDF8;
+  background-image:linear-gradient(90deg,transparent 30px,rgba(242,163,192,.55) 30px,rgba(242,163,192,.55) 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 27px,#ECE4D6 27px 28px);
+  box-shadow:0 12px 26px -8px rgba(60,40,20,.28),0 2px 4px rgba(60,40,20,.08)}
+.page>*{position:absolute}
+.pol{background:#FFFDF8;padding:8px 8px 30px;box-shadow:0 8px 16px rgba(60,40,20,.22)}
+.pol img{width:100%;height:100%;object-fit:cover;object-position:top}
+.note{background:#FFE98F;padding:14px 14px 16px;box-shadow:0 8px 14px -4px rgba(60,40,20,.25);font-size:19px;line-height:1.05;color:#4A3B12}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:4px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#DCD3C4;transition:background .3s}
+
+/* B · a stack of polaroids you swipe to shuffle and tap to flip */
+.deck{position:relative;height:470px;margin-top:8px;touch-action:pan-y}
+.card{position:absolute;left:50%;top:18px;width:262px;height:390px;margin-left:-131px;transition:transform .45s cubic-bezier(.3,.7,.2,1);cursor:grab;touch-action:pan-y;perspective:1200px}
+.card.drag{transition:none;cursor:grabbing}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.card.over .flip{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#FFFDF8;box-shadow:0 14px 26px -8px rgba(60,40,20,.35),0 2px 4px rgba(60,40,20,.1);border-radius:2px}
+.side.back{transform:rotateY(180deg);padding:26px 22px;box-sizing:border-box;display:flex;flex-direction:column;background:#FBF6EA}
+.deckhint{text-align:center;font-size:20px;color:#7A7163;margin-top:-6px}
+
+/* C · envelopes with a card that slides out */
+.env{position:relative;height:196px;margin-bottom:18px;overflow:hidden;transition:height .55s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.env.open{height:576px}
+.env .inner{position:absolute;left:16px;right:16px;top:0;height:386px;background:#FFFDF8;border-radius:4px;padding:16px;box-sizing:border-box;box-shadow:0 6px 14px rgba(60,40,20,.18);transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.env.open .inner{transform:rotate(-1.2deg)}
+.front{position:absolute;left:0;right:0;bottom:0;height:166px;border-radius:6px;background:linear-gradient(170deg,#E2C79F,#D4B183 60%,#C9A473);box-shadow:0 10px 20px -8px rgba(60,40,20,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.front::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,rgba(0,0,0,.06),rgba(0,0,0,0) 40%);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.front::after{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#D8BB90,#CDAA7B);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.label{position:absolute;left:50%;bottom:20px;transform:translateX(-50%) rotate(-1.5deg);background:#FFFDF8;padding:10px 18px 9px;text-align:center;box-shadow:0 3px 6px rgba(60,40,20,.2);z-index:2;min-width:180px}
+.env .tap{position:absolute;right:16px;bottom:12px;z-index:2;font-size:18px;color:#5C4426}
+@media (prefers-reduced-motion: reduce){.card,.flip,.env,.env .inner{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top">
+<h1>projects on mobile · three scrapbook ideas, no websites inside</h1>
+<div class="seg" role="group" aria-label="Idea">
+<button data-o="a">A · pages</button><button data-o="b">B · polaroids</button><button data-o="c">C · envelopes</button>
+</div>
+</div>
+
+<section class="opt" id="opt-a">
+<h2 class="serif">projects</h2>
+<p class="lede">each project is a scrapbook page. swipe sideways to flip through.</p>
+<div class="pages" id="pages"></div>
+<div class="dots" id="pdots"></div>
+</section>
+
+<section class="opt" id="opt-b">
+<h2 class="serif">projects</h2>
+<p class="lede">a little stack of polaroids. swipe one away to see the next, tap to turn it over.</p>
+<div class="deck" id="deck"></div>
+<div class="deckhint hand">swipe to shuffle · tap to flip ↻</div>
+</section>
+
+<section class="opt" id="opt-c">
+<h2 class="serif">projects</h2>
+<p class="lede">three envelopes. tap one to pull out what’s inside.</p>
+<div id="envs"></div>
+</section>
+</div>
+
+<script>
+const D=[
+ {n:'01',title:'uqlit',kind:'web design + build',year:'2026',tag:'A place to belong in tech.',
+  blurb:'UQLIT is more than a society, it’s a supportive community and a place to belong.',
+  url:'https://uqlit.com/',host:'uqlit.com',col:'#E890AC',ink:'#5A1430',tape:'assets/4c9689c0df35876f0fc6aaf19af09fb3.png',
+  cover:'assets/503c9cce6028ef053c54c314d2076f54.jpg',photo:'assets/cb729eb62a7f9a7c2b75c1f7844e9199.jpg',shot:'assets/5fa801229bc2e80bb9d7ffe1ce002efd.jpg',disc:'assets/557b4604daaa84daa6ad7dfcf3c15d5b.png',stk:'assets/dedf158c9e25eefc2ded160becce85ff.png'},
+ {n:'02',title:'hyphae',kind:'client work · studio_17',year:'2026',tag:'Nature figured out the perfect network long before we did.',
+  blurb:'A founder-first social community for young founders in Queensland.',
+  url:'https://www.hyphae.space/home',host:'hyphae.space',col:'#9C87C9',ink:'#2E1B47',tape:'assets/e5b62aa8d1c61bbfb016f5de8887f472.png',
+  cover:'assets/0910e3f7852e7631b64d748fc9792283.jpg',photo:'assets/f4bb90452f4987771550ff2a477e0c05.jpg',shot:'assets/a5bd38d56e898a550b8b7beb8cc558b6.jpg',disc:'assets/86ec03e832660e812e8e00111e049e34.png',stk:'assets/efc3968fc7e93f98c52b2d19a343e88d.png'},
+ {n:'03',title:'hope by hand',kind:'website design',year:'2026',tag:'Hope, made by hand.',
+  blurb:'A charity where anyone can sit down and make flowers by hand for children with cancer.',
+  url:'https://readymag.website/u1267546258/hbh26/',host:'hopebyhand.org',col:'#8A4B34',ink:'#5C2D1E',tape:'assets/619dd4dfdaa5442fb3dc64e4a14fe38a.png',
+  cover:'assets/38854f43660f12da952e8dece3796e39.jpg',photo:'assets/f06796c0298d402ab1fc381b2c52ebce.jpg',shot:'assets/4ee455e548c4767a731f7d9dce19218d.jpg',disc:'assets/61eea6e851c973acdac3f6433c9c9f94.png',stk:'assets/336fc2a2cf265e0587059bb2f7c3247a.png'}
+];
+const ticket=(p,extra='')=>`<a class="ticket" href="${p.url}" target="_blank" rel="noopener" style="background:${p.col};${extra}"><i>ADMIT ONE</i>visit ${p.host} ↗</a>`;
+
+/* A · pages */
+const pages=document.getElementById('pages');
+D.forEach((p,i)=>pages.insertAdjacentHTML('beforeend',`
+<article class="page" aria-label="${p.title}">
+  <div class="hand" style="left:44px;top:18px;font-size:22px;color:${p.col}">no. ${p.n}</div>
+  <div class="serif" style="left:44px;top:42px;font-size:40px;line-height:1">${p.title}</div>
+  <div class="caps" style="left:46px;top:90px">${p.kind} · ${p.year}</div>
+  <img class="sh" src="${p.cover}" alt="${p.title} DVD cover" style="left:40px;top:124px;width:128px;transform:rotate(-5deg)">
+  <img src="${p.tape}" alt="" style="left:66px;top:112px;width:80px;transform:rotate(-9deg);opacity:.92">
+  <div class="pol" style="left:166px;top:136px;width:112px;height:150px;transform:rotate(5deg)"><img src="${p.shot}" alt="${p.host} home page"><div class="hand" style="position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:16px;color:#4A433A">the site ♡</div></div>
+  <img src="assets/9bd92a9bc0341ad7c13f5ec89a2e46f8.png" alt="" style="left:210px;top:122px;width:22px;transform:rotate(14deg)">
+  <div class="note hand" style="left:42px;top:326px;width:134px;font-size:18px;transform:rotate(-2.5deg)">${p.blurb}</div>
+  <img class="sh" src="${p.disc}" alt="" style="left:212px;top:366px;width:94px;transform:rotate(${18+i*40}deg)">
+  <img class="sh" src="${p.stk}" alt="" style="left:244px;top:300px;width:46px;transform:rotate(10deg)">
+  <div class="serif" style="left:44px;top:470px;right:20px;font-style:italic;font-size:19px;line-height:1.15;color:${p.ink}">${p.tag}</div>
+  <div style="left:40px;right:20px;bottom:22px">${ticket(p)}</div>
+</article>`));
+const pd=document.getElementById('pdots');pd.innerHTML=D.map(()=>'<span></span>').join('');
+const markDot=()=>{const i=Math.round(pages.scrollLeft/324);[...pd.children].forEach((d,j)=>d.style.background=j===i?D[j].col:'#DCD3C4');};
+pages.addEventListener('scroll',()=>requestAnimationFrame(markDot),{passive:true});markDot();
+
+/* B · polaroid deck */
+const deck=document.getElementById('deck');let order=[0,1,2];const tilt=[-4,3,-1.5];
+D.forEach((p,i)=>deck.insertAdjacentHTML('beforeend',`
+<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${p.title}: tap to turn over, swipe for the next project">
+ <div class="flip">
+  <div class="side" style="padding:14px 14px 0">
+   <div style="height:280px;overflow:hidden;background:#eee"><img src="${p.cover}" alt="${p.title} cover art" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div>
+   <div class="hand" style="margin-top:10px;font-size:30px;line-height:1;color:#3B342C">${p.title}</div>
+   <div class="hand" style="font-size:18px;color:#8A8174">${p.kind}, ${p.year}</div>
+   <img src="${p.tape}" alt="" style="position:absolute;left:50%;top:-14px;width:96px;margin-left:-48px;transform:rotate(${i%2?4:-4}deg);opacity:.92">
+  </div>
+  <div class="side back">
+   <div class="hand" style="font-size:22px;color:${p.col}">no. ${p.n}</div>
+   <div class="serif" style="font-size:34px;line-height:1">${p.title}</div>
+   <div class="caps" style="margin-top:6px">${p.kind} · ${p.year}</div>
+   <div class="hand" style="margin-top:16px;font-size:22px;line-height:1.1;color:#3B342C">${p.blurb}</div>
+   <div style="margin-top:auto">${ticket(p,'font-size:13px;padding:0 14px')}</div>
+  </div>
+ </div>
+</div>`));
+const cards=[...deck.children];
+const layout=()=>order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=10-pos;c.style.transform=`translate(${pos*8}px,${pos*10}px) rotate(${tilt[pos]}deg)`;});
+layout();
+let drag=null;
+cards.forEach(c=>{
+ c.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;if(+c.dataset.i!==order[0])return;drag={c,x:e.clientX,y:e.clientY,dx:0,moved:false};c.classList.add('drag');c.setPointerCapture(e.pointerId);});
+ c.addEventListener('pointermove',e=>{if(!drag||drag.c!==c)return;drag.dx=e.clientX-drag.x;if(Math.abs(drag.dx)>6)drag.moved=true;c.style.transform=`translate(${drag.dx}px,${(e.clientY-drag.y)*.2}px) rotate(${tilt[0]+drag.dx/14}deg)`;});
+ const end=()=>{if(!drag||drag.c!==c)return;const {dx,moved}=drag;drag=null;c.classList.remove('drag');
+   if(!moved){c.classList.toggle('over');layout();return;}
+   if(Math.abs(dx)>70){c.style.transform=`translate(${dx>0?380:-380}px,30px) rotate(${dx>0?24:-24}deg)`;setTimeout(()=>{c.classList.remove('over');order.push(order.shift());layout();},260);}
+   else layout();};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('over');}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){c.classList.remove('over');order.push(order.shift());layout();cards[order[0]].focus();}});
+});
+
+/* C · envelopes */
+const envs=document.getElementById('envs');
+D.forEach((p,i)=>envs.insertAdjacentHTML('beforeend',`
+<div class="env" role="button" tabindex="0" aria-expanded="false" aria-label="${p.title} envelope: tap to open">
+ <div class="inner">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="serif" style="font-size:30px">${p.title}</span><span class="hand" style="font-size:20px;color:${p.col}">no. ${p.n}</span></div>
+  <div style="display:flex;gap:12px;margin-top:12px">
+   <img class="sh" src="${p.cover}" alt="${p.title} DVD cover" style="width:96px;transform:rotate(-3deg)">
+   <div class="pol" style="width:118px;height:118px;padding:6px 6px 22px;transform:rotate(3deg)"><img src="${p.shot}" alt="${p.host} home page"><div class="hand" style="position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:14px;color:#4A433A">the site ♡</div></div>
+  </div>
+  <div class="hand" style="margin-top:14px;font-size:20px;line-height:1.05;color:#3B342C">${p.blurb}</div>
+  <div style="position:absolute;left:16px;right:16px;bottom:16px">${ticket(p)}</div>
+ </div>
+ <div class="front">
+  <img src="${p.tape}" alt="" style="position:absolute;right:-14px;top:22px;width:96px;transform:rotate(38deg);z-index:2;opacity:.92">
+  <div class="label"><div class="serif" style="font-size:26px;line-height:1">${p.title}</div><div class="caps" style="margin-top:4px">no. ${p.n} · ${p.kind}</div></div>
+  <img class="sh" src="${p.stk}" alt="" style="position:absolute;left:14px;bottom:14px;width:44px;z-index:2;transform:rotate(-10deg)">
+  <div class="tap hand">tap to open ↑</div>
+ </div>
+</div>`));
+envs.querySelectorAll('.env').forEach(env=>{const t=()=>{const o=env.classList.toggle('open');env.setAttribute('aria-expanded',o);env.querySelector('.tap').textContent=o?'tap to tuck away ↓':'tap to open ↑';};
+ env.addEventListener('click',e=>{if(!e.target.closest('a'))t();});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});
+
+/* idea switcher */
+const show=o=>{document.querySelectorAll('.opt').forEach(s=>s.classList.toggle('on',s.id==='opt-'+o));document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o));history.replaceState(null,'','#'+o);markDot();};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>show(b.dataset.o));
+show(['a','b','c'].includes(location.hash.slice(1))?location.hash.slice(1):'a');
+const app=document.getElementById('app');const fit=()=>{const w=document.documentElement.clientWidth;app.style.zoom=w<390?w/390:1;};fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>
