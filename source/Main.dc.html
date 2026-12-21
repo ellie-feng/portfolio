@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ellie Feng — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Jersey+10&family=Anton&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Archivo+Black&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#24201C}a:hover{color:#A64563}
+.Lb,.Lm,.Lf{position:absolute;inset:0;pointer-events:none;transition:transform .3s ease-out}
+.Lb>*,.Lm>*,.Lf>*{pointer-events:auto}
+.Lb{transform:translate(calc(var(--mx,0) * -12px),calc(var(--my,0) * -8px))}
+.Lm{transform:translate(calc(var(--mx,0) * 7px),calc(var(--my,0) * 5px))}
+.Lf{transform:translate(calc(var(--mx,0) * 16px),calc(var(--my,0) * 11px))}
+.bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bead:hover{transform:translateY(-10px) rotate(16deg)!important}
+.bx{animation:bx 6.2s linear infinite alternate}.by{animation:by 4.1s linear infinite alternate}
+@keyframes bx{from{transform:translateX(0)}to{transform:translateX(524px)}}
+@keyframes by{from{transform:translateY(0)}to{transform:translateY(255px)}}
+.blink{animation:blink 1.1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+/* upright DVD spines: 14mm x 190mm, so 15px x 204px */
+.row{position:absolute;bottom:0;display:flex;align-items:flex-end;perspective:600px}
+.spine{position:relative;top:0;width:15px;height:204px;flex:none;margin-right:3px;border:none;padding:4px 0 3px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;border-radius:1px;box-shadow:inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(0,0,0,.28),1px 0 2px rgba(0,0,0,.45);font-family:'Instrument Sans',sans-serif}
+.film{cursor:default}
+.clamped{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.clamped:hover{transform:rotate(calc(var(--r) * -1)) translateY(3px)!important}.clamp{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 20%}.clamped:hover .clamp{transform:translateY(-4px) rotate(-6deg)}
+.jelly{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 20px;border-radius:999px;border:2px solid var(--edge);font:inherit;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer;background:linear-gradient(180deg,var(--hi) 0%,var(--c) 58%,var(--glow) 100%);box-shadow:inset 0 -2px 3px rgba(255,255,255,.55),0 2px 5px var(--sh);transition:transform .4s cubic-bezier(.3,1.8,.5,1),filter .2s}
+.jelly::before{content:'';position:absolute;left:7%;right:7%;top:3px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.25));pointer-events:none}
+.jelly::after{content:none}
+.jelly>*{position:relative}.jelly:hover{transform:translateY(-1px) scale(1.05,.96);filter:brightness(1.04) saturate(1.1)}.jelly:active{transform:scale(1.07,.9);transition-duration:.12s}.jelly:focus-visible{outline:2px solid #24201C;outline-offset:3px}
+.j-pink{--hi:#FFE4F3;--c:#FFC0E5;--glow:#FFEDF7;--edge:#FFC0E5;--sh:rgba(224,127,184,.3);--ink:#7A1F57}.j-lilac{--hi:#F5E7F9;--c:#E2B9EB;--glow:#F8EEFB;--edge:#E2B9EB;--sh:rgba(179,134,199,.3);--ink:#4E2560}.j-mint{--hi:#E0F5F0;--c:#A9DBD1;--glow:#EDF9F6;--edge:#A9DBD1;--sh:rgba(106,174,159,.3);--ink:#1E5249}.j-blue{--hi:#E4EDF9;--c:#BBD0EE;--glow:#EEF4FC;--edge:#BBD0EE;--sh:rgba(124,157,203,.3);--ink:#1F3A63}.j-yellow{--hi:#FBF4DB;--c:#F1E1A8;--glow:#FCF8EA;--edge:#F1E1A8;--sh:rgba(201,170,94,.3);--ink:#5A4810}
+.stk{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.stk:hover{transform:rotate(6deg) scale(1.08)!important}
+.ixr:hover,.ixr:focus-within{background:rgba(255,216,77,.25)!important}.ixr button:focus-visible,.ixr a:focus-visible{outline:2px solid #24201C;outline-offset:2px}.ixr a:hover{color:#24201C!important}
+.proj{height:220px;cursor:pointer;transition:top .2s ease,box-shadow .2s,transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s;z-index:1}
+.proj::before{content:'';position:absolute;top:0;bottom:0;left:-6px;right:-6px}
+.proj:hover,.proj:focus-visible{top:-16px;outline:none;z-index:3;box-shadow:0 0 0 2px #FFD84D,0 0 16px 4px rgba(255,216,77,.7),1px 0 2px rgba(0,0,0,.45)}
+.gl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.gl::after{content:'';position:absolute;left:0;right:0;top:-40%;height:30%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,60%{top:-40%}100%{top:130%}}
+.sh{writing-mode:vertical-rl;font-size:5.5px;font-weight:800;letter-spacing:.3px;line-height:1;white-space:nowrap;flex:none}
+.st{writing-mode:vertical-rl;flex:1;min-height:0;text-align:center;white-space:nowrap;overflow:hidden;line-height:1}
+.rb{width:11px;height:11px;box-sizing:border-box;font-size:5.5px;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:2px;flex:none}
+@keyframes popin{from{opacity:0;scale:.55}}
+@keyframes dropin{from{opacity:0;translate:0 -80px}55%{opacity:1;translate:0 8px}78%{translate:0 -3px}}
+@keyframes riseup{from{opacity:0;translate:0 22px}}
+.hero>*{animation:popin .7s cubic-bezier(.3,1.5,.5,1) backwards}
+.hero>.inforow{animation:riseup .8s cubic-bezier(.2,.8,.2,1) 1.4s backwards}
+.navin{animation:riseup .7s cubic-bezier(.2,.8,.2,1) .1s backwards}
+h1 .bead{animation:dropin .9s cubic-bezier(.3,.8,.4,1) backwards}
+.sub>span:first-child{animation:riseup .7s ease .8s backwards;display:inline-block}
+.sub .bead{animation:popin .6s cubic-bezier(.3,1.7,.5,1) backwards}
+.rv-on .rv{opacity:0;translate:0 34px;transition:opacity .7s ease var(--rd,0s),translate .9s cubic-bezier(.2,.9,.25,1) var(--rd,0s)}.rv-on .rv.in{opacity:1;translate:none}
+.rv-on .rvp{opacity:0;scale:.4;transition:opacity .35s ease var(--rd,0s),scale .6s cubic-bezier(.3,1.7,.5,1) var(--rd,0s)}.rv-on .rvp.in{opacity:1;scale:none}
+.hero>:nth-child(1){animation-delay:0.335s}
+.hero>:nth-child(2){animation-delay:0.370s}
+.hero>:nth-child(3){animation-delay:0.405s}
+.hero>:nth-child(4){animation-delay:0.440s}
+.hero>:nth-child(5){animation-delay:0.475s}
+.hero>:nth-child(6){animation-delay:0.510s}
+.hero>:nth-child(7){animation-delay:0.545s}
+.hero>:nth-child(8){animation-delay:0.580s}
+.hero>:nth-child(9){animation-delay:0.615s}
+.hero>:nth-child(10){animation-delay:0.650s}
+.hero>:nth-child(11){animation-delay:0.685s}
+.hero>:nth-child(12){animation-delay:0.720s}
+.hero>:nth-child(13){animation-delay:0.755s}
+.hero>:nth-child(14){animation-delay:0.790s}
+.hero>:nth-child(15){animation-delay:0.825s}
+.hero>:nth-child(16){animation-delay:0.860s}
+.hero>:nth-child(17){animation-delay:0.895s}
+.hero>:nth-child(18){animation-delay:0.930s}
+.hero>:nth-child(19){animation-delay:0.965s}
+.hero>:nth-child(20){animation-delay:1.000s}
+.hero>:nth-child(21){animation-delay:1.035s}
+.hero>:nth-child(22){animation-delay:1.070s}
+.hero>:nth-child(23){animation-delay:1.105s}
+.hero>:nth-child(24){animation-delay:1.140s}
+.hero>:nth-child(25){animation-delay:1.175s}
+.hero>:nth-child(26){animation-delay:1.210s}
+.hero>:nth-child(27){animation-delay:1.245s}
+.hero>:nth-child(28){animation-delay:1.280s}
+.hero>:nth-child(29){animation-delay:1.315s}
+.hero>:nth-child(30){animation-delay:1.350s}
+.hero>:nth-child(31){animation-delay:1.385s}
+.hero>:nth-child(32){animation-delay:1.420s}
+.hero>:nth-child(33){animation-delay:1.455s}
+.hero>:nth-child(34){animation-delay:1.490s}
+.hero>:nth-child(35){animation-delay:1.525s}
+.hero>:nth-child(36){animation-delay:1.560s}
+.hero>:nth-child(37){animation-delay:1.595s}
+.hero>:nth-child(38){animation-delay:1.630s}
+.hero>:nth-child(39){animation-delay:1.665s}
+.hero>:nth-child(40){animation-delay:1.700s}
+h1 .bead:nth-child(1){animation-delay:0.25s}
+h1 .bead:nth-child(2){animation-delay:0.35s}
+h1 .bead:nth-child(3){animation-delay:0.45s}
+h1 .bead:nth-child(4){animation-delay:0.55s}
+h1 .bead:nth-child(5){animation-delay:0.65s}
+.sub .bead:nth-child(1){animation-delay:1.05s}
+.sub .bead:nth-child(2){animation-delay:1.15s}
+.sub .bead:nth-child(3){animation-delay:1.25s}
+.sub .bead:nth-child(4){animation-delay:1.35s}
+.pwr{animation:pwr .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pwr{from{transform:scale(1,.006);filter:brightness(5)}45%{transform:scale(1,.006);filter:brightness(5)}}
+.case{transform-origin:530px 237.5px}
+.mq{display:inline-block;padding-left:104px;animation:mq 5.5s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.cover{transform-style:preserve-3d;transform-origin:left center;transition:transform .95s cubic-bezier(.4,0,.2,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.grip span.bar{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px 1px rgba(255,216,77,.5)}50%{box-shadow:0 0 18px 6px rgba(255,216,77,.9)}}
+.tray{transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .3s}
+.knob{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pop2{animation:pop .4s cubic-bezier(.3,1.3,.5,1)}@keyframes pop{from{transform:translateY(30px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion: reduce){.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover{transition:none}}
+</style>
+</helmet>
+<div data-room onMouseMove="{{look}}" style="width:1440px;height:2374px;position:relative;overflow:hidden;font-family:'Instrument Sans',sans-serif;color:#24201C;background-color:#F6F2EA;background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:22px 22px">
+
+<!-- ============ TITLE PAGE: a centred collage; the info row sits at the bottom of the first screen ============ -->
+<div class="Lb hero">
+<!-- stickers + washi tape (title page) -->
+<img class="stk" src="/_blob/f2516682ceb529944e5b4f43f3b2459d" alt="" style="position:absolute;left:906px;top:236px;width:90px;height:auto;transform:rotate(-8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/efc3968fc7e93f98c52b2d19a343e88d" alt="" style="position:absolute;left:300px;top:236px;width:56px;height:auto;transform:rotate(12deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/b03393bbedec4d28275320b315b4ad6e" alt="" style="position:absolute;left:1196px;top:520px;width:80px;height:auto;transform:rotate(6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/dedf158c9e25eefc2ded160becce85ff" alt="" style="position:absolute;left:560px;top:650px;width:60px;height:auto;transform:rotate(-10deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/83c3e1c578e60b5920782796d21c9f1c" alt="" style="position:absolute;left:300px;top:660px;width:64px;height:auto;transform:rotate(8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/7f1d6df7e090231a49c6cbd3d489299b" alt="" style="position:absolute;left:428px;top:568px;width:100px;height:auto;transform:rotate(-7deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/f4ec91f158742747d2513d9aff10c75d" alt="" style="position:absolute;left:856px;top:612px;width:150px;height:auto;transform:rotate(5deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/135d77ff04ead45bcd1649b5f043bf27" alt="" style="position:absolute;left:934px;top:474px;width:38px;height:auto;transform:rotate(12deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/9b5b895777267178810304161d42fe6b" alt="" style="position:absolute;left:958px;top:318px;width:46px;height:auto;transform:rotate(-8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/bd00876ad1f92aca3ed3c7963ad28eb1" alt="" style="position:absolute;left:438px;top:322px;width:52px;height:auto;transform:rotate(-10deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+
+<div class="navin" style="position:absolute;left:160px;right:160px;top:20px;height:44px;display:flex;align-items:center;justify-content:space-between">
+<span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:22px">ellie feng</span>
+<div style="display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500">
+<a class="jelly j-pink" href="#featured"><span>featured</span></a>
+<a class="jelly j-lilac" href="#about"><span>about</span></a>
+<a class="jelly j-mint" href="#contact"><span>contact</span></a>
+</div>
+</div>
+
+<!-- left of the name -->
+<button onClick="{{openAbout}}" aria-label="Open my licence of travel (about me)" style="position:absolute;left:116px;top:96px;width:256px;height:184px;padding:0;border:none;background:none;cursor:pointer;transform:rotate(-7deg)">
+<img src="/_blob/1245de03cea5d60443b5866470ce217b" alt="" style="width:256px;height:184px;display:block;filter:drop-shadow(0 6px 8px rgba(60,40,20,.3))">
+</button>
+<img class="stk" src="/_blob/bfd5fccb15189f938bb5ed31b600d682" alt="" style="position:absolute;left:392px;top:118px;width:112px;transform:rotate(-8deg);filter:drop-shadow(0 4px 4px rgba(60,40,20,.28))">
+<img src="/_blob/3c455d2e64371dcdea619299e623e8b8" alt="Ellie's camera" style="position:absolute;left:150px;top:316px;width:190px;height:122px;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))">
+<img class="stk" src="/_blob/5614dc58aba7dd7fe162d28e60e0022c" alt="" style="position:absolute;left:360px;top:452px;width:84px;transform:rotate(-12deg);filter:drop-shadow(0 4px 4px rgba(60,40,20,.28))">
+<img class="stk" src="/_blob/cd3b90cfc5408e2d513a3416c25f53df" alt="" style="position:absolute;left:150px;top:560px;width:134px;transform:rotate(-7deg);filter:drop-shadow(0 4px 4px rgba(60,40,20,.28))">
+
+<!-- right of the name -->
+<img src="/_blob/ab4c5c5e4c3cd6b7293e861756089b1d" alt="speed cube" style="position:absolute;left:948px;top:150px;width:44px;height:44px;object-fit:contain;transform:rotate(10deg);filter:drop-shadow(0 5px 3px rgba(0,0,0,.4))">
+<img src="/_blob/8c695dce759fa3e44c56b036c6889d1e" alt="Ellie in front of the Golden Gate Bridge, framed in an old Paint window" style="position:absolute;left:1080px;top:96px;width:190px;height:263px;object-fit:contain;transform:rotate(4deg);filter:drop-shadow(0 14px 18px rgba(60,40,20,.3))">
+<img src="/_blob/4c9689c0df35876f0fc6aaf19af09fb3" alt="" style="position:absolute;left:1050px;top:92px;width:92px;height:26px;object-fit:cover;opacity:.88;transform:rotate(-38deg);clip-path:polygon(3% 0,97% 0,100% 18%,96% 34%,100% 50%,96% 66%,100% 82%,97% 100%,3% 100%,0 82%,4% 66%,0 50%,4% 34%,0 18%);pointer-events:none">
+<img class="stk" src="/_blob/0bb0b0df5adffa69f2a82177784edf10" alt="" style="position:absolute;left:1196px;top:70px;width:130px;transform:rotate(14deg);filter:drop-shadow(0 4px 4px rgba(60,40,20,.28))">
+<img src="/_blob/84b83a130b49ec170c6302d5a47262a3" alt="my first game console: Xbox 360" style="position:absolute;left:1046px;top:424px;width:128px;height:62px">
+<img src="/_blob/94d8fb89232b101d0efb179f694bf22d" alt="Xbox 360 controller" style="position:absolute;left:1074px;top:488px;width:112px;height:62px;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.4))">
+<img class="stk" src="/_blob/86d9fcf229441e3b5858434744086619" alt="" style="position:absolute;left:1214px;top:582px;width:72px;transform:rotate(12deg);filter:drop-shadow(0 4px 4px rgba(60,40,20,.28))">
+<img class="stk" src="/_blob/5b1a79779e857ba0bd5fcdc0be4ae58c" alt="" style="position:absolute;left:630px;top:486px;width:180px;transform:rotate(-3deg);filter:drop-shadow(0 4px 4px rgba(60,40,20,.28))">
+
+<!-- under the name: artist + album of the year -->
+<img src="/_blob/62c654be53781cd15f25978ea3b672ca" alt="my artist of the year: Audrey Hobert" style="position:absolute;left:535px;top:92px;width:130px;height:53px;transform:rotate(-2deg)">
+<img src="/_blob/fd2993a4e6601c2d1b1dcb90978f9f8c" alt="" style="position:absolute;left:524px;top:182px;width:86px;height:86px;object-fit:contain;transform:rotate(20deg)">
+<div class="clamped" style="position:absolute;left:556px;top:150px;width:96px;height:96px;transform:rotate(-4deg);--r:-4deg;box-shadow:-6px 10px 16px rgba(60,40,20,.35)">
+<img src="/_blob/2baea7968e1b953edc28d04b2dae6354" alt="Who's the Clown? by Audrey Hobert, album cover" style="width:96px;height:96px;display:block;object-fit:cover">
+<img class="clamp" src="/_blob/51828b4fc770805f57355aa9cc9e01f4" alt="" style="position:absolute;left:16px;top:-24px;width:64px;height:auto">
+</div>
+<img src="/_blob/b9a8a399b49fa327bac9b75d18adf4cd" alt="my album of the year: Locket, by Madison Beer" style="position:absolute;left:765px;top:100px;width:160px;height:42px;transform:rotate(2deg)">
+<div class="clamped" style="position:absolute;left:792px;top:174px;width:96px;height:96px;transform:rotate(4deg);--r:4deg;box-shadow:6px 10px 16px rgba(60,40,20,.35)">
+<img src="/_blob/f8da53054ac3e926767ed8e01b905ae7" alt="Locket by Madison Beer, album cover" style="width:96px;height:96px;display:block;object-fit:cover">
+<img class="clamp" src="/_blob/5e836d10f82fbceb14bbab46528dc3f3" alt="" style="position:absolute;left:16px;top:-24px;width:64px;height:auto">
+</div>
+
+<!-- where i'm at · find me · skills -->
+<div class="inforow" style="position:absolute;left:160px;right:160px;top:868px;transform:translateY(-100%);display:flex;justify-content:space-between;gap:40px;border-top:1px dashed #CFC6B6;border-bottom:1px dashed #CFC6B6;padding:20px 0;font-size:15px">
+<div style="flex:none">
+<div style="font-size:11px;color:#6E675C;letter-spacing:1.5px">WHERE I'M AT</div>
+<div style="display:grid;grid-template-columns:120px auto;grid-auto-rows:34px;align-items:center;margin-top:8px"><span style="color:#6E675C">2026 – current</span><span>platform engineer intern @ suncorp</span><span style="color:#6E675C">2026 – current</span><span>treasurer @ uqlit</span><span style="color:#6E675C">2025 – current</span><span>freelance design @ studio_17</span></div>
+</div>
+<div style="flex:none">
+<div style="font-size:11px;color:#6E675C;letter-spacing:1.5px">FIND ME</div>
+<div style="display:grid;grid-auto-rows:34px;align-items:center;justify-items:start;margin-top:8px"><a href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener">linkedin ↗</a><a href="#">email ↗</a><a href="#">goodreads ↗</a></div>
+</div>
+<div style="flex:none">
+<div style="font-size:11px;color:#6E675C;letter-spacing:1.5px">SKILLS</div>
+<div style="display:grid;grid-template-columns:repeat(5,30px);grid-auto-rows:34px;column-gap:8px;align-items:center;margin-top:8px">
+<img src="/_blob/0ebda08cee1836cc0ead8ed96b2f795f" alt="Figma" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/809c2d374c746ffc5854718fbb92a6ff" alt="Miro" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/5ee6f296f69134c2ba23bdcd1d4a8d66" alt="Canva" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/e8493de8d4a8cd48971aea5564fa6389" alt="Premiere Pro" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/4e1509175dcaac78dde48e46053a23b8" alt="DaVinci Resolve" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/c6e8624212b3edcd98501e5a3137a1a8" alt="HTML" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/1c97bc34b30792a4c1779e8ac6855fc1" alt="CSS" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/f0d812b260f5a66e257693a885558572" alt="JavaScript" style="width:30px;height:30px;object-fit:contain;display:block">
+<img src="/_blob/aec2a3aa957a0949ac8f7b8238925d09" alt="Vim" style="width:30px;height:30px;object-fit:contain;display:block">
+<svg role="img" aria-label="Claude" width="30" height="30" style="display:block" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#D97757"/><g transform="translate(6 6) scale(.9167)"><path fill="#FFFFFF" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></svg>
+<svg role="img" aria-label="React Native" width="30" height="30" style="display:block" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#20232A"/><g transform="translate(5 5)"><path fill="#61DAFB" d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></g></svg>
+<svg role="img" aria-label="OpenAI" width="30" height="30" style="display:block" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#0D0D0D"/><g transform="translate(6 6) scale(.9167)"><path fill="#FFFFFF" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></g></svg>
+<svg role="img" aria-label="Adobe Illustrator" width="30" height="30" style="display:block" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#330000"/><g transform="translate(6 6) scale(.9167)"><path fill="#FF9A00" d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></g></svg>
+</div>
+</div>
+</div>
+</div>
+
+<!-- title: jelly letters + subtitle, centred, not moved by the parallax -->
+<div style="position:absolute;left:0;width:1440px;top:306px;display:flex;flex-direction:column;align-items:center;pointer-events:none">
+<h1 aria-label="Ellie Feng" style="pointer-events:auto;margin:0;display:flex;justify-content:center;align-items:flex-end">
+<img class="bead" src="/_blob/3314adb0b2a318051d69f56bc9d5278e" alt="" style="position:relative;width:88px;height:auto;transform:rotate(-6deg)">
+<img class="bead" src="/_blob/a8cdd67766a78906da0a21204f7c8145" alt="" style="position:relative;width:52px;height:auto;margin-left:4px;transform:rotate(4deg)">
+<img class="bead" src="/_blob/fcd763e2033b760f5652a9e313200729" alt="" style="position:relative;width:52px;height:auto;margin-left:4px;transform:rotate(-3deg)">
+<img class="bead" src="/_blob/7eff90b4385432044a441f60c95b0a9d" alt="" style="position:relative;width:45px;height:auto;margin-left:4px;transform:rotate(7deg)">
+<img class="bead" src="/_blob/bed24b8aaf68f0ce4e777f12ea232c4a" alt="" style="position:relative;width:88px;height:auto;margin-left:4px;transform:rotate(-4deg)">
+</h1>
+<div style="margin-top:18px;text-align:center">
+<p class="sub" aria-label="designs experiences that make u feel" style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:34px;line-height:1.1;display:flex;align-items:center;gap:10px;pointer-events:auto"><span aria-hidden="true">designs experiences that make u</span><span aria-hidden="true" style="display:inline-flex;align-items:center"><img class="bead" src="/_blob/5f9ef98c609a168545128f50a980865e" alt="" style="width:40px;height:auto;transform:rotate(-5deg)"><img class="bead" src="/_blob/1cf379d3e4b2c0b285f89acc9d44b892" alt="" style="width:40px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/_blob/ca39453c72928016387edd8e834bb6bd" alt="" style="width:40px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/_blob/205e34b5662c54f3d855092f929df6e4" alt="" style="width:40px;height:auto;margin-left:-2px;transform:rotate(6deg)"></span></p>
+</div>
+</div>
+
+<!-- ============ about: straight after the title page ============ -->
+<div id="about" style="position:absolute;left:160px;right:160px;top:900px;padding:40px 0;border-bottom:1px dashed #CFC6B6">
+<div style="display:flex;gap:40px;align-items:center">
+<div class="rv" style="flex:1 1 0;min-width:0">
+<h2 aria-label="hi, i'm ellie" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:42px;line-height:1;display:flex;align-items:flex-end;gap:12px"><span aria-hidden="true" style="padding-bottom:3px">hi, i'm</span><span aria-hidden="true" style="display:inline-flex;align-items:center;padding-bottom:9px"><img class="bead" src="/_blob/1cf379d3e4b2c0b285f89acc9d44b892" alt="" style="width:46px;height:auto;transform:rotate(-5deg)"><img class="bead" src="/_blob/86dcde1a8f0b3f7054b5a64452dd6cde" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/_blob/205e34b5662c54f3d855092f929df6e4" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/_blob/cd7ba39136caa03cec15571010fbea37" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(6deg)"><img class="bead" src="/_blob/8576985d3fbd1d331f690f43d9ab22de" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(-4deg)"></span></h2>
+<p style="margin:12px 0 0;font-size:16px;line-height:1.7;color:#3A3631;max-width:560px">a product and website designer based in brisbane. right now i'm a platform engineer intern at suncorp. i'm passionate about designing experiences that make you <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">feel</span><span aria-hidden="true" style="display:inline-flex;align-items:flex-end;vertical-align:-7px;margin-left:2px"><img class="bead" src="/_blob/2f0af2f99a27f3c2d722af6868fb1305" alt="" style="position:relative;width:23px;height:auto;margin-left:0px;transform:rotate(-6deg)"><img class="bead" src="/_blob/3314adb0b2a318051d69f56bc9d5278e" alt="" style="position:relative;width:25px;height:auto;margin-left:1px;transform:rotate(4deg)"><img class="bead" src="/_blob/bed24b8aaf68f0ce4e777f12ea232c4a" alt="" style="position:relative;width:25px;height:auto;margin-left:1px;transform:rotate(-3deg)"><img class="bead" src="/_blob/a8cdd67766a78906da0a21204f7c8145" alt="" style="position:relative;width:14px;height:auto;margin-left:1px;transform:rotate(6deg)"></span></p>
+<a class="jelly j-blue" href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener" style="margin-top:20px;font-size:15px;padding:10px 20px 10px 12px"><span aria-hidden="true" style="width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.95);color:#0A66C2;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;font-family:Arial,sans-serif;text-shadow:none">in</span><span>say hi on linkedin ↗</span></a>
+</div>
+<div class="rv" style="flex:0 0 200px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;--rd:.15s">
+<div style="width:170px;background:#FFFDF8;padding:9px 9px 26px;box-sizing:border-box;transform:rotate(4deg);box-shadow:0 10px 20px rgba(60,40,20,.22)">
+<img src="/_blob/3a2abdddf5de4489ed78e488de0ddd59" alt="Ellie at the Story Bridge at night" style="width:152px;height:150px;object-fit:cover;display:block">
+</div>
+<img src="/_blob/0377b13a264d4f016e389dc1ca0bd31b" alt="Greetings from Brisbane!" style="display:block;width:170px;height:63px">
+</div>
+</div>
+</div>
+
+<!-- featured heading, centred over the section -->
+<!-- ============ stickers + washi tape below the title page ============ -->
+<div data-stickers style="position:absolute;left:0;top:0;width:1440px;height:2374px;pointer-events:none">
+<img class="stk" src="/_blob/5e3539108a276ba9e6d8c7ee368645fb" alt="" style="position:absolute;left:800px;top:1292px;width:96px;height:auto;transform:rotate(-8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/e790f6a199f623eaed57ed67f4a53369" alt="" style="position:absolute;left:1110px;top:1284px;width:160px;height:auto;transform:rotate(6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/bddf6d01ce601a235d7be3c55b5a2c22" alt="" style="position:absolute;left:420px;top:1622px;width:120px;height:auto;transform:rotate(-6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/ff8b11f0ac89fe80ebd86c76580311d6" alt="" style="position:absolute;left:176px;top:1616px;width:80px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/89f8ffa03844de7399d5f841033b8664" alt="" style="position:absolute;left:800px;top:960px;width:150px;height:auto;transform:rotate(-5deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img src="/_blob/e5b62aa8d1c61bbfb016f5de8887f472" alt="" style="position:absolute;left:832px;top:946px;width:88px;height:25px;object-fit:cover;opacity:.88;transform:rotate(3deg);clip-path:polygon(3% 0,97% 0,100% 18%,96% 34%,100% 50%,96% 66%,100% 82%,97% 100%,3% 100%,0 82%,4% 66%,0 50%,4% 34%,0 18%);pointer-events:none">
+<img class="stk" src="/_blob/7fa9b7d437c27fb9445dfd9e735904d5" alt="" style="position:absolute;left:968px;top:1044px;width:86px;height:auto;transform:rotate(6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img src="/_blob/619dd4dfdaa5442fb3dc64e4a14fe38a" alt="" style="position:absolute;left:1138px;top:922px;width:92px;height:26px;object-fit:cover;opacity:.88;transform:rotate(-3deg);clip-path:polygon(3% 0,97% 0,100% 18%,96% 34%,100% 50%,96% 66%,100% 82%,97% 100%,3% 100%,0 82%,4% 66%,0 50%,4% 34%,0 18%);pointer-events:none">
+<img class="stk" src="/_blob/336fc2a2cf265e0587059bb2f7c3247a" alt="" style="position:absolute;left:1004px;top:1138px;width:84px;height:auto;transform:rotate(-12deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/96e8b414b10f16d129374323df171593" alt="" style="position:absolute;left:976px;top:2286px;width:100px;height:auto;transform:rotate(8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/1b7ff7c34c1848ed93ae03ce26eaa54c" alt="" style="position:absolute;left:318px;top:1630px;width:48px;height:auto;transform:rotate(8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/706d2044edd72852b9153cab96078eb6" alt="" style="position:absolute;left:724px;top:1124px;width:64px;height:auto;transform:rotate(-6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/600872119f7852925c6efdcd71f70e85" alt="" style="position:absolute;left:990px;top:2176px;width:60px;height:auto;transform:rotate(10deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img src="/_blob/9bd92a9bc0341ad7c13f5ec89a2e46f8" alt="" style="position:absolute;left:1182px;top:1278px;width:30px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))">
+<img src="/_blob/ca87334c60f1c0e29aa10a1a6ac162a1" alt="" style="position:absolute;left:206px;top:1608px;width:26px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))">
+</div>
+
+<div class="rv" style="position:absolute;left:160px;top:1280px;text-align:left">
+<h2 aria-label="projects" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap"><span aria-hidden="true" style="display:inline-flex;align-items:center"><img class="bead" src="/_blob/73d5828eab02ce5995447b13bdd1cc97" alt="" style="width:50px;height:auto;transform:rotate(-6deg)"><img class="bead" src="/_blob/3c82b285075668b8a3d153cb6a5847ba" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/_blob/a13afb3a20e519b8560cedf6418eb050" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/_blob/4190714fa1452cd6ef7c66a2371c1b48" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(7deg)"><img class="bead" src="/_blob/1cf379d3e4b2c0b285f89acc9d44b892" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-5deg)"><img class="bead" src="/_blob/198de643ae3a665a16f2ce523ef37e03" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(3deg)"><img class="bead" src="/_blob/dbab89b576d4583585c98f43bfd34e60" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-7deg)"><img class="bead" src="/_blob/31d9e31d4d3d2b3accef4ca2bc77a26f" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(5deg)"></span></h2>
+<p style="margin:10px 0 0;font-size:14px;color:#6E675C">pick a glowing case off the shelf, then drag the disc into the player.</p>
+</div>
+
+<!-- ============ FEATURED PROJECTS: shelf, monitor, player ============ -->
+<div id="featured" style="position:absolute;left:56px;top:1180px;width:1440px;height:900px;pointer-events:none">
+<div class="Lb">
+<div class="rv" style="position:absolute;left:104px;top:210px;width:352px;--rd:.1s">
+<div style="border-top:1px solid #24201C">
+<sc-for list="{{index}}" as="ix" hint-placeholder-count="3">
+<div class="ixr" style="width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #24201C;color:#24201C">
+<span style="font-size:12px;color:#6E675C">{{ix.num}}</span>
+<span><button onClick="{{ix.pick}}" aria-label="{{ix.label}}" style="display:block;padding:0;border:none;background:none;cursor:pointer;text-align:left;font-family:'Instrument Serif',serif;font-size:28px;line-height:1;color:inherit">{{ix.title}}</button><a href="{{ix.url}}" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;color:#6E675C;margin-top:4px;text-decoration:underline;text-underline-offset:2px">{{ix.host}} ↗</a></span>
+<span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background:{{ix.bg}};box-shadow:0 0 0 1px rgba(0,0,0,.15)"></span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- ============ MID LAYER: the tv + cabinet ============ -->
+<div class="Lm">
+
+
+<!-- widescreen aluminium display on a stand (cinema-display style, unbranded) -->
+<svg aria-hidden="true" class="rv" style="--rd:.25s;position:absolute;left:730px;top:688px;overflow:visible" width="260" height="98" viewBox="0 0 260 98">
+<defs>
+<linearGradient id="alu" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B4B6BA"/><stop offset=".25" stop-color="#D9DADD"/><stop offset=".45" stop-color="#ECEDEF"/><stop offset=".6" stop-color="#E2E3E5"/><stop offset=".85" stop-color="#C3C5C8"/><stop offset="1" stop-color="#A9ABAF"/></linearGradient>
+<linearGradient id="aluV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+<linearGradient id="foot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F4F5"/><stop offset=".45" stop-color="#D8D9DC"/><stop offset="1" stop-color="#AFB1B5"/></linearGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
+</defs>
+<ellipse cx="130" cy="97" rx="120" ry="4" fill="rgba(0,0,0,.35)" filter="url(#soft)"/>
+<path d="M59 0 H201 V42 C201 66 222 78 248 82 V86 H12 V82 C38 78 59 66 59 42 Z" fill="url(#alu)"/>
+<path d="M59 0 H201 V42 C201 66 222 78 248 82 V86 H12 V82 C38 78 59 66 59 42 Z" fill="url(#aluV)"/>
+<rect x="10" y="84" width="240" height="10" rx="3" fill="url(#foot)"/>
+<rect x="14" y="84.5" width="232" height="1" fill="#FFFFFF" opacity=".9"/>
+</svg>
+<div class="rv" style="--rd:.2s;position:absolute;left:496px;top:210px;width:728px;height:479px;border-radius:5px;background:linear-gradient(180deg,#E9EAEC 0%,#DCDDDF 6%,#D6D7DA 50%,#D0D1D4 94%,#C3C4C7 100%);box-shadow:inset 0 0 0 1px #B1B3B6,inset 0 1px 0 #FAFAFB,inset 0 -1px 0 #A5A7AA,0 1px 2px rgba(0,0,0,.22),0 22px 36px rgba(50,35,20,.22)">
+
+<div aria-hidden="true" style="position:absolute;left:23px;top:23px;width:682px;height:427px;background:#3A3B3E;box-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.10)"></div>
+<div style="position:absolute;left:24px;top:24px;width:680px;height:425px;background:#0C0D10;overflow:hidden">
+<sc-if value="{{showIdle}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;background:#3A7BD5">
+<img src="/_blob/104f1b12ca0cb31f22657f46ee24ae80" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;left:30px;top:40px"><div class="bx"><div class="by">
+<div style="width:96px;height:42px;border-radius:50%;background:#F7B9C9;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10',sans-serif;font-size:27px;color:#0B0F1A">ellie</div>
+</div></div></div>
+<div class="blink" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:30px;color:#FFFFFF;letter-spacing:4px;text-shadow:0 1px 3px rgba(0,30,80,.5)">INSERT DISC</div>
+<div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:18px;color:#DCEBFF;letter-spacing:2px;text-shadow:0 1px 3px rgba(0,30,80,.5)">PICK A GLOWING CASE OFF THE SHELF</div>
+</div>
+</sc-if>
+<sc-if value="{{showPlay}}" hint-placeholder-val="{{ false }}">
+<div class="pwr" style="position:absolute;inset:0;background:{{cur.screen}}">
+<sc-if value="{{tabSite}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;overflow-y:auto;background:#fff">
+<sc-if value="{{isUqlit}}" hint-placeholder-val="{{ false }}"><img src="/_blob/5fa801229bc2e80bb9d7ffe1ce002efd" alt="uqlit.com, the whole home page" style="width:100%;display:block"></sc-if>
+<sc-if value="{{isHyphae}}" hint-placeholder-val="{{ false }}"><img src="/_blob/a5bd38d56e898a550b8b7beb8cc558b6" alt="hyphae.space, the whole home page" style="width:100%;display:block"></sc-if>
+<sc-if value="{{isHbh}}" hint-placeholder-val="{{ false }}"><img src="/_blob/4ee455e548c4767a731f7d9dce19218d" alt="hopebyhandcharity.org, the whole home page" style="width:100%;display:block"></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{tabScenes}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:30px 34px;box-sizing:border-box">
+<div style="font-family:'Jersey 10',sans-serif;font-size:30px;letter-spacing:2px;color:#E6E9F5">SCENE SELECTION</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{cur.scenes}}" as="sc" hint-placeholder-count="3">
+<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:14px 12px;height:250px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-family:'Jersey 10',sans-serif;font-size:46px;line-height:.9;color:{{cur.accent}}">{{sc.n}}</div>
+<div style="font-family:'Jersey 10',sans-serif;font-size:23px;line-height:1;color:#F2EEE4;margin-top:auto">{{sc.t}}</div>
+<div style="font-size:12px;line-height:1.4;color:#C9C4BA;margin-top:6px">{{sc.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{tabExtras}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:30px 34px 34px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-family:'Jersey 10',sans-serif;font-size:30px;letter-spacing:2px;color:#E6E9F5">SPECIAL FEATURES</div>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{cur.extras}}" as="x" hint-placeholder-count="4">
+<div style="font-family:'Jersey 10',sans-serif;font-size:24px;line-height:1.05;color:#F2EEE4"><span style="color:{{cur.accent}}">✦ </span>{{x.t}}</div>
+</sc-for>
+</div>
+<div style="margin-top:auto;font-family:'Jersey 10',sans-serif;font-size:20px;letter-spacing:1px;color:{{cur.accent}}">{{cur.live}} ↗</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showOff}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:#050607"></div>
+</sc-if>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 35%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 30%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)"></div>
+</div>
+
+<svg aria-hidden="true" style="position:absolute;left:357px;top:456px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))" width="14" height="17" viewBox="0 0 24 29"><path fill="#A9ABAE" d="M19.67 15.42c-.03-3.03 2.47-4.49 2.58-4.56-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.64 1.1-4.58 1.1-.95 0-2.4-1.07-3.95-1.04-2.03.03-3.9 1.18-4.95 3-2.11 3.66-.54 9.08 1.52 12.05 1 1.45 2.2 3.09 3.77 3.03 1.51-.06 2.08-.98 3.91-.98 1.82 0 2.34.98 3.94.95 1.63-.03 2.66-1.48 3.66-2.94 1.15-1.69 1.63-3.32 1.66-3.4-.04-.02-3.17-1.22-3.19-4.84zM16.67 6.52c.83-1.01 1.39-2.41 1.24-3.81-1.2.05-2.65.8-3.51 1.81-.77.89-1.45 2.32-1.27 3.69 1.34.1 2.71-.68 3.54-1.69z"/></svg>
+<div style="position:absolute;right:12px;top:452px;height:24px;display:flex;align-items:center;gap:6px">
+<button onClick="{{channel}}" aria-label="Change channel: site, scenes, extras" style="height:24px;min-width:34px;padding:0 6px;border:none;border-radius:4px;background:transparent;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:1.2px;color:#8C8E92;text-shadow:0 1px 0 rgba(255,255,255,.8)">CH ›</button>
+<button onClick="{{power}}" aria-label="Power" style="width:24px;height:24px;border:none;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="#8C8E92" stroke-width="2" stroke-linecap="round"><path d="M9 2v7"/><path d="M5 4.5a6 6 0 1 0 8 0"/></svg></button>
+<span aria-hidden="true" style="width:4px;height:4px;margin-right:6px;border-radius:50%;background:{{ledCol}};box-shadow:0 0 5px {{ledCol}}"></span>
+</div>
+</div>
+
+<!-- the collection: bigger DVDs standing on an open wall shelf -->
+<div class="rv" style="position:absolute;left:112px;top:532px;width:336px;height:312px;--rd:.15s">
+<div class="row" style="left:0;zoom:1.333">
+<sc-for list="{{shelf}}" as="d" hint-placeholder-count="20">
+<sc-if value="{{d.isProj}}" hint-placeholder-val="{{ false }}">
+<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<span class="gl"></span>
+<span class="sh" style="color:{{d.fg}}">PROJECT</span>
+<span class="st" style="font-family:'Jersey 10',sans-serif;font-size:14px;letter-spacing:1px;color:{{d.fg}}">{{d.title}}</span>
+<span class="rb" style="background:#151413;color:#FFD84D;font-size:7px">★</span>
+</button>
+</sc-if>
+<sc-if value="{{d.isFilm}}" hint-placeholder-val="{{ true }}">
+<div class="spine film" role="img" aria-label="{{d.label}}" style="background:{{d.bg}}">
+<span class="sh" style="color:{{d.hc}};font-style:{{d.hi}}">{{d.house}}</span>
+<span class="st"><span style="font-family:{{d.p1.f}};font-size:{{d.p1.z}};color:{{d.p1.c}};letter-spacing:{{d.p1.l}};background:{{d.p1.g}};-webkit-background-clip:{{d.p1.k}};background-clip:{{d.p1.k}};-webkit-text-fill-color:{{d.p1.x}}">{{d.p1.t}}</span><span style="font-family:{{d.p2.f}};font-size:{{d.p2.z}};color:{{d.p2.c}};letter-spacing:{{d.p2.l}}">{{d.p2.t}}</span><span style="font-family:{{d.p3.f}};font-size:{{d.p3.z}};color:{{d.p3.c}};letter-spacing:{{d.p3.l}}">{{d.p3.t}}</span></span>
+<span class="rb" style="background:{{d.rb}};color:{{d.rc}};border:{{d.rd}}">{{d.rating}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" class="rv" style="position:absolute;left:104px;top:844px;width:352px;height:14px;--rd:.15s;background:linear-gradient(#D9A06B,#B97A45);border-radius:2px;box-shadow:0 2px 0 #8E5A2E,0 10px 14px rgba(60,40,20,.28)"></div>
+<div aria-hidden="true" class="rv" style="position:absolute;left:146px;top:858px;width:10px;height:14px;--rd:.15s;background:#8E5A2E"></div>
+<div aria-hidden="true" class="rv" style="position:absolute;left:404px;top:858px;width:10px;height:14px;--rd:.15s;background:#8E5A2E"></div>
+</div>
+
+<!-- ============ the player cubby (above the dim, so you can drop into it) ============ -->
+<div class="Lm" style="z-index:20">
+<div data-drop class="rv" style="--rd:.3s;position:absolute;left:565px;top:780px;width:590px;height:120px;border-radius:12px;box-shadow:{{dropRing}}">
+<!-- a slim gloss-black blu-ray player, after Ellie's own -->
+<div aria-hidden="true" style="position:absolute;left:21px;top:6px;width:548px;height:10px;background:linear-gradient(#36363B,#1C1C1F 60%,#111113);clip-path:polygon(1.2% 0,98.8% 0,100% 100%,0 100%)"></div>
+<div style="position:absolute;left:15px;top:16px;width:560px;height:76px;border-radius:2px 2px 3px 3px;background:linear-gradient(#2B2B30 0,#101012 4%,#060607 48%,#0C0C0E 74%,#151518 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 14px -6px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.4)">
+<!-- glossy reflections across the front -->
+<div aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;background:linear-gradient(104deg,rgba(255,255,255,0) 8%,rgba(255,255,255,.07) 14%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 58%,rgba(255,255,255,.05) 63%,rgba(255,255,255,0) 70%),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,0) 30%);pointer-events:none;z-index:3"></div>
+<!-- panel seams -->
+<span aria-hidden="true" style="position:absolute;left:160px;top:4px;width:1px;height:48px;background:rgba(255,255,255,.07)"></span>
+<span aria-hidden="true" style="position:absolute;left:420px;top:4px;width:1px;height:48px;background:rgba(255,255,255,.09)"></span>
+<!-- disc slot, hidden behind the glass -->
+<div aria-hidden="true" style="position:absolute;left:168px;top:25px;width:244px;height:3px;background:#020202;border-bottom:1px solid #1F1F22;border-radius:1px"></div>
+<!-- the tray: a real plane in perspective, so the disc lies flat in it -->
+<div aria-hidden="true" class="tray" style="position:absolute;z-index:6;left:170px;top:28px;width:240px;height:44px;transform:translateY({{trayY}}) scaleY({{trayS}});transform-origin:top center;opacity:{{trayOp}}">
+<div style="position:absolute;left:0;top:0;width:240px;height:1px;perspective:1300px;perspective-origin:50% 0">
+<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-80deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
+<span style="position:absolute;left:42px;top:7px;width:156px;height:156px;border-radius:50%;background:#0B0B0C;box-shadow:inset 0 0 0 2px #333"></span>
+<sc-if value="{{trayU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/557b4604daaa84daa6ad7dfcf3c15d5b" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/61eea6e851c973acdac3f6433c9c9f94" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/86ec03e832660e812e8e00111e049e34" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayOther}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;background:{{trayDisc}};box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)"><span style="position:absolute;left:52px;top:52px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.6)"></span><span style="position:absolute;left:68px;top:68px;width:14px;height:14px;border-radius:50%;background:#121213"></span></span></sc-if>
+</div>
+</div>
+<div style="position:absolute;left:-18px;top:33px;width:276px;height:8px;background:#0E0E10;border-top:1px solid #3A3A3D;border-radius:0 0 3px 3px"></div>
+</div>
+<!-- lit blue disc logo -->
+<svg aria-hidden="true" width="44" height="26" viewBox="0 0 44 26" style="position:absolute;left:12px;top:14px;overflow:visible;filter:drop-shadow(0 0 3px #3E8BFF) drop-shadow(0 0 8px rgba(62,139,255,.8))">
+<ellipse cx="22" cy="10" rx="14" ry="8" fill="none" stroke="#9CCBFF" stroke-width="2"/>
+<ellipse cx="22" cy="10" rx="6" ry="3.4" fill="none" stroke="#CFE6FF" stroke-width="1.6"/>
+<circle cx="22" cy="10" r="1.4" fill="#EAF4FF"/>
+<text x="22" y="24.5" text-anchor="middle" font-family="Instrument Sans,Helvetica,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#9CCBFF">disc</text>
+</svg>
+<!-- wordmark -->
+<div aria-hidden="true" style="position:absolute;left:160px;width:260px;top:17px;text-align:center;font-family:Helvetica,Arial,sans-serif;line-height:1">
+<div style="font-size:13px;font-weight:700;letter-spacing:.2px;color:#E4E4E8">Panasonic</div>
+<div style="margin-top:3px;font-size:6px;font-weight:600;letter-spacing:.8px;color:#9A9AA2">DMP-BD35</div>
+</div>
+<!-- display, glowing through the dark glass -->
+<div style="position:absolute;left:432px;top:10px;width:104px;height:24px;border-radius:2px;background:linear-gradient(#030304,#0A0A0C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);display:flex;align-items:center;justify-content:{{ledJust}};overflow:hidden;white-space:nowrap;font-family:'Jersey 10',sans-serif;font-size:16px;letter-spacing:2px;color:#8FD0FF;text-shadow:0 0 4px rgba(110,190,255,.9),0 0 10px rgba(80,160,255,.5)"><span class="{{ledCls}}">{{led}}</span></div>
+<div aria-hidden="true" style="position:absolute;left:432px;top:38px;width:104px;display:flex;justify-content:space-between;align-items:center;font-family:Helvetica,Arial,sans-serif;font-size:5px;font-weight:700;letter-spacing:.6px;color:#8C8C94">
+<span>BLU-RAY DISC PLAYER</span><span style="font-style:italic;font-size:6px;color:#B4B4BC">BD LIVE</span>
+</div>
+<span aria-hidden="true" style="position:absolute;left:543px;top:14px;width:9px;height:14px;border:1px solid #5A5A62;border-radius:1px 4px 1px 1px;font:700 4px Helvetica,Arial,sans-serif;color:#8C8C94;display:flex;align-items:center;justify-content:center">SD</span>
+<!-- brushed chrome strip under the glass -->
+<div aria-hidden="true" style="position:absolute;left:0;top:56px;width:420px;height:4px;background:linear-gradient(90deg,#8E8E94,#E9E9EE 18%,#B7B7BD 40%,#F4F4F7 62%,#A1A1A7 85%,#D5D5DA);box-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(0,0,0,.4)"></div>
+<div aria-hidden="true" style="position:absolute;left:0;top:61px;width:420px;height:15px;background:linear-gradient(#0B0B0D,#18181B);border-radius:0 0 0 3px"></div>
+<!-- the control flap: buttons and an SD card slot -->
+<div style="position:absolute;left:420px;top:52px;width:140px;height:24px;background:linear-gradient(#1D1D21,#0B0B0D 60%,#141417);border-top:1px solid #3A3A40;border-radius:0 0 3px 0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)">
+<span aria-hidden="true" style="position:absolute;left:10px;top:8px;width:10px;height:6px;border-radius:1px;background:linear-gradient(#4A4A50,#26262A);box-shadow:0 1px 0 #000"></span>
+<span aria-hidden="true" style="position:absolute;left:24px;top:8px;width:10px;height:6px;border-radius:1px;background:linear-gradient(#4A4A50,#26262A);box-shadow:0 1px 0 #000"></span>
+<span aria-hidden="true" style="position:absolute;left:38px;top:8px;width:10px;height:6px;border-radius:1px;background:linear-gradient(#4A4A50,#26262A);box-shadow:0 1px 0 #000"></span>
+<span aria-hidden="true" style="position:absolute;left:56px;top:8px;width:26px;height:5px;border-radius:1px;background:#030303;box-shadow:inset 0 0 0 1px #3C3C42"></span>
+<button onClick="{{eject}}" aria-label="Eject disc" style="position:absolute;left:92px;top:4px;width:38px;height:15px;padding:0;background:linear-gradient(#EF4743,#B71C1C);border:1px solid #6E1212;border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 8px rgba(229,57,53,.45)"><svg width="10" height="9" viewBox="0 0 16 14" aria-hidden="true"><path d="M8 1 L14 8 H2 Z M2 10 H14 V13 H2 Z" fill="#FFFFFF"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ FRONT LAYER: the case (standard 135 x 190 mm, 14 mm spine, at 2.5px/mm) ============ -->
+<sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:-260px;width:1960px;top:-1180px;height:2374px;pointer-events:auto;background:rgba(40,32,24,.55);z-index:10"></div>
+<div class="Lf" style="z-index:25">
+<div style="position:absolute;left:-56px;top:0;transform:translateX({{caseShift}});transition:transform .95s cubic-bezier(.4,0,.2,1)">
+<div class="case" style="position:absolute;left:190px;top:200px;width:740px;height:475px;transform:{{caseTf}};transition:{{caseTr}};transform-style:{{caseTs}};perspective:{{caseP}}">
+<!-- spine face: what faces you while the case turns off / back onto the shelf -->
+<div aria-hidden="true" style="position:absolute;left:320px;top:0;width:32px;height:475px;transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px">
+<div class="spine" style="position:absolute;left:0;top:0;height:220px;margin:0;transform:scale(2.134,2.159);transform-origin:0 0;background:{{sel.spineBg}}">
+<span class="sh" style="color:{{sel.fg}}">PROJECT</span>
+<span class="st" style="font-family:'Jersey 10',sans-serif;font-size:14px;letter-spacing:1px;color:{{sel.fg}}">{{sel.upper}}</span>
+<span class="rb" style="background:#151413;color:#FFD84D;font-size:7px">★</span>
+</div>
+</div>
+
+<!-- back half: black plastic with the disc hub -->
+<div aria-hidden="true" style="position:absolute;left:352px;top:0;width:356px;height:475px;background:{{sel.case}};border-radius:5px 12px 12px 5px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 1px {{sel.caseEdge}},inset 0 0 40px rgba(255,255,255,.18)"></div>
+<div aria-hidden="true" style="position:absolute;left:352px;top:0;width:14px;height:475px;background:repeating-linear-gradient(to bottom,{{sel.caseEdge}} 0 6px,{{sel.caseDark}} 6px 8px);border-radius:5px 0 0 5px"></div>
+<div aria-hidden="true" style="position:absolute;left:379px;top:81px;width:312px;height:312px;border-radius:50%;box-shadow:inset 0 0 0 2px {{sel.caseDark}},inset 0 0 22px rgba(0,0,0,.35)"></div>
+<div aria-hidden="true" style="position:absolute;left:510px;top:212px;width:50px;height:50px;border-radius:50%;background:radial-gradient({{sel.caseEdge}} 40%,{{sel.caseDark}} 42%,{{sel.caseDark}} 60%,{{sel.caseEdge}} 62%)"></div>
+
+<!-- the disc: 120mm = 300px -->
+<button onPointerDown="{{discDown}}" onPointerMove="{{discMove}}" onPointerUp="{{discUp}}" onPointerCancel="{{discCancel}}" onClick="{{discClick}}" aria-label="{{sel.discLabel}}" style="position:absolute;left:385px;top:87px;width:300px;height:300px;border-radius:50%;border:none;padding:0;cursor:{{discCursor}};touch-action:none;pointer-events:{{discPE}};z-index:{{discZ}};background:{{sel.bg}};background-image:conic-gradient(from 200deg,rgba(255,255,255,0),rgba(255,255,255,.28) 12%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.22) 62%,rgba(255,255,255,0) 75%);box-shadow:{{discShadow}},inset 0 0 0 1px rgba(255,255,255,.3);opacity:{{discOp}};transform:{{discTf}};transition:{{discTr}};display:flex;align-items:center;justify-content:center">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/557b4604daaa84daa6ad7dfcf3c15d5b" alt="" draggable="false" style="position:absolute;inset:0;width:300px;height:300px;border-radius:50%;display:block;pointer-events:none"><span style="position:absolute;left:138px;top:138px;width:24px;height:24px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.7)"></span></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/61eea6e851c973acdac3f6433c9c9f94" alt="" draggable="false" style="position:absolute;inset:0;width:300px;height:300px;border-radius:50%;display:block;pointer-events:none"><span style="position:absolute;left:138px;top:138px;width:24px;height:24px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.7)"></span></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/86ec03e832660e812e8e00111e049e34" alt="" draggable="false" style="position:absolute;inset:0;width:300px;height:300px;border-radius:50%;display:block;pointer-events:none"><span style="position:absolute;left:138px;top:138px;width:24px;height:24px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.7)"></span></sc-if>
+<sc-if value="{{notU}}" hint-placeholder-val="{{ true }}">
+<span style="position:absolute;inset:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></span>
+<span style="position:absolute;top:50px;left:20px;right:20px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:42px;line-height:.9;color:{{sel.fg}}">{{sel.upper}}</span>
+<span style="position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:2px;font-weight:700;color:{{sel.fg}};opacity:.85">PROJECT {{sel.num}} · {{sel.year}}</span>
+<span style="width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center"><span style="width:30px;height:30px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.8)"></span></span>
+</sc-if>
+</button>
+
+<!-- front half: swings open from the right edge on its spine hinge -->
+<div class="cover" style="position:absolute;left:366px;top:0;width:342px;height:475px;transform:{{coverTf}};z-index:2">
+<div class="face" style="background:{{sel.case}};border-radius:4px 12px 12px 4px;box-shadow:inset 0 0 0 1px {{sel.caseEdge}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/503c9cce6028ef053c54c314d2076f54" alt="uqlit DVD cover: now showing UQLIT, the website, special edition" style="position:absolute;left:8px;top:8px;width:326px;height:459px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/38854f43660f12da952e8dece3796e39" alt="hope by hand DVD cover: Hope, made by hand." style="position:absolute;left:8px;top:8px;width:326px;height:459px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/0910e3f7852e7631b64d748fc9792283" alt="hyphae DVD cover: now showing hyphae, hyphae space" style="position:absolute;left:8px;top:8px;width:326px;height:459px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{notU}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:8px;top:8px;width:326px;height:459px;background:{{sel.bg}};overflow:hidden;border-radius:2px">
+<div style="height:34px;background:{{sel.band}};display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+<span style="font-size:15px;font-weight:800;font-style:italic;letter-spacing:2px;color:#fff">PROJECT</span>
+<span style="font-size:9px;font-weight:700;letter-spacing:2px;color:#fff;opacity:.85">ELLIE FENG · {{sel.num}}</span>
+</div>
+<div style="position:absolute;left:18px;top:52px;width:290px;height:226px;background:#fff;padding:6px;box-sizing:border-box;transform:rotate(-2deg);box-shadow:0 8px 16px rgba(0,0,0,.3)">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/cb729eb62a7f9a7c2b75c1f7844e9199" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/f4bb90452f4987771550ff2a477e0c05" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/f06796c0298d402ab1fc381b2c52ebce" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+<img src="/_blob/1125be38ebe58e3c86f54ad9892d1d00" alt="" style="position:absolute;left:96px;top:-16px;width:96px;height:30px;object-fit:contain;transform:rotate(4deg)">
+</div>
+<div style="position:absolute;left:18px;right:18px;top:296px;font-family:'Jersey 10',sans-serif;font-size:{{sel.coverZ}};line-height:.85;color:{{sel.fg}}">{{sel.upper}}</div>
+<div style="position:absolute;left:18px;right:18px;top:352px;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;line-height:1.15;color:{{sel.fg}}">{{sel.tag}}</div>
+<div style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:28px;height:28px;border-radius:4px;background:#151413;color:#FFD84D;display:flex;align-items:center;justify-content:center;font-size:15px">★</span><span style="font-size:9px;line-height:1.2;font-weight:600;color:{{sel.fg}}">my<br>work</span></span>
+<span style="font-size:9px;letter-spacing:1.5px;font-weight:700;color:{{sel.fg}};opacity:.85">{{sel.kindUp}} · {{sel.year}}</span>
+</div>
+</div>
+</sc-if>
+<div aria-hidden="true" style="position:absolute;left:8px;top:8px;width:326px;height:459px;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 55%);pointer-events:none"></div>
+</div>
+<div class="face" style="transform:rotateY(180deg);background:{{sel.case}};border-radius:12px 4px 4px 12px;box-shadow:inset 0 0 0 1px {{sel.caseEdge}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/9df3136e6fb0a2764ae59395b2a4a522" alt="uqlit insert: scene selection, what's inside, special features. Designed and built by Ellie Feng" style="position:absolute;left:10px;top:10px;width:322px;height:455px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/271def28194aafd175580770dfff63a9" alt="hope by hand insert: what's inside, five chapters of hope, special features" style="position:absolute;left:10px;top:10px;width:322px;height:455px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/c813cec504cc150ec1a7125aa5147d87" alt="hyphae insert: our three spaces, past events scene selection, community board" style="position:absolute;left:10px;top:10px;width:322px;height:455px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{notU}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:10px;top:10px;width:322px;height:455px;background:#F2EEE4;color:#151413;border-radius:2px;padding:20px 22px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:2px;font-weight:700;color:#6E675C">PROJECT · {{sel.num}}</div>
+<div style="font-family:'Jersey 10',sans-serif;font-size:46px;line-height:.85;margin-top:6px;color:{{sel.ink2}}">{{sel.upper}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:10px;font-weight:600">
+<span style="background:{{sel.bg}};color:{{sel.fg}};padding:3px 7px;border-radius:2px">{{sel.kind}}</span>
+<span style="background:#E2DDD2;padding:3px 7px;border-radius:2px">{{sel.year}}</span>
+</div>
+<div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;line-height:1.15;margin-top:10px;color:#2E2B27">{{sel.tag}}</div>
+<p style="margin:6px 0 0;font-size:12px;line-height:1.48;color:#2E2B27">{{sel.blurb}}</p>
+<div style="margin-top:auto;border-top:1px dashed #BDB6A8;padding-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:11px;line-height:1.4">
+<div><div style="color:#6E675C;font-weight:700;letter-spacing:1px;font-size:9px;margin-bottom:3px">SCENE SELECTION</div>
+<sc-for list="{{sel.scenes}}" as="sc" hint-placeholder-count="3"><div>{{sc.n}} {{sc.t}}</div></sc-for>
+</div>
+<div><div style="color:#6E675C;font-weight:700;letter-spacing:1px;font-size:9px;margin-bottom:3px">SPECIAL FEATURES</div>
+<sc-for list="{{sel.extras2}}" as="x" hint-placeholder-count="2"><div>{{x.t}}</div></sc-for>
+<div>{{sel.live}}</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+
+
+<button onClick="{{close}}" aria-label="Put the case back" style="position:absolute;left:690px;top:-18px;width:44px;height:44px;border-radius:50%;background:#FFFDF8;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.3)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151413" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+
+<sc-if value="{{showDragHint}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:410px;top:500px;display:flex;align-items:center;gap:8px;pointer-events:none">
+<span style="background:#FFFDF8;color:#24201C;font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;padding:4px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap">{{dragHint}}</span>
+<svg width="74" height="44" viewBox="0 0 74 44" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8 C 30 2, 56 12, 68 38"/><path d="M59 33 L68 39 L71 28"/></svg>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<!-- ============ footer ============ -->
+<div style="position:absolute;left:160px;right:160px;top:2120px;display:flex;flex-direction:column;gap:44px">
+<div id="contact" class="rv" style="display:flex;gap:32px;align-items:flex-end;justify-content:space-between;border-top:1px dashed #CFC6B6;padding-top:28px">
+<div aria-hidden="true" style="flex:0 0 800px;height:150px"></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;font-size:15px;min-width:260px">
+<a href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener">linkedin</a><a href="#">email</a><a href="#">goodreads</a>
+<div style="border-top:1px dashed #CFC6B6;margin-top:8px;padding-top:10px;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;max-width:320px">do it for the little girls who dream big. aim for the stars, always.</div>
+<div style="font-size:12px;color:#6E675C">© ellie feng 2026</div>
+</div>
+</div>
+</div>
+
+
+<!-- back to the top: a jelly button that pops in once you scroll down -->
+<sc-if value="{{showTop}}" hint-placeholder-val="{{ false }}">
+<button class="jelly j-yellow pop2" onClick="{{toTop}}" aria-label="Back to the top" style="position:fixed;right:28px;bottom:28px;z-index:60;width:58px;height:58px;padding:0;font-size:24px;font-weight:700"><span aria-hidden="true">↑</span></button>
+</sc-if>
+
+<!-- ============ the desk, running off the bottom of the page ============ -->
+<img src="/_blob/313a8a53e0643ffb79ccd68c6b51488f" alt="Ellie's desk: an e-ink reader, a Nokia phone, a keyboard, a Fujifilm camera, a fountain pen, a trackball mouse and in-ear monitors" style="position:absolute;left:160px;bottom:0;width:800px;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(60,40,20,.12))">
+
+<!-- ============ about me: the licence, opened like a planner ============ -->
+<sc-if value="{{aboutOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(40,32,24,.6);z-index:30"></div>
+<div class="pop2" style="position:absolute;left:250px;top:130px;width:940px;height:600px;z-index:31;background:#3A2A22;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 2px #4C382D">
+<img src="/_blob/8c695dce759fa3e44c56b036c6889d1e" alt="Ellie in front of the Golden Gate Bridge, framed in an old Paint window" style="position:absolute;left:44px;top:56px;width:240px;height:332px;object-fit:cover;transform:rotate(-3deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))">
+<img src="/_blob/1245de03cea5d60443b5866470ce217b" alt="Ellie's permanent licence of travel: issued to ellie, place of issue planet earth" style="position:absolute;left:318px;top:44px;width:390px;height:284px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))">
+<div style="position:absolute;left:730px;top:70px;width:170px;background:#F2EEE4;padding:9px 9px 26px;box-sizing:border-box;transform:rotate(4deg);box-shadow:0 10px 20px rgba(0,0,0,.5)">
+<img src="/_blob/3a2abdddf5de4489ed78e488de0ddd59" alt="Ellie at the Story Bridge at night" style="width:152px;height:150px;object-fit:cover;display:block">
+<img src="/_blob/1125be38ebe58e3c86f54ad9892d1d00" alt="" style="position:absolute;left:40px;top:-16px;width:90px;height:30px;object-fit:contain;transform:rotate(-4deg)">
+</div>
+<img src="/_blob/0377b13a264d4f016e389dc1ca0bd31b" alt="Greetings from Brisbane!" style="position:absolute;left:716px;top:290px;width:190px;height:70px;filter:invert(1);transform:rotate(-3deg)">
+<div style="position:absolute;left:330px;top:384px;width:560px;color:#F2EEE4">
+<div style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1">hi, i'm ellie</div>
+<p style="margin:10px 0 0;font-size:16px;line-height:1.55;color:#E6DFD3">a product designer and photographer in brisbane. right now i'm a platform engineering intern at suncorp, treasurer of uqlit, and freelancing at studio_17. i like software that feels human, and sites you can play with.</p>
+</div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:548px;height:7px;background:linear-gradient(#8E877B,#5E584F);box-shadow:0 2px 3px rgba(0,0,0,.5)"></div>
+<svg aria-hidden="true" style="position:absolute;left:96px;top:544px" width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#D8D2C6" stroke-width="2.2"><path d="M17 2v8"/><path d="M17 38 C 4 28, 3 16, 10 13 C 14 11, 17 14, 17 17 C 17 14, 20 11, 24 13 C 31 16, 30 28, 17 38 Z"/></svg>
+<button onClick="{{closeAbout}}" aria-label="Close about me" style="position:absolute;right:-16px;top:-16px;width:44px;height:44px;border-radius:50%;background:#FFFDF8;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151413" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2260}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={open:null,phase:'front',peekOpen:false,playing:null,ejecting:null,tab:0,flying:false,drag:null,over:false,about:false,off:false,pull:null,fx:'0px',ret:null,ct:'rest',ctT:'none',held:null,top:false};this.g=null;if(typeof window!=='undefined')window.addEventListener('scroll',()=>{const v=window.scrollY>window.innerHeight*.8;if(v!==this.state.top)this.setState({top:v});},{passive:true});this.skip=false;this.fxs={};}
+  reduce(){return typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  projects(){return {
+    uqlit:{title:'uqlit',led:'UQLIT',num:'01',kind:'web design + build',year:'2026',bg:'#E890AC',case:'#E890AC',caseEdge:'#C9708F',caseDark:'#B4607E',band:'#7A2C45',fg:'#5A1430',ink2:'#A64563',screen:'#2B0F18',accent:'#F7B9C9',
+      tag:'A place to belong in tech.',
+      blurb:'UQLIT is more than a society, it’s a supportive community and a place to belong. In a male-dominated industry, we know how important it is for members to feel seen, valued and encouraged to explore their potential.',
+      scenes:[['no. 1','Community','Find your first mentors and your closest friends, in a place where you belong.'],['no. 2','Confidence','Feel seen, valued and encouraged to explore your potential.'],['no. 3','Industry','Connect with industry and learn from our industry representatives.']],
+      extras:['352 members this year','founded 2019, now entering our 9th year','EAIT Club of the Year winners, 2022 & 2025','25+ career and community events a year'],live:'live site: uqlit.com'},
+    hyphae:{title:'hyphae',led:'HYPHAE',num:'02',kind:'client work · studio_17',year:'2026',bg:'#B9A6E0',case:'#B9A6E0',caseEdge:'#9C87C9',caseDark:'#8B75BA',band:'#6F58A3',fg:'#2E1B47',ink2:'#5B3F86',screen:'#1B1230',accent:'#D9CCF5',
+      tag:'Nature figured out the perfect network long before we did.',
+      blurb:'A collective of highly ambitious and passionate young founders in Queensland. Hyphae is a founder-first social community. We form friendships over social experiences and cozy get togethers.',
+      scenes:[['01','social.','/ the community / invite or referral only monthly social hangouts.'],['02','reach.','/ connection to the broader ecosystem / events with VC’s, sponsors and broader communities.'],['03','impact.','/ social entrepreneurship / open to all soon-to-be-founders.']],
+      extras:['Hyphae x Airwallex, at Airwallex HQ, Brisbane','our community board: opportunities, events, asks, news and spotlights','whether you are new to entrepreneurship or an exited founder, there is a space for you','/hʌɪfə/, noun, plural'],live:'live site: hyphae.space'},
+    hbh:{title:'hope by hand',led:'HBH',num:'03',kind:'website design',year:'2026',bg:'#8A4B34',case:'#8A4B34',caseEdge:'#6E3826',caseDark:'#5C2D1E',band:'#272439',fg:'#FDFAEB',ink2:'#7F402F',screen:'#272439',accent:'#E9B8AA',
+      tag:'Hope, made by hand.',
+      blurb:'Hope by Hand is a charity that runs events where anyone can come along, sit down and make flowers by hand for children with cancer. Handmade flowers, picnics on the grass and a whole lot of people who care.',
+      scenes:[['01','Opportunities','A chance for people who need it most to move forward.'],['02','Resources','The tools and the helping hands to turn good intentions into action.'],['03','Support','So hope isn’t just a word. It’s something people can hold onto.']],
+      extras:['Paper Flowers','Pipe Cleaner Flowers','Made by hand, given with hope.','Meet the team: the people behind the petals'],live:'live site: hopebyhandcharity.org'}
+  };}
+  films(){
+    const AN="'Anton',sans-serif",OS="'Oswald',sans-serif",PF="'Playfair Display',serif",GV="'Great Vibes',cursive",AB="'Archivo Black',sans-serif",FR="'Fredoka',sans-serif";
+    const P=(t,f,z,c,l,g)=>({t,f,z,c,l:l||'0px',g:g||'none',k:g?'text':'border-box',x:g?'transparent':c});
+    const PG={r:'PG',rb:'#F2C200',rc:'#151413'},M={r:'M',rb:'#1E88E5',rc:'#fff'},G={r:'G',rb:'#43A047',rc:'#fff'},MA={r:'MA',rb:'#D32F2F',rc:'#fff'};
+    return {
+      meangirls:{m:'Mean Girls',bg:'linear-gradient(90deg,#FAFAFA,#D9DCDF)',house:'PLATINUM',hc:'#1E5BB8',hi:'italic',parts:[P('MEAN',AN,'12px','#A3A8AE','.5px'),P('GIRLS',AN,'12px','#C4C8CD','.5px')],...M},
+      myfairlady:{m:'My Fair Lady',bg:'#F7F5F3',parts:[P('My Fair Lady',PF,'11px','#C2185B')],...G},
+      bridget:{m:"Bridget Jones's Diary",bg:'#FAFAFA',parts:[P("BRIDGET JONES'S DIARY",OS,'9px','#E0457B','.3px')],...M},
+      soundofmusic:{m:'The Sound of Music',bg:'#FBFBFB',parts:[P('The Sound of Music',GV,'13px','#2E3D9E')],...G},
+      prada:{m:'The Devil Wears Prada',bg:'#F7F5F1',parts:[P('THE ',PF,'7px','#3A2E2E'),P('DEVIL',PF,'11px','#C62828'),P(' WEARS PRADA',PF,'8px','#3A2E2E')],...PG},
+      tiffany:{m:"Breakfast at Tiffany's",bg:'linear-gradient(90deg,#3E1A1F,#8E2A36 55%,#4E1C22)',hc:'#E8C9A0',parts:[P("Breakfast at Tiffany's",GV,'12px','#E8C9A0')],...PG},
+      sleeping:{m:'While You Were Sleeping',bg:'#FAFAFA',parts:[P('While You Were Sleeping',PF,'9px','#2B5BA8')],...PG},
+      babydriver:{m:'Baby Driver',bg:'#EEE7D6',parts:[P('BABY DRIVER',AN,'11px','#D32F2F','.5px')],...MA},
+      smith:{m:'Mr. & Mrs. Smith',bg:'#FAFAFA',parts:[P('Mr.',PF,'10px','#222'),P('&',PF,'11px','#D32F2F'),P('Mrs. Smith',PF,'10px','#222')],...M},
+      breakfastclub:{m:'The Breakfast Club',bg:'#FBFBFB',parts:[P('The Breakfast Club',FR,'10px','#D12E2E')],...M},
+      hairspray:{m:'Hairspray',bg:'#FBFBFB',parts:[P('HAIRSPRAY',AN,'12px','#E53935','1px','linear-gradient(180deg,#E53935,#FB8C00,#FDD835,#43A047,#1E88E5,#8E24AA)')],...PG},
+      satc:{m:'Sex and the City, season one',bg:'#141414',hc:'#fff',parts:[P('SEX AND THE CITY',PF,'9px','#E0457B'),P(' SEASON ONE',OS,'6px','#FFFFFF','.5px')],...MA},
+      oceans13:{m:"Ocean's Thirteen",bg:'#121212',hc:'#999',parts:[P("OCEAN'S ",OS,'10px','#E53935'),P('THIRTEEN',OS,'10px','#FFFFFF')],...PG},
+      nottinghill:{m:'Notting Hill',bg:'linear-gradient(90deg,#F3F5F8,#DDE4EB)',parts:[P('Notting Hill',PF,'11px','#2B5BA8')],...M},
+      prettywoman:{m:'Pretty Woman',bg:'#F6F1E2',parts:[P('PRETTY WOMAN',OS,'10px','#D4A21B','.5px')],...M},
+      easya:{m:'Easy A',bg:'#FFFFFF',parts:[P('easy',AB,'10px','#151515'),P('A',AB,'12px','#E02424')],...M},
+      oceans12:{m:"Ocean's Twelve",bg:'#F4F4F4',parts:[P("OCEAN'S ",OS,'10px','#151515'),P('TWELVE',OS,'10px','#D32F2F')],...M},
+      wind:{m:'Gone with the Wind',bg:'#FAFAFA',parts:[P('GONE WITH THE WIND',PF,'8px','#4C6B5A','1px')],...PG},
+      pride:{m:'Pride & Prejudice',bg:'#F7F6F1',parts:[P('PRIDE & PREJUDICE',PF,'7.5px','#6B6B6B','2px')],...G},
+      roman:{m:'Roman Holiday',bg:'linear-gradient(180deg,#F2F2F2 0 20%,#36A2DA 20%)',parts:[P('ROMAN HOLIDAY',OS,'10px','#FFFFFF','.5px')],...G}
+    };
+  }
+  full(id){const p=this.projects()[id];return {...p,spineBg:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),'+p.bg,coverZ:p.title.length>8?'44px':'56px',upper:p.title.toUpperCase(),kindUp:p.kind.toUpperCase(),scenes:p.scenes.map(s=>({n:s[0],t:s[1],d:s[2]})),extras:p.extras.map(t=>({t})),extras2:p.extras.slice(0,2).map(t=>({t})),discLabel:'Drag the '+p.title+' disc into the player, or press to put it in'};}
+  spine(e,x){
+    const s=this.state;const blank={t:'',f:'inherit',z:'1px',c:'transparent',l:'0px',g:'none',k:'border-box',x:'transparent'};
+    if(e.p){const p=this.projects()[e.p];
+      return {isProj:true,isFilm:false,label:'Open the '+p.title+' case (one of my projects)',title:p.title.toUpperCase(),fg:p.fg,
+        bg:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),'+p.bg,
+        pull:s.pull===e.p?'translateY(6px) scale(1.12)':'none',op:((s.open===e.p&&s.ret!=='land')||s.playing===e.p)?'0.15':'1',
+        pick:()=>{if(this.state.pull||this.state.open||this.state.ret)return;const sp=this.spinePos(e.p)||{fx:Math.round(x-720),fy:268};this.fxs[e.p]=sp;if(this.reduce()){this.setState({open:e.p,phase:'open',ct:'rest',about:false});return;}this.setState({pull:e.p,fx:sp.fx,fy:sp.fy,about:false});setTimeout(()=>{this.setState({open:e.p,phase:'front',pull:null,flying:false,drag:null,ct:'spine',ctT:'none'});setTimeout(()=>this.turnFront(),40);this.autoOpen(e.p);},380);}};}
+    const f=this.films()[e.f];const pp=f.parts;
+    return {isProj:false,isFilm:true,label:f.m+' (a film on Ellie’s shelf)',bg:f.bg,house:f.house||'DVD',hc:f.hc||'#8A8580',hi:f.hi||'normal',
+      p1:pp[0],p2:pp[1]||blank,p3:pp[2]||blank,rating:f.r,rb:f.rb,rc:f.rc,rd:f.rd||'none'};
+  }
+  spinePos(id){try{const p=this.projects()[id];const room=document.querySelector('[data-room]');const el=room&&room.querySelector('.spine.proj[aria-label="Open the '+p.title+' case (one of my projects)"]');const drop=room&&room.querySelector('[data-drop]');if(!el||!drop)return null;const rr=room.getBoundingClientRect();const k=rr.width/1440;if(!k)return null;const b=el.getBoundingClientRect();const d=drop.getBoundingClientRect();const cx=(b.left+b.width/2-rr.left)/k,cy=(b.top+b.height/2-rr.top)/k,dt=(d.top-rr.top)/k;return {fx:Math.round(cx-720),fy:Math.round(cy+8-(dt-342.5))};}catch(_){return null;}}
+  turnFront(){this.setState({ct:'front',ctT:'transform .85s cubic-bezier(.3,.7,.2,1)'});setTimeout(()=>{if(this.state.ct==='front')this.setState({ct:'rest',ctT:'none'});},900);}
+  autoOpen(id){setTimeout(()=>{if(this.state.open!==id||this.state.phase!=='front')return;this.setState({phase:'opening'});setTimeout(()=>{if(this.state.open===id&&this.state.phase==='opening')this.setState({phase:'open'});},950);},1150);}
+  insertNow(){const id=this.state.open;if(!id)return;this.setState({open:null,phase:'front',playing:id,tab:0,flying:false,drag:null,over:false,off:false});}
+  fly(){if(this.state.flying||this.state.phase!=='open')return;if(this.reduce()){this.insertNow();return;}this.setState({flying:true,drag:null});setTimeout(()=>this.insertNow(),720);}
+  eject(){
+    const s=this.state;if(!s.playing||s.ret)return;const id=s.playing;
+    if(this.reduce()||this.fxs[id]==null){this.setState({playing:null,ejecting:id,tab:0,off:false});setTimeout(()=>this.setState({ejecting:null}),1300);return;}
+    const T=(ms,f)=>setTimeout(f,ms);
+    const sp=this.spinePos(id)||this.fxs[id];
+    this.setState({playing:null,held:id,ret:'pull',pull:id,fx:sp.fx,fy:sp.fy,tab:0,off:false,open:null,phase:'front',flying:false,drag:null,over:false});
+    T(380,()=>{this.setState({ret:'emerge',open:id,phase:'front',pull:null,ct:'spine',ctT:'none'});setTimeout(()=>this.turnFront(),40);});
+    T(1500,()=>this.setState({phase:'opening'}));
+    T(2450,()=>this.setState({phase:'open',ret:'tray'}));
+    T(2950,()=>this.setState({ret:'at',held:null}));
+    T(3000,()=>this.setState({ret:'fly'}));
+    T(3800,()=>this.setState({ret:'closing',phase:'front'}));
+    T(4800,()=>{this.setState({ret:'turn',pull:id,ct:'front',ctT:'none'});setTimeout(()=>this.setState({ct:'spine',ctT:'transform .85s cubic-bezier(.5,0,.6,1)'}),40);});
+    T(5720,()=>this.setState({ret:'land'}));
+    T(6050,()=>this.setState({ret:null,open:null,ct:'rest',ctT:'none',pull:null}));
+  }
+  renderVals(){
+    const s=this.state;const P=this.projects();
+    const A=['meangirls','*hyphae','bridget','prada','tiffany','*uqlit','babydriver','breakfastclub'];
+    const B=['hairspray','nottinghill','*hbh','easya','pride','roman'];
+    const map=(L,x0)=>L.map((k,i)=>this.spine(k[0]==='*'?{p:k.slice(1)}:{f:k},x0+(i*18+7.5)*1.333));
+    const AB=A.concat(B);const shelf=map(AB,168);
+    const index=['uqlit','hyphae','hbh'].map(id=>{const sp=shelf[AB.indexOf('*'+id)];const p=P[id];const W={uqlit:['https://uqlit.com/','uqlit.com'],hyphae:['https://www.hyphae.space/home','hyphae.space'],hbh:['https://readymag.website/u1267546258/hbh26/','hopebyhand.org']}[id];return {num:p.num,title:p.title,kind:p.kind,year:p.year,bg:p.bg,url:W[0],host:W[1],label:'Open the '+p.title+' case',pick:sp.pick};});
+    const blank={spineBg:'#000',case:'#0E0E0F',caseEdge:'#29292C',caseDark:'#151517',coverZ:'56px',title:'',upper:'',bg:'#000',band:'#000',fg:'#fff',ink2:'#000',kind:'',kindUp:'',year:'',tag:'',blurb:'',live:'',num:'',discLabel:'',scenes:[],extras:[],extras2:[],screen:'#000',accent:'#fff'};
+    const sel=s.open?this.full(s.open):blank;
+    const cur=s.playing?this.full(s.playing):blank;
+    const d=s.drag;const isOpen=s.phase==='open';
+    let discTf='none',discTr='transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .2s';
+    const TRAY='translate(31px,416px) perspective(1300px) rotateX(-80deg) scale(.53)';
+    if(s.flying){discTf=TRAY;discTr='transform .72s cubic-bezier(.5,0,.3,1)';}
+    else if(s.held||s.ret==='at'){discTf=TRAY;discTr='none';}
+    else if(s.ret==='fly'){discTf='none';discTr='transform .75s cubic-bezier(.4,0,.2,1)';}
+    else if(d&&s.over){discTf='translate('+d.dx+'px,'+d.dy+'px) perspective(1300px) rotateX(-68deg) scale(.6)';discTr='transform .15s ease-out';}
+    else if(d){discTf='translate('+d.dx+'px,'+d.dy+'px) scale(.78) rotate('+(d.dx*0.3).toFixed(1)+'deg)';discTr='transform .15s ease-out';}
+    const inTray=s.playing||s.ejecting||s.held;const rest=!s.ct||s.ct==='rest';
+    return {
+      
+      look:e=>{if(this.reduce())return;const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;el.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));el.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3));},
+      shelf,index,showTop:!!s.top,toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
+      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+11)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:s.held?'0':'1',
+      selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
+      coverTf:(s.phase==='opening'||isOpen)?'rotateY(-180deg)':'rotateY(0deg)',
+      caseShift:(s.phase==='opening'||isOpen)?'164px':'0px',
+      notU:!!s.open&&s.open!=='uqlit'&&s.open!=='hyphae'&&s.open!=='hbh',trayU:inTray==='uqlit',trayH:inTray==='hyphae',trayB:inTray==='hbh',trayOther:!!inTray&&inTray!=='uqlit'&&inTray!=='hyphae'&&inTray!=='hbh',
+      discPE:(isOpen&&!s.ret)?'auto':'none',discZ:isOpen?'3':'1',
+      showDragHint:isOpen&&!s.ret,
+      showIdle:!s.playing&&!s.off,showPlay:!!s.playing&&!s.off,showOff:s.off,cur,
+      isUqlit:s.playing==='uqlit',isHyphae:s.playing==='hyphae',isHbh:s.playing==='hbh',
+      tabSite:s.tab===0,tabScenes:s.tab===1,tabExtras:s.tab===2,
+      knobDeg:(s.tab*120)+'deg',
+      channel:()=>{if(s.playing)this.setState({tab:(s.tab+1)%3,off:false});},
+      power:()=>this.setState({off:!s.off}),
+      led:s.flying?'LOADING':(s.ejecting||['pull','emerge','tray','at','fly'].includes(s.ret))?'EJECT':s.playing?'PLAYING '+P[s.playing].title.toUpperCase():(isOpen?'OPEN':'NO DISC'),
+      ledCls:(s.playing&&!s.ejecting)?'mq':'',ledJust:(s.playing&&!s.ejecting)?'flex-start':'center',
+      ledCol:s.off?'#E0483E':(s.playing?'#7CFF9B':'#F2B33D'),
+      playerHint:isOpen?(s.over?'LET GO, IT LANDS IN THE TRAY ↓':'DRAG THE DISC IN HERE ↓'):(s.playing?'NOW PLAYING · RED BUTTON TO EJECT':'THE PLAYER'),
+      dropRing:s.over?'inset 0 0 0 3px #7CC4FF,0 0 40px rgba(124,196,255,.55)':((isOpen&&!s.ret)?'inset 0 0 0 2px rgba(124,196,255,.55)':'0 0 0 0 transparent'),
+      trayY:(isOpen||s.ejecting)?'14px':'0px',trayS:(isOpen||s.ejecting)?'1':'0.05',trayOp:(isOpen||s.ejecting)?'1':'0',
+      trayHasDisc:!!inTray,trayDisc:inTray?P[inTray].bg:'#000',
+      dragHint:s.over?'let go to drop it in':(s.drag?'into the player':'drag the disc into the player'),
+      discTf,discTr,discCursor:d?'grabbing':'grab',
+      discShadow:d?'0 30px 40px rgba(0,0,0,.55)':'0 4px 12px rgba(0,0,0,.5)',
+      discDown:e=>{if(s.flying||!isOpen)return;const el=e.currentTarget;try{el.setPointerCapture(e.pointerId);}catch(_){}const room=el.closest('[data-room]');const rr=room?room.getBoundingClientRect():null;this.g={x:e.clientX,y:e.clientY,k:(rr&&rr.width)?rr.width/1440:1,room,moved:false};this.setState({drag:{dx:0,dy:0},over:false});},
+      discMove:e=>{const g=this.g;if(!g)return;const dx=(e.clientX-g.x)/g.k,dy=(e.clientY-g.y)/g.k;if(Math.abs(dx)+Math.abs(dy)>6)g.moved=true;let over=false;const t=g.room&&g.room.querySelector('[data-drop]');if(t){const r=t.getBoundingClientRect();over=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}this.setState({drag:{dx:Math.round(dx),dy:Math.round(dy)},over});},
+      discUp:e=>{const g=this.g;if(!g)return;this.g=null;try{e.currentTarget.releasePointerCapture(e.pointerId);}catch(_){}this.skip=true;if(!g.moved||this.state.over){this.fly();}else{this.setState({drag:null,over:false});}},
+      discCancel:()=>{this.g=null;this.setState({drag:null,over:false});},
+      discClick:()=>{if(this.skip){this.skip=false;return;}this.fly();},
+      close:()=>this.setState({open:null,phase:'front',peekOpen:false,flying:false,drag:null,over:false}),
+      eject:()=>this.eject(),
+      aboutOpen:s.about,openAbout:()=>this.setState({about:true}),closeAbout:()=>this.setState({about:false})
+    };
+  }
+}
+</script>
+</body>
+</html>
