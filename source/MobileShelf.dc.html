@@ -39,8 +39,6 @@ a{color:#24201C}a:hover{color:#A64563}
 .sh{writing-mode:vertical-rl;font-size:5.5px;font-weight:800;letter-spacing:.3px;line-height:1;white-space:nowrap;flex:none}
 .st{writing-mode:vertical-rl;flex:1;min-height:0;text-align:center;white-space:nowrap;overflow:hidden;line-height:1}
 .rb{width:11px;height:11px;box-sizing:border-box;font-size:5.5px;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:2px;flex:none}
-@keyframes ipr{from{transform:translateX(100%)}}@keyframes ipl{from{transform:translateX(-100%)}}
-.ipod [role=slider]:active{cursor:grabbing}.ipod [role=slider]:focus-visible{box-shadow:0 0 0 3px #F2A3C0}
 @keyframes popin{from{opacity:0;scale:.55}}
 @keyframes feelhop{0%{translate:0 0;animation-timing-function:cubic-bezier(.2,.6,.35,1)}8%{translate:0 -26px;animation-timing-function:cubic-bezier(.6,0,.8,.4)}14%{translate:0 3px;animation-timing-function:ease-out}18%,100%{translate:0 0}}
 @keyframes dropin{from{opacity:0;translate:0 -80px}55%{opacity:1;translate:0 8px}78%{translate:0 -3px}}
@@ -230,57 +228,214 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <div id="featured" style="position:relative;padding:40px 20px 0;margin-top:30px;border-top:1px dashed #CFC6B6">
 <div class="rv">
 <h2 aria-label="projects" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap"><span aria-hidden="true" style="display:inline-flex;align-items:center"><img class="bead" src="/_blob/73d5828eab02ce5995447b13bdd1cc97" alt="" style="width:38px;height:auto;transform:rotate(-6deg)"><img class="bead" src="/_blob/3c82b285075668b8a3d153cb6a5847ba" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/_blob/a13afb3a20e519b8560cedf6418eb050" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/_blob/4190714fa1452cd6ef7c66a2371c1b48" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(7deg)"><img class="bead" src="/_blob/1cf379d3e4b2c0b285f89acc9d44b892" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(-5deg)"><img class="bead" src="/_blob/198de643ae3a665a16f2ce523ef37e03" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(3deg)"><img class="bead" src="/_blob/dbab89b576d4583585c98f43bfd34e60" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(-7deg)"><img class="bead" src="/_blob/31d9e31d4d3d2b3accef4ca2bc77a26f" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(5deg)"></span></h2>
-<p style="margin:8px 0 0;font-size:13px;color:#6E675C">twist the wheel to flip through projects, scroll the screen to look around.</p>
+<p style="margin:8px 0 0;font-size:13px;color:#6E675C">tap a glowing case, then tap the disc to play it.</p>
 </div>
+<div data-screen class="rv" style="position:relative;width:350px;height:332px;margin-top:20px">
+<div style="position:absolute;left:0;top:0;width:728px;height:690px;transform:scale(.4808);transform-origin:0 0">
+<svg aria-hidden="true" style="position:absolute;left:234px;top:478px;overflow:visible" width="260" height="98" viewBox="0 0 260 98">
+<defs>
+<linearGradient id="alu" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B4B6BA"/><stop offset=".25" stop-color="#D9DADD"/><stop offset=".45" stop-color="#ECEDEF"/><stop offset=".6" stop-color="#E2E3E5"/><stop offset=".85" stop-color="#C3C5C8"/><stop offset="1" stop-color="#A9ABAF"/></linearGradient>
+<linearGradient id="aluV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+<linearGradient id="foot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F4F5"/><stop offset=".45" stop-color="#D8D9DC"/><stop offset="1" stop-color="#AFB1B5"/></linearGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
+</defs>
+<ellipse cx="130" cy="97" rx="120" ry="4" fill="rgba(0,0,0,.35)" filter="url(#soft)"/>
+<path d="M59 0 H201 V42 C201 66 222 78 248 82 V86 H12 V82 C38 78 59 66 59 42 Z" fill="url(#alu)"/>
+<path d="M59 0 H201 V42 C201 66 222 78 248 82 V86 H12 V82 C38 78 59 66 59 42 Z" fill="url(#aluV)"/>
+<rect x="10" y="84" width="240" height="10" rx="3" fill="url(#foot)"/>
+<rect x="14" y="84.5" width="232" height="1" fill="#FFFFFF" opacity=".9"/>
+</svg>
+<div style="position:absolute;left:0;top:0;width:728px;height:479px;border-radius:5px;background:linear-gradient(180deg,#E9EAEC 0%,#DCDDDF 6%,#D6D7DA 50%,#D0D1D4 94%,#C3C4C7 100%);box-shadow:inset 0 0 0 1px #B1B3B6,inset 0 1px 0 #FAFAFB,inset 0 -1px 0 #A5A7AA,0 1px 2px rgba(0,0,0,.22),0 22px 36px rgba(50,35,20,.22)">
 
-<!-- an iPod classic: white face in a chrome shell -->
-<div class="rv ipod" style="position:relative;width:296px;height:496px;margin:22px auto 0;border-radius:36px;padding:4px;box-sizing:border-box;background:linear-gradient(135deg,#F4F5F7 0%,#C9CBCF 22%,#EEF0F2 45%,#B7BABE 70%,#E3E5E8 100%);box-shadow:0 26px 40px -12px rgba(60,40,20,.35),0 6px 12px rgba(60,40,20,.12)">
-<div style="position:relative;width:100%;height:100%;border-radius:32px;background:linear-gradient(170deg,#FFFFFF 0%,#F7F7F6 40%,#ECECEA 100%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.05),inset 0 -10px 24px rgba(0,0,0,.04);overflow:hidden">
-<!-- gloss across the face -->
-<div aria-hidden="true" style="position:absolute;inset:0;border-radius:32px;background:linear-gradient(115deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 38%);pointer-events:none"></div>
-
-<!-- the screen -->
-<div style="position:absolute;left:20px;top:22px;width:248px;height:204px;border-radius:7px;background:#1A1B1E;padding:3px;box-sizing:border-box;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 #fff">
-<div style="position:relative;width:100%;height:100%;border-radius:4px;overflow:hidden;background:#fff">
-<div style="position:absolute;left:0;right:0;top:0;height:17px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 6px;box-sizing:border-box;background:linear-gradient(#FDFDFD,#DADDE2);border-bottom:1px solid #A9AEB6;font:700 9px/1 -apple-system,'Helvetica Neue',Arial,sans-serif;color:#1C1D20">
-<span style="width:40px">{{ipNum}}</span><span>{{ipHost}}</span>
-<span style="width:40px;display:flex;justify-content:flex-end"><svg width="19" height="9" viewBox="0 0 19 9"><rect x=".5" y=".5" width="16" height="8" rx="1.5" fill="none" stroke="#5E636B"/><rect x="2" y="2" width="11" height="5" rx=".5" fill="#6CC04A"/><rect x="17" y="3" width="1.6" height="3" rx=".5" fill="#5E636B"/></svg></span>
+<div aria-hidden="true" style="position:absolute;left:23px;top:23px;width:682px;height:427px;background:#3A3B3E;box-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.10)"></div>
+<div style="position:absolute;left:24px;top:24px;width:680px;height:425px;background:#0C0D10;overflow:hidden">
+<sc-if value="{{showIdle}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;background:#3A7BD5">
+<img src="/_blob/104f1b12ca0cb31f22657f46ee24ae80" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;left:30px;top:40px"><div class="bx"><div class="by">
+<div style="width:96px;height:42px;border-radius:50%;background:#F7B9C9;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10',sans-serif;font-size:27px;color:#0B0F1A">ellie</div>
+</div></div></div>
+<div class="blink" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:30px;color:#FFFFFF;letter-spacing:4px;text-shadow:0 1px 3px rgba(0,30,80,.5)">INSERT DISC</div>
+<div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:18px;color:#DCEBFF;letter-spacing:2px;text-shadow:0 1px 3px rgba(0,30,80,.5)">PICK A GLOWING CASE OFF THE SHELF</div>
 </div>
-<sc-if value="{{ipU}}" hint-placeholder-val="{{ true }}">
-<div data-ipscreen style="position:absolute;left:0;right:0;top:17px;bottom:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:{{ipAnim}} .34s cubic-bezier(.3,.7,.2,1)"><img src="/_blob/5fa801229bc2e80bb9d7ffe1ce002efd" alt="uqlit.com, the whole home page" style="width:100%;display:block"></div>
 </sc-if>
-<sc-if value="{{ipH}}" hint-placeholder-val="{{ false }}">
-<div data-ipscreen style="position:absolute;left:0;right:0;top:17px;bottom:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:{{ipAnim}} .34s cubic-bezier(.3,.7,.2,1)"><img src="/_blob/a5bd38d56e898a550b8b7beb8cc558b6" alt="hyphae.space, the whole home page" style="width:100%;display:block"></div>
-</sc-if>
-<sc-if value="{{ipB}}" hint-placeholder-val="{{ false }}">
-<div data-ipscreen style="position:absolute;left:0;right:0;top:17px;bottom:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:{{ipAnim}} .34s cubic-bezier(.3,.7,.2,1)"><img src="/_blob/4ee455e548c4767a731f7d9dce19218d" alt="hopebyhandcharity.org, the whole home page" style="width:100%;display:block"></div>
-</sc-if>
-<div aria-hidden="true" style="position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 40%)"></div>
+<sc-if value="{{showPlay}}" hint-placeholder-val="{{ false }}">
+<div class="pwr" style="position:absolute;inset:0;background:{{cur.screen}}">
+<sc-if value="{{tabSite}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;overflow-y:auto;background:#fff">
+<sc-if value="{{isUqlit}}" hint-placeholder-val="{{ false }}"><img src="/_blob/5fa801229bc2e80bb9d7ffe1ce002efd" alt="uqlit.com, the whole home page" style="width:100%;display:block"></sc-if>
+<sc-if value="{{isHyphae}}" hint-placeholder-val="{{ false }}"><img src="/_blob/a5bd38d56e898a550b8b7beb8cc558b6" alt="hyphae.space, the whole home page" style="width:100%;display:block"></sc-if>
+<sc-if value="{{isHbh}}" hint-placeholder-val="{{ false }}"><img src="/_blob/4ee455e548c4767a731f7d9dce19218d" alt="hopebyhandcharity.org, the whole home page" style="width:100%;display:block"></sc-if>
 </div>
+</sc-if>
+<sc-if value="{{tabScenes}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:30px 34px;box-sizing:border-box">
+<div style="font-family:'Jersey 10',sans-serif;font-size:30px;letter-spacing:2px;color:#E6E9F5">SCENE SELECTION</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{cur.scenes}}" as="sc" hint-placeholder-count="3">
+<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:14px 12px;height:250px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-family:'Jersey 10',sans-serif;font-size:46px;line-height:.9;color:{{cur.accent}}">{{sc.n}}</div>
+<div style="font-family:'Jersey 10',sans-serif;font-size:23px;line-height:1;color:#F2EEE4;margin-top:auto">{{sc.t}}</div>
+<div style="font-size:12px;line-height:1.4;color:#C9C4BA;margin-top:6px">{{sc.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{tabExtras}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:30px 34px 34px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-family:'Jersey 10',sans-serif;font-size:30px;letter-spacing:2px;color:#E6E9F5">SPECIAL FEATURES</div>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{cur.extras}}" as="x" hint-placeholder-count="4">
+<div style="font-family:'Jersey 10',sans-serif;font-size:24px;line-height:1.05;color:#F2EEE4"><span style="color:{{cur.accent}}">✦ </span>{{x.t}}</div>
+</sc-for>
+</div>
+<div style="margin-top:auto;font-family:'Jersey 10',sans-serif;font-size:20px;letter-spacing:1px;color:{{cur.accent}}">{{cur.live}} ↗</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showOff}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:#050607"></div>
+</sc-if>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 35%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 30%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)"></div>
 </div>
 
-<!-- the click wheel: drag round it, every quarter turn is the next project -->
-<div role="slider" tabindex="0" aria-label="Click wheel: turn it, or use the arrow keys, to change project" aria-valuemin="1" aria-valuemax="3" aria-valuenow="{{ipN}}" aria-valuetext="{{ipName}}" onPointerDown="{{wheelDown}}" onPointerMove="{{wheelMove}}" onPointerUp="{{wheelUp}}" onPointerCancel="{{wheelUp}}" onKeyDown="{{wheelKey}}" style="position:absolute;left:47px;top:258px;width:194px;height:194px;border-radius:50%;touch-action:none;cursor:grab;outline:none;background:radial-gradient(circle at 50% 35%,#FBFBFA 0%,#EFEFED 55%,#E4E4E2 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),inset 0 2px 3px rgba(255,255,255,.9),inset 0 -3px 6px rgba(0,0,0,.05),0 1px 0 #fff">
-<svg aria-hidden="true" width="194" height="194" viewBox="0 0 194 194" style="position:absolute;inset:0;pointer-events:none"><circle data-iparc cx="97" cy="97" r="92" fill="none" stroke="{{ipCol}}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 600" style="opacity:0;transform-origin:97px 97px;transform:rotate(-90deg);transition:opacity .2s"></circle></svg>
-<span aria-hidden="true" style="position:absolute;left:0;right:0;top:15px;text-align:center;font:700 11px/1 -apple-system,'Helvetica Neue',Arial,sans-serif;letter-spacing:1px;color:#B3B6BB;pointer-events:none">MENU</span>
-<svg aria-hidden="true" width="20" height="10" viewBox="0 0 20 10" style="position:absolute;right:16px;top:92px;pointer-events:none"><path d="M0 0 L8 5 L0 10Z M8 0 L16 5 L8 10Z" fill="#B3B6BB"/><rect x="17" y="0" width="2.4" height="10" fill="#B3B6BB"/></svg>
-<svg aria-hidden="true" width="20" height="10" viewBox="0 0 20 10" style="position:absolute;left:16px;top:92px;pointer-events:none"><path d="M20 0 L12 5 L20 10Z M12 0 L4 5 L12 10Z" fill="#B3B6BB"/><rect x=".6" y="0" width="2.4" height="10" fill="#B3B6BB"/></svg>
-<svg aria-hidden="true" width="22" height="10" viewBox="0 0 22 10" style="position:absolute;left:86px;bottom:15px;pointer-events:none"><path d="M0 0 L8 5 L0 10Z" fill="#B3B6BB"/><rect x="12" y="0" width="2.6" height="10" fill="#B3B6BB"/><rect x="17" y="0" width="2.6" height="10" fill="#B3B6BB"/></svg>
-<!-- centre button: open the live site -->
-<a href="{{ipUrl}}" target="_blank" rel="noopener" aria-label="{{ipOpen}}" onPointerDown="{{stop}}" style="position:absolute;left:59px;top:59px;width:76px;height:76px;border-radius:50%;background:linear-gradient(180deg,#FFFFFF,#EDEDEB);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.08),inset 0 -2px 4px rgba(0,0,0,.04)"></a>
+<svg aria-hidden="true" style="position:absolute;left:357px;top:456px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))" width="14" height="17" viewBox="0 0 24 29"><path fill="#A9ABAE" d="M19.67 15.42c-.03-3.03 2.47-4.49 2.58-4.56-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.64 1.1-4.58 1.1-.95 0-2.4-1.07-3.95-1.04-2.03.03-3.9 1.18-4.95 3-2.11 3.66-.54 9.08 1.52 12.05 1 1.45 2.2 3.09 3.77 3.03 1.51-.06 2.08-.98 3.91-.98 1.82 0 2.34.98 3.94.95 1.63-.03 2.66-1.48 3.66-2.94 1.15-1.69 1.63-3.32 1.66-3.4-.04-.02-3.17-1.22-3.19-4.84zM16.67 6.52c.83-1.01 1.39-2.41 1.24-3.81-1.2.05-2.65.8-3.51 1.81-.77.89-1.45 2.32-1.27 3.69 1.34.1 2.71-.68 3.54-1.69z"/></svg>
+<div style="position:absolute;right:12px;top:452px;height:24px;display:flex;align-items:center;gap:6px">
+<button onClick="{{channel}}" aria-label="Change channel: site, scenes, extras" style="height:24px;min-width:34px;padding:0 6px;border:none;border-radius:4px;background:transparent;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:1.2px;color:#8C8E92;text-shadow:0 1px 0 rgba(255,255,255,.8)">CH ›</button>
+<button onClick="{{power}}" aria-label="Power" style="width:24px;height:24px;border:none;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="#8C8E92" stroke-width="2" stroke-linecap="round"><path d="M9 2v7"/><path d="M5 4.5a6 6 0 1 0 8 0"/></svg></button>
+<span aria-hidden="true" style="width:4px;height:4px;margin-right:6px;border-radius:50%;background:{{ledCol}};box-shadow:0 0 5px {{ledCol}}"></span>
+</div>
+</div>
+<div data-drop style="position:absolute;left:69px;top:570px;width:590px;height:120px;border-radius:12px;box-shadow:{{dropRing}}">
+<!-- a slim gloss-black blu-ray player, after Ellie's own -->
+<div aria-hidden="true" style="position:absolute;left:21px;top:6px;width:548px;height:10px;background:linear-gradient(#36363B,#1C1C1F 60%,#111113);clip-path:polygon(1.2% 0,98.8% 0,100% 100%,0 100%)"></div>
+<div style="position:absolute;left:15px;top:16px;width:560px;height:76px;border-radius:2px 2px 3px 3px;background:linear-gradient(#2B2B30 0,#101012 4%,#060607 48%,#0C0C0E 74%,#151518 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 14px -6px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.4)">
+<!-- glossy reflections across the front -->
+<div aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;background:linear-gradient(104deg,rgba(255,255,255,0) 8%,rgba(255,255,255,.07) 14%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 58%,rgba(255,255,255,.05) 63%,rgba(255,255,255,0) 70%),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,0) 30%);pointer-events:none;z-index:3"></div>
+<!-- panel seams -->
+<span aria-hidden="true" style="position:absolute;left:160px;top:4px;width:1px;height:48px;background:rgba(255,255,255,.07)"></span>
+<span aria-hidden="true" style="position:absolute;left:420px;top:4px;width:1px;height:48px;background:rgba(255,255,255,.09)"></span>
+<!-- disc slot, hidden behind the glass -->
+<div aria-hidden="true" style="position:absolute;left:168px;top:25px;width:244px;height:3px;background:#020202;border-bottom:1px solid #1F1F22;border-radius:1px"></div>
+<!-- the tray: a real plane in perspective, so the disc lies flat in it -->
+<div aria-hidden="true" class="tray" style="position:absolute;z-index:6;left:170px;top:28px;width:240px;height:44px;transform:translateY({{trayY}}) scaleY({{trayS}});transform-origin:top center;opacity:{{trayOp}}">
+<div style="position:absolute;left:0;top:0;width:240px;height:1px;perspective:1300px;perspective-origin:50% 0">
+<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-60deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
+<span style="position:absolute;left:42px;top:7px;width:156px;height:156px;border-radius:50%;background:#0B0B0C;box-shadow:inset 0 0 0 2px #333"></span>
+<sc-if value="{{trayU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/557b4604daaa84daa6ad7dfcf3c15d5b" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/61eea6e851c973acdac3f6433c9c9f94" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/86ec03e832660e812e8e00111e049e34" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayOther}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;background:{{trayDisc}};box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)"><span style="position:absolute;left:52px;top:52px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.6)"></span><span style="position:absolute;left:68px;top:68px;width:14px;height:14px;border-radius:50%;background:#121213"></span></span></sc-if>
+</div>
+</div>
+<div style="position:absolute;left:12px;top:74px;width:216px;height:6px;background:#0E0E10;border-top:1px solid #3A3A3D;border-radius:0 0 3px 3px"></div>
+</div>
+<!-- lit blue disc logo -->
+<svg aria-hidden="true" width="44" height="26" viewBox="0 0 44 26" style="position:absolute;left:12px;top:14px;overflow:visible;filter:drop-shadow(0 0 3px #3E8BFF) drop-shadow(0 0 8px rgba(62,139,255,.8))">
+<ellipse cx="22" cy="10" rx="14" ry="8" fill="none" stroke="#9CCBFF" stroke-width="2"/>
+<ellipse cx="22" cy="10" rx="6" ry="3.4" fill="none" stroke="#CFE6FF" stroke-width="1.6"/>
+<circle cx="22" cy="10" r="1.4" fill="#EAF4FF"/>
+<text x="22" y="24.5" text-anchor="middle" font-family="Instrument Sans,Helvetica,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#9CCBFF">disc</text>
+</svg>
+<!-- wordmark -->
+<div aria-hidden="true" style="position:absolute;left:160px;width:260px;top:17px;text-align:center;font-family:Helvetica,Arial,sans-serif;line-height:1">
+<div style="font-size:13px;font-weight:700;letter-spacing:.2px;color:#E4E4E8">Panasonic</div>
+<div style="margin-top:3px;font-size:6px;font-weight:600;letter-spacing:.8px;color:#9A9AA2">DMP-BD35</div>
+</div>
+<!-- display, glowing through the dark glass -->
+<div style="position:absolute;left:432px;top:10px;width:104px;height:24px;border-radius:2px;background:linear-gradient(#030304,#0A0A0C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);display:flex;align-items:center;justify-content:{{ledJust}};overflow:hidden;white-space:nowrap;font-family:'Jersey 10',sans-serif;font-size:16px;letter-spacing:2px;color:#8FD0FF;text-shadow:0 0 4px rgba(110,190,255,.9),0 0 10px rgba(80,160,255,.5)"><span class="{{ledCls}}">{{led}}</span></div>
+<div aria-hidden="true" style="position:absolute;left:432px;top:38px;width:104px;display:flex;justify-content:space-between;align-items:center;font-family:Helvetica,Arial,sans-serif;font-size:5px;font-weight:700;letter-spacing:.6px;color:#8C8C94">
+<span>BLU-RAY DISC PLAYER</span><span style="font-style:italic;font-size:6px;color:#B4B4BC">BD LIVE</span>
+</div>
+<span aria-hidden="true" style="position:absolute;left:543px;top:14px;width:9px;height:14px;border:1px solid #5A5A62;border-radius:1px 4px 1px 1px;font:700 4px Helvetica,Arial,sans-serif;color:#8C8C94;display:flex;align-items:center;justify-content:center">SD</span>
+<!-- brushed chrome strip under the glass -->
+<div aria-hidden="true" style="position:absolute;left:0;top:56px;width:420px;height:4px;background:linear-gradient(90deg,#8E8E94,#E9E9EE 18%,#B7B7BD 40%,#F4F4F7 62%,#A1A1A7 85%,#D5D5DA);box-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(0,0,0,.4)"></div>
+<div aria-hidden="true" style="position:absolute;left:0;top:61px;width:420px;height:15px;background:linear-gradient(#0B0B0D,#18181B);border-radius:0 0 0 3px"></div>
+<!-- the control flap: buttons and an SD card slot -->
+<div style="position:absolute;left:420px;top:52px;width:140px;height:24px;background:linear-gradient(#1D1D21,#0B0B0D 60%,#141417);border-top:1px solid #3A3A40;border-radius:0 0 3px 0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)">
+<span aria-hidden="true" style="position:absolute;left:10px;top:8px;width:10px;height:6px;border-radius:1px;background:linear-gradient(#4A4A50,#26262A);box-shadow:0 1px 0 #000"></span>
+<span aria-hidden="true" style="position:absolute;left:24px;top:8px;width:10px;height:6px;border-radius:1px;background:linear-gradient(#4A4A50,#26262A);box-shadow:0 1px 0 #000"></span>
+<span aria-hidden="true" style="position:absolute;left:38px;top:8px;width:10px;height:6px;border-radius:1px;background:linear-gradient(#4A4A50,#26262A);box-shadow:0 1px 0 #000"></span>
+<span aria-hidden="true" style="position:absolute;left:56px;top:8px;width:26px;height:5px;border-radius:1px;background:#030303;box-shadow:inset 0 0 0 1px #3C3C42"></span>
+<button onClick="{{eject}}" aria-label="Eject disc" style="position:absolute;left:92px;top:4px;width:38px;height:15px;padding:0;background:linear-gradient(#EF4743,#B71C1C);border:1px solid #6E1212;border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 8px rgba(229,57,53,.45)"><svg width="10" height="9" viewBox="0 0 16 14" aria-hidden="true"><path d="M8 1 L14 8 H2 Z M2 10 H14 V13 H2 Z" fill="#FFFFFF"/></svg></button>
 </div>
 </div>
 </div>
-
-<!-- what's playing -->
-<div class="rv" style="margin:22px auto 0;width:296px;text-align:center">
-<div style="display:flex;justify-content:center;gap:7px"><sc-for list="{{ipDots}}" as="d" hint-placeholder-count="3"><span style="width:7px;height:7px;border-radius:50%;background:{{d.c}};transition:background .3s"></span></sc-for></div>
-<div style="margin-top:12px;font-family:'Instrument Serif',serif;font-size:32px;line-height:1">{{ipName}}</div>
-<div style="margin-top:6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#7A7163">{{ipKind}}</div>
-<div style="margin-top:8px;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;color:#4A433A">{{ipTag}}</div>
-<a href="{{ipUrl}}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:14px;color:#24201C">visit {{ipHost}} ↗</a>
-<div style="margin-top:10px;font-size:11px;color:#9A917F">tap the centre button to open the site</div>
 </div>
+</div>
+<sc-if value="{{showEject}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px;color:#6E675C"><span>now playing: <b style="color:#24201C">{{nowTitle}}</b></span><button class="jelly j-pink sm" onClick="{{eject}}" aria-label="Eject disc" style="font-size:12px"><span>eject ⏏</span></button></div>
+</sc-if>
+<div class="rv" style="margin-top:24px">
+<div style="border-top:1px solid #24201C">
+<sc-for list="{{index}}" as="ix" hint-placeholder-count="3">
+<div class="ixr" style="width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #24201C;color:#24201C">
+<span style="font-size:12px;color:#6E675C">{{ix.num}}</span>
+<span><button onClick="{{ix.pick}}" aria-label="{{ix.label}}" style="display:block;padding:0;border:none;background:none;cursor:pointer;text-align:left;font-family:'Instrument Serif',serif;font-size:28px;line-height:1;color:inherit">{{ix.title}}</button><a href="{{ix.url}}" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;color:#6E675C;margin-top:4px;text-decoration:underline;text-underline-offset:2px">{{ix.host}} ↗</a></span>
+<span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;background:{{ix.bg}};box-shadow:0 0 0 1px rgba(0,0,0,.15)"></span>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="rv" style="position:relative;width:350px;height:290px;margin-top:22px">
+<div class="row" style="left:16px;zoom:1.25">
+<sc-for list="{{shelf}}" as="d" hint-placeholder-count="20">
+<sc-if value="{{d.isProj}}" hint-placeholder-val="{{ false }}">
+<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="width:17px;padding:0;background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<sc-if value="{{d.isU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/36ba959e3f283bb49b978d7ab82b1449" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/d12dac02f92b9a41fa1a2ee6073623c7" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/cd463e3977d30de6e83109c53682c3ab" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if>
+<span class="gl"></span>
+</button>
+</sc-if>
+<sc-if value="{{d.isFilm}}" hint-placeholder-val="{{ true }}">
+<div class="spine film" role="img" aria-label="{{d.label}}" style="background:{{d.bg}}">
+<span class="sh" style="color:{{d.hc}};font-style:{{d.hi}}">{{d.house}}</span>
+<span class="st"><span style="font-family:{{d.p1.f}};font-size:{{d.p1.z}};color:{{d.p1.c}};letter-spacing:{{d.p1.l}};background:{{d.p1.g}};-webkit-background-clip:{{d.p1.k}};background-clip:{{d.p1.k}};-webkit-text-fill-color:{{d.p1.x}}">{{d.p1.t}}</span><span style="font-family:{{d.p2.f}};font-size:{{d.p2.z}};color:{{d.p2.c}};letter-spacing:{{d.p2.l}}">{{d.p2.t}}</span><span style="font-family:{{d.p3.f}};font-size:{{d.p3.z}};color:{{d.p3.c}};letter-spacing:{{d.p3.l}}">{{d.p3.t}}</span></span>
+<span class="rb" style="background:{{d.rb}};color:{{d.rc}};border:{{d.rd}}">{{d.rating}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" class="rv" style="height:12px;margin:0 -4px;background:linear-gradient(#D9A06B,#B97A45);border-radius:2px;box-shadow:0 2px 0 #8E5A2E,0 8px 12px rgba(60,40,20,.28)"></div>
+<div aria-hidden="true" style="position:relative;height:12px"><span style="position:absolute;left:40px;top:0;width:9px;height:12px;background:#8E5A2E"></span><span style="position:absolute;right:40px;top:0;width:9px;height:12px;background:#8E5A2E"></span></div>
+<div style="position:relative;height:80px">
+<img class="stk" src="/_blob/ff8b11f0ac89fe80ebd86c76580311d6" alt="" style="position:absolute;left:10px;top:6px;width:64px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/1b7ff7c34c1848ed93ae03ce26eaa54c" alt="" style="position:absolute;left:96px;top:14px;width:40px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
+<img class="stk" src="/_blob/bddf6d01ce601a235d7be3c55b5a2c22" alt="" style="position:absolute;left:230px;top:0px;width:100px;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
+</div>
+<sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:-40px;right:-40px;top:-6000px;bottom:-4000px;background:rgba(40,32,24,.6);z-index:10" onClick="{{close}}"></div>
+<div data-msheet style="position:absolute;left:0;right:0;top:{{sheetTop}};height:640px;z-index:11;perspective:1600px">
+<sc-if value="{{showFront}}" hint-placeholder-val="{{ true }}">
+<div class="m-sheet" style="position:absolute;left:69px;top:120px;width:252px;height:355px">
+<div class="m-cover" style="position:absolute;inset:0;background:{{sel.case}};border-radius:4px 10px 10px 4px;box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 0 0 1px {{sel.caseEdge}};transform:{{coverTf}};opacity:{{coverOp}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/503c9cce6028ef053c54c314d2076f54" alt="uqlit DVD cover" style="position:absolute;left:6px;top:6px;width:240px;height:343px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/0910e3f7852e7631b64d748fc9792283" alt="hyphae DVD cover" style="position:absolute;left:6px;top:6px;width:240px;height:343px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/38854f43660f12da952e8dece3796e39" alt="hope by hand DVD cover: Hope, made by hand." style="position:absolute;left:6px;top:6px;width:240px;height:343px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showInside}}" hint-placeholder-val="{{ false }}">
+<div class="m-sheet" style="position:absolute;left:14px;right:14px;top:0;height:640px;background:{{sel.case}};border-radius:12px;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 0 0 1px {{sel.caseEdge}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/9df3136e6fb0a2764ae59395b2a4a522" alt="uqlit insert: scene selection, what's inside, special features" style="align-self:center;width:250px;height:354px;object-fit:cover;border-radius:3px;display:block;flex:none"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/c813cec504cc150ec1a7125aa5147d87" alt="hyphae insert: our three spaces, past events, community board" style="align-self:center;width:250px;height:354px;object-fit:cover;border-radius:3px;display:block;flex:none"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/271def28194aafd175580770dfff63a9" alt="hope by hand insert: what's inside, five chapters of hope, special features" style="align-self:center;width:250px;height:354px;object-fit:cover;border-radius:3px;display:block;flex:none"></sc-if>
+<div style="flex:1;min-height:0;border-radius:6px;background:rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+<button class="m-disc" onClick="{{insert}}" aria-label="{{sel.discLabel}}" style="position:relative;width:180px;height:180px;border-radius:50%;border:none;padding:0;cursor:pointer;background:transparent;box-shadow:0 6px 18px rgba(0,0,0,.45);transform:{{discTf}};opacity:{{discOp}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/_blob/557b4604daaa84daa6ad7dfcf3c15d5b" alt="" style="position:absolute;inset:0;width:180px;height:180px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/_blob/86ec03e832660e812e8e00111e049e34" alt="" style="position:absolute;inset:0;width:180px;height:180px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/_blob/61eea6e851c973acdac3f6433c9c9f94" alt="" style="position:absolute;inset:0;width:180px;height:180px;border-radius:50%;display:block"></sc-if>
+<span style="position:absolute;left:82px;top:82px;width:16px;height:16px;border-radius:50%;background:{{sel.caseDark}}"></span>
+</button>
+<div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;color:{{sel.fg}}">tap the disc to play it ↑</div>
+</div>
+</div>
+</sc-if>
+<button onClick="{{close}}" aria-label="Put the case back" style="position:absolute;right:2px;top:-14px;width:44px;height:44px;border-radius:50%;background:#FFFDF8;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.3)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#151413" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</div>
+</sc-if>
 </div>
 <div id="contact" class="rv" style="position:relative;margin:30px 20px 0;border-top:1px dashed #CFC6B6;padding-top:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:15px">
 <div style="display:flex;gap:22px"><a href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener">linkedin</a><a href="https://letterboxd.com/elliefeng1658/" target="_blank" rel="noopener">letterboxd</a><a href="https://www.goodreads.com/user/show/169577206-ellie-feng" target="_blank" rel="noopener">goodreads</a></div>
@@ -299,7 +454,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3200}}'>
 class Component extends DCLogic {
-  constructor(p){super(p);this.state={ip:0,ipDir:0,open:null,phase:'front',playing:null,ejecting:null,tab:0,flying:false,off:false,pull:null,ret:null,top:false};
+  constructor(p){super(p);this.state={open:null,phase:'front',playing:null,ejecting:null,tab:0,flying:false,off:false,pull:null,ret:null,top:false};
     if(typeof window!=='undefined'){addEventListener('scroll',()=>{const t=scrollY>innerHeight*.8;if(t!==this.state.top)this.setState({top:t});},{passive:true});}}
   reduce(){return typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
   projects(){return {
@@ -362,10 +517,6 @@ class Component extends DCLogic {
   pick(id){if(this.state.open)return;const r=this.reduce();this.setState({open:id,phase:r?'open':'front',flying:false});this.view('[data-msheet]');
     if(!r)setTimeout(()=>{if(this.state.open!==id||this.state.phase!=='front')return;this.setState({phase:'opening'});setTimeout(()=>{if(this.state.open===id)this.setState({phase:'open'});},780);},1250);}
   insertNow(){const id=this.state.open;if(!id)return;this.setState({open:null,phase:'front',playing:id,tab:0,flying:false,off:false});this.view('[data-screen]');}
-  // iPod: move to the next (d=1) or previous (d=-1) project
-  ipGo(d){this.setState({ip:(this.state.ip+d+3)%3,ipDir:d});try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}}
-  // the coloured arc on the wheel shows how far the current quarter turn has got
-  ipArc(deg){const a=document.querySelector('[data-iparc]');if(!a)return;const C=2*Math.PI*92;const len=Math.min(1,Math.abs(deg)/90)*C/4;a.style.strokeDasharray=len.toFixed(1)+' '+C.toFixed(1);a.style.transform=deg<0?'scaleX(-1) rotate(-90deg)':'rotate(-90deg)';a.style.opacity=Math.abs(deg)>2?'1':'0';}
   renderVals(){
     const s=this.state;const P=this.projects();
     const AB=['meangirls','*hyphae','bridget','prada','tiffany','*uqlit','babydriver','breakfastclub','hairspray','nottinghill','*hbh','easya','pride','roman'];
@@ -376,21 +527,7 @@ class Component extends DCLogic {
     const sel=s.open?{...this.full(s.open),discLabel:'Play the '+P[s.open].title+' disc'}:blank;
     const cur=s.playing?this.full(s.playing):blank;
     const inTray=s.playing||s.ejecting;
-    const IPS=['uqlit','hyphae','hbh'];const ipId=IPS[s.ip];const ipP=P[ipId];
-    const IP={ipU:ipId==='uqlit',ipH:ipId==='hyphae',ipB:ipId==='hbh',ipN:s.ip+1,ipNum:(s.ip+1)+' of 3',ipHost:W[ipId][1],ipUrl:W[ipId][0],ipOpen:'Open '+W[ipId][1]+' in a new tab',
-      ipName:ipP.title,ipKind:ipP.kind+' · '+ipP.year,ipTag:ipP.tag,ipCol:ipP.bg,ipAnim:s.ipDir>0?'ipr':s.ipDir<0?'ipl':'none',
-      ipDots:IPS.map((k,i)=>({c:i===s.ip?P[k].bg:'#DCD3C4'})),
-      stop:e=>e.stopPropagation(),
-      wheelDown:e=>{const el=e.currentTarget;const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;try{el.setPointerCapture(e.pointerId);}catch(_){}this.wh={cx,cy,a:Math.atan2(e.clientY-cy,e.clientX-cx),acc:0,tick:0,moved:false,x:e.clientX-cx,y:e.clientY-cy};},
-      wheelMove:e=>{const w=this.wh;if(!w)return;const a=Math.atan2(e.clientY-w.cy,e.clientX-w.cx);let d=a-w.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;w.a=a;w.acc+=d*180/Math.PI;if(Math.abs(w.acc)>6)w.moved=true;
-        const t=Math.trunc(w.acc/15);if(t!==w.tick){w.tick=t;try{navigator.vibrate&&navigator.vibrate(4);}catch(_){}}
-        if(w.acc>=90){w.acc-=90;w.tick=0;this.ipGo(1);}else if(w.acc<=-90){w.acc+=90;w.tick=0;this.ipGo(-1);}
-        if(!this.wraf)this.wraf=requestAnimationFrame(()=>{this.wraf=0;this.ipArc(this.wh?this.wh.acc:0);});},
-      wheelUp:e=>{const w=this.wh;this.wh=null;this.ipArc(0);if(!w||w.moved)return;
-        // a tap on the ring works like the iPod's buttons: next, previous, or MENU (back to the top)
-        if(Math.abs(w.x)>Math.abs(w.y))this.ipGo(w.x>0?1:-1);else if(w.y<0){const sc=document.querySelector('[data-ipscreen]');sc&&sc.scrollTo({top:0,behavior:'smooth'});}},
-      wheelKey:e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();this.ipGo(1);}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();this.ipGo(-1);}}};
-    return {...IP,
+    return {
       shelf,index,sel,cur,showTop:!!s.top,toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
       caseOpen:!!s.open,sheetTop:'360px',
       selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
