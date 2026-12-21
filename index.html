@@ -9,12 +9,9 @@
 <style>
 body{margin:0}
 a{color:#24201C}a:hover{color:#A64563}
-.Lb,.Lm,.Lf{position:absolute;inset:0;pointer-events:none;transition:transform .3s ease-out}
+.Lb,.Lm,.Lf{position:absolute;inset:0;pointer-events:none;transition:transform .25s ease-out;will-change:transform}
 .Lb>*,.Lm>*,.Lf>*{pointer-events:auto}
-.Lb{transform:translate(calc(var(--mx,0) * -12px),calc(var(--my,0) * -8px))}
-.Lm{transform:translate(calc(var(--mx,0) * 7px),calc(var(--my,0) * 5px))}
-.Lf{transform:translate(calc(var(--mx,0) * 16px),calc(var(--my,0) * 11px))}
-.bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1);will-change:transform}
 .bead:hover{transform:translateY(-10px) rotate(16deg)!important}
 .bx{animation:bx 6.2s linear infinite alternate}.by{animation:by 4.1s linear infinite alternate}
 @keyframes bx{from{transform:translateX(0)}to{transform:translateX(524px)}}
@@ -24,13 +21,13 @@ a{color:#24201C}a:hover{color:#A64563}
 .row{position:absolute;bottom:0;display:flex;align-items:flex-end;perspective:600px}
 .spine{position:relative;top:0;width:15px;height:204px;flex:none;margin-right:3px;border:none;padding:4px 0 3px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;border-radius:1px;box-shadow:inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(0,0,0,.28),1px 0 2px rgba(0,0,0,.45);font-family:'Instrument Sans',sans-serif}
 .film{cursor:default}
-.clamped{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.clamped:hover{transform:rotate(calc(var(--r) * -1)) translateY(3px)!important}.clamp{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 20%}.clamped:hover .clamp{transform:translateY(-4px) rotate(-6deg)}
+.clamped{transition:transform .4s cubic-bezier(.3,1.6,.5,1);will-change:transform}.clamped:hover{transform:rotate(calc(var(--r) * -1)) translateY(3px)!important}.clamp{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 20%}.clamped:hover .clamp{transform:translateY(-4px) rotate(-6deg)}
 .jelly{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 20px;border-radius:999px;border:2px solid var(--edge);font:inherit;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer;background:linear-gradient(180deg,var(--hi) 0%,var(--c) 58%,var(--glow) 100%);box-shadow:inset 0 -2px 3px rgba(255,255,255,.55),0 2px 5px var(--sh);transition:transform .4s cubic-bezier(.3,1.8,.5,1),filter .2s}
 .jelly::before{content:'';position:absolute;left:7%;right:7%;top:3px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.25));pointer-events:none}
 .jelly::after{content:none}
 .jelly>*{position:relative}.jelly:hover{transform:translateY(-1px) scale(1.05,.96);filter:brightness(1.04) saturate(1.1)}.jelly:active{transform:scale(1.07,.9);transition-duration:.12s}.jelly:focus-visible{outline:2px solid #24201C;outline-offset:3px}
 .j-pink{--hi:#FFE4F3;--c:#FFC0E5;--glow:#FFEDF7;--edge:#FFC0E5;--sh:rgba(224,127,184,.3);--ink:#7A1F57}.j-lilac{--hi:#F5E7F9;--c:#E2B9EB;--glow:#F8EEFB;--edge:#E2B9EB;--sh:rgba(179,134,199,.3);--ink:#4E2560}.j-mint{--hi:#E0F5F0;--c:#A9DBD1;--glow:#EDF9F6;--edge:#A9DBD1;--sh:rgba(106,174,159,.3);--ink:#1E5249}.j-blue{--hi:#E4EDF9;--c:#BBD0EE;--glow:#EEF4FC;--edge:#BBD0EE;--sh:rgba(124,157,203,.3);--ink:#1F3A63}.j-yellow{--hi:#FBF4DB;--c:#F1E1A8;--glow:#FCF8EA;--edge:#F1E1A8;--sh:rgba(201,170,94,.3);--ink:#5A4810}
-.stk{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.stk:hover{transform:rotate(6deg) scale(1.08)!important}
+.stk{transition:transform .35s cubic-bezier(.3,1.7,.5,1);will-change:transform}.stk:hover{transform:rotate(6deg) scale(1.08)!important}
 .ixr:hover,.ixr:focus-within{background:rgba(255,216,77,.25)!important}.ixr button:focus-visible,.ixr a:focus-visible{outline:2px solid #24201C;outline-offset:2px}.ixr a:hover{color:#24201C!important}
 .proj{height:220px;cursor:pointer;transition:top .2s ease,box-shadow .2s,transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s;z-index:1}
 .proj::before{content:'';position:absolute;top:0;bottom:0;left:-6px;right:-6px}
@@ -179,7 +176,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 </div>
 
 <!-- where i'm at · find me · skills -->
-<div class="inforow" style="position:absolute;left:160px;right:160px;top:calc(868px + var(--shift, 0px));transform:translateY(-100%);display:flex;justify-content:space-between;gap:40px;border-top:1px dashed #CFC6B6;border-bottom:1px dashed #CFC6B6;padding:20px 0;font-size:15px">
+<div class="inforow" style="position:absolute;left:160px;right:160px;top:calc(886px + var(--shift, 0px));transform:translateY(-100%);display:flex;justify-content:space-between;gap:40px;border-top:1px dashed #CFC6B6;border-bottom:1px dashed #CFC6B6;padding:20px 0;font-size:15px">
 <div style="flex:none">
 <div style="font-size:11px;color:#6E675C;letter-spacing:1.5px">WHERE I'M AT</div>
 <div style="display:grid;grid-template-columns:120px auto;grid-auto-rows:34px;align-items:center;margin-top:8px"><span style="color:#6E675C">2026 – current</span><span>platform engineer intern @ suncorp</span><span style="color:#6E675C">2026 – current</span><span>treasurer @ uqlit</span><span style="color:#6E675C">2025 – current</span><span>freelance design @ studio_17</span></div>
@@ -704,7 +701,7 @@ class Component extends DCLogic {
     const inTray=s.playing||s.ejecting||s.held;const rest=!s.ct||s.ct==='rest';
     return {
       
-      look:e=>{if(this.reduce())return;const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;el.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));el.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3));},
+      look:e=>{if(this.reduce())return;const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;this.mxy=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;const [x,y]=this.mxy;for(const L of el.querySelectorAll('.Lb,.Lm,.Lf')){const k=L.classList.contains('Lb')?[-12,-8]:L.classList.contains('Lm')?[7,5]:[16,11];L.style.transform='translate('+(x*k[0]).toFixed(1)+'px,'+(y*k[1]).toFixed(1)+'px)';}});},
       shelf,index,showTop:!!s.top,toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
       caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+11)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:s.held?'0':'1',
       selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
@@ -754,18 +751,21 @@ function fit() {
   // never shorter than 640px of design, so the collage can't collapse
   const shift = Math.max(640, window.innerHeight / z) - 900;
   room.style.setProperty('--shift', shift + 'px');
-  // taller window: the collage and the name stay centred in the first screen.
-  // shorter window (a 14" laptop): the collage shrinks toward the nav so the
-  // info row still fits on the bottom edge with nothing covering its text.
+  // the collage fills the band between the nav (plus a gap) and the info row.
+  // taller window: it stays its own size, centred in that band. shorter window
+  // (a 14" laptop): it shrinks so nothing covers the info row's text.
   const collage = [...room.querySelector('.Lb').children, room.querySelector('h1').closest('[style*="top:306px"]')]
     .filter(el => { const t = parseFloat(el.style.top); return t > 40 && t < 800; });
+  const top = Math.min(...collage.map(el => el.offsetTop));
   const bottom = Math.max(...collage.map(el => el.offsetTop + el.offsetHeight));
-  const k = shift < 0 ? 1 + shift / (bottom - 70) : 1;
+  const GAP = 34;  // between the nav buttons and the top of the collage
+  const avail = bottom + shift + 18 - (top + GAP);
+  const k = Math.min(1, avail / (bottom - top));
+  const extra = (avail - (bottom - top) * k) / 2;
   for (const el of collage) {
-    if (shift >= 0) { el.style.translate = `0 ${shift / 2}px`; el.style.scale = ''; continue; }
     const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
-    el.style.translate = `${((k - 1) * (cx - 720)).toFixed(1)}px ${((k - 1) * (cy - 70)).toFixed(1)}px`;
-    el.style.scale = k.toFixed(3);
+    el.style.translate = `${((k - 1) * (cx - 720)).toFixed(1)}px ${((k - 1) * (cy - top) + GAP + extra).toFixed(1)}px`;
+    el.style.scale = k < 1 ? k.toFixed(3) : '';
   }
 }
 fit();
