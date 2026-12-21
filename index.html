@@ -104,7 +104,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 .case{transform-origin:530px 237.5px;will-change:transform}
 .mq{display:inline-block;padding-left:104px;animation:mq 5.5s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
-.cover{transform-style:preserve-3d;transform-origin:left center;transition:transform .95s cubic-bezier(.4,0,.2,1)}
+.cover{will-change:transform;transform-style:preserve-3d;transform-origin:left center;transition:transform .95s cubic-bezier(.4,0,.2,1)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .grip span.bar{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 6px 1px rgba(255,216,77,.5)}50%{box-shadow:0 0 18px 6px rgba(255,216,77,.9)}}
@@ -467,8 +467,8 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <!-- back half: black plastic with the disc hub -->
 <div aria-hidden="true" style="position:absolute;left:352px;top:0;width:356px;height:475px;background:{{sel.case}};border-radius:5px 12px 12px 5px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 1px {{sel.caseEdge}},inset 0 0 40px rgba(255,255,255,.18)"></div>
 <div aria-hidden="true" style="position:absolute;left:352px;top:0;width:14px;height:475px;background:repeating-linear-gradient(to bottom,{{sel.caseEdge}} 0 6px,{{sel.caseDark}} 6px 8px);border-radius:5px 0 0 5px"></div>
-<div aria-hidden="true" style="position:absolute;left:379px;top:81px;width:312px;height:312px;border-radius:50%;box-shadow:inset 0 0 0 2px {{sel.caseDark}},inset 0 0 22px rgba(0,0,0,.35)"></div>
-<div aria-hidden="true" style="position:absolute;left:510px;top:212px;width:50px;height:50px;border-radius:50%;background:radial-gradient({{sel.caseEdge}} 40%,{{sel.caseDark}} 42%,{{sel.caseDark}} 60%,{{sel.caseEdge}} 62%)"></div>
+<div aria-hidden="true" style="visibility:{{innerVis}};position:absolute;left:379px;top:81px;width:312px;height:312px;border-radius:50%;box-shadow:inset 0 0 0 2px {{sel.caseDark}},inset 0 0 22px rgba(0,0,0,.35)"></div>
+<div aria-hidden="true" style="visibility:{{innerVis}};position:absolute;left:510px;top:212px;width:50px;height:50px;border-radius:50%;background:radial-gradient({{sel.caseEdge}} 40%,{{sel.caseDark}} 42%,{{sel.caseDark}} 60%,{{sel.caseEdge}} 62%)"></div>
 
 <!-- the disc: 120mm = 300px -->
 <button onPointerDown="{{discDown}}" onPointerMove="{{discMove}}" onPointerUp="{{discUp}}" onPointerCancel="{{discCancel}}" onClick="{{discClick}}" aria-label="{{sel.discLabel}}" style="position:absolute;left:385px;top:87px;width:300px;height:300px;border-radius:50%;border:none;padding:0;cursor:{{discCursor}};touch-action:none;pointer-events:{{discPE}};z-index:{{discZ}};background:{{sel.bg}};background-image:conic-gradient(from 200deg,rgba(255,255,255,0),rgba(255,255,255,.28) 12%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.22) 62%,rgba(255,255,255,0) 75%);box-shadow:{{discShadow}},inset 0 0 0 1px rgba(255,255,255,.3);opacity:{{discOp}};transform:{{discTf}};transition:{{discTr}};display:flex;align-items:center;justify-content:center">
@@ -701,12 +701,13 @@ class Component extends DCLogic {
     else if(s.ret==='fly'){discTf='none';discTr='transform .75s cubic-bezier(.4,0,.2,1)';}
     else if(d&&s.over){discTf='translate('+d.dx+'px,'+d.dy+'px) perspective(1300px) rotateX(-68deg) scale(.6)';discTr='transform .15s ease-out';}
     else if(d){discTf='translate('+d.dx+'px,'+d.dy+'px) scale(.78) rotate('+(d.dx*0.3).toFixed(1)+'deg)';discTr='transform .15s ease-out';}
+    if(s.phase==='opening')discTr+=',opacity 0s linear .32s';
     const inTray=s.playing||s.ejecting||s.held;const rest=!s.ct||s.ct==='rest';
     return {
       
       look:e=>{if(this.reduce())return;const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;this.mxy=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;const [x,y]=this.mxy;for(const L of el.querySelectorAll('.Lb,.Lm,.Lf')){const k=L.classList.contains('Lb')?[-12,-8]:L.classList.contains('Lm')?[7,5]:[16,11];L.style.transform='translate('+(x*k[0]).toFixed(1)+'px,'+(y*k[1]).toFixed(1)+'px)';}});},
       shelf,index,showTop:!!s.top,toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
-      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+69)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:(s.held||s.phase==='front')?'0':'1',
+      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+69)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:(s.held||(s.phase==='front'&&s.ret!=='closing'))?'0':'1',innerVis:(s.phase==='front'&&s.ret!=='closing')?'hidden':'visible',
       selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
       coverTf:(s.phase==='opening'||isOpen)?'translateZ(3px) rotateY(-180deg)':'translateZ(3px) rotateY(0deg)',
       caseShift:(s.phase==='opening'||isOpen)?'164px':'0px',
