@@ -52,6 +52,7 @@ page = f"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ellie Feng</title>
 {helmet}
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{{margin:0;background:#F6F2EA;overflow-x:clip}}#app{{width:1440px;transform-origin:0 0}}</style>
 </head>
 <body>
@@ -124,6 +125,7 @@ if len(sys.argv) > 2:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ellie Feng</title>
 {mhelmet}
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{{margin:0;background:#F6F2EA;overflow-x:clip}}#app{{width:390px}}</style>
 </head>
 <body>
