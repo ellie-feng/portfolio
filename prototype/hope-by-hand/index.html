@@ -26,6 +26,7 @@ a:focus-visible{outline:2px solid #24201C;outline-offset:3px}
 @container (max-width:700px){.fmw{display:none}.fmn{display:block}.pxn{font-size:27px;letter-spacing:.5px}.nav{gap:8px;padding-top:18px}.navb{gap:6px}.navb .jelly{font-size:12px;padding:6px 10px}.navb .jelly::before{top:2px}}
 @media (prefers-reduced-motion:reduce){.jelly,.bead{transition:none}}
 .jt{margin:10px 0 0 calc(var(--u)*-2);display:flex;flex-wrap:wrap;column-gap:calc(var(--u)*30);line-height:0;font-size:0}.jtw{display:inline-flex}.jt .jtw+.jtw{margin-top:0}.jt img{height:calc(var(--u)*170);width:auto;margin:0 calc(var(--u)*-1.5)}.jt .bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.25))}
+:root{--dr:34px}@media(min-width:976px){:root{--dr:320px}}
 .dbtn{border:none;padding:0;background:none;cursor:pointer;border-radius:50%;aspect-ratio:1;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.2,.9,.3,1.25);-webkit-tap-highlight-color:transparent}
 .dbtn img{display:block;width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(60,40,20,.25))}
 .dbtn:focus-visible{outline:3px solid #24201C;outline-offset:3px;transform:translateY(var(--lift)) rotate(calc(var(--tilt) + 16deg))}
@@ -62,7 +63,7 @@ a:focus-visible{outline:2px solid #24201C;outline-offset:3px}
 <link rel="canonical" href="https://elliefeng.xyz/hope-by-hand/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/hope-by-hand/">
 <meta property="og:title" content="hope by hand | Ellie Feng"><meta property="og:description" content="a website for a charity that makes flowers by hand for children with cancer, by ellie feng">
-<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>html,body{margin:0;background-color:#F6F2EA;overflow-x:clip}</style>
@@ -77,7 +78,7 @@ a:focus-visible{outline:2px solid #24201C;outline-offset:3px}
 <nav class="navb" aria-label="Main"><a class="jelly j-lilac" href="/#about"><span>about</span></a><a class="jelly j-pink" href="/#projects"><span>projects</span></a><a class="jelly j-mint" href="#contact"><span>contact</span></a></nav>
 </header>
 <main>
-<section style="margin-top:130px;display:flex;flex-wrap:wrap;gap:84px 56px;align-items:center">
+<section style="margin-top:56px;display:flex;flex-wrap:wrap;gap:84px 56px;align-items:center">
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <a href="/#projects" style="font-size:14px;color:#6E675C;text-underline-offset:3px">← all projects</a>
 <h1 aria-label="hope by hand" class="jt" style="--u:min(.146cqw,.72px)"><span class="jtw"><img class="bead" src="/assets/243aa76e685b112d52d327947251f817.png" alt="" style="transform:rotate(-4deg)"><img class="bead" src="/assets/62850924b386950beb51ed4abfc7077d.png" alt="" style="transform:rotate(3deg)"><img class="bead" src="/assets/99dc2ba6de9100cb9ddba0cfd2ef4d2c.png" alt="" style="transform:rotate(-2deg)"><img class="bead" src="/assets/8619e2d0b9b0fcce5e52fcfc78e8e63c.png" alt="" style="transform:rotate(4deg)"></span><span class="jtw"><img class="bead" src="/assets/4379f2fc56f30c12361b09fae1c28a26.png" alt="" style="transform:rotate(-3deg)"><img class="bead" src="/assets/c8f2379c358023b0ef8f3614565d84f9.png" alt="" style="transform:rotate(2deg)"></span><span class="jtw"><img class="bead" src="/assets/243aa76e685b112d52d327947251f817.png" alt="" style="transform:rotate(-4deg)"><img class="bead" src="/assets/4159dd71b709d72a90d53c3edbd6d579.png" alt="" style="transform:rotate(-4deg)"><img class="bead" src="/assets/c1316bb4a3fcc72e273a5f11b94d1ecd.png" alt="" style="transform:rotate(3deg)"><img class="bead" src="/assets/a5f695ac93920d66a1f993e5ec7b4db2.png" alt="" style="transform:rotate(-2deg)"></span></h1>
@@ -85,7 +86,7 @@ a:focus-visible{outline:2px solid #24201C;outline-offset:3px}
 <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-blue big" href="https://hopebyhandcharity.org/" target="_blank" rel="noopener"><span>visit hopebyhandcharity.org ↗</span></a><a href="#outcome" style="font-size:15px;text-underline-offset:3px">skip to the outcome</a></div>
 </div>
 <div style="flex:1.5 1 min(520px,100%);min-width:0;position:relative;padding:44px 6px 0;box-sizing:border-box">
-<button type="button" class="dbtn" onClick="{{pick_hope}}" aria-label="pick up the hope by hand disc and look at both sides" style="position:absolute;right:34px;top:-42px;width:29%;--tilt:14deg;--lift:-42%"><img src="/assets/61eea6e851c973acdac3f6433c9c9f94.png" alt="" draggable="false"></button>
+<button type="button" class="dbtn" onClick="{{pick_hope}}" aria-label="pick up the hope by hand disc and look at both sides" style="position:absolute;right:var(--dr);top:-42px;width:29%;--tilt:14deg;--lift:-30%"><img src="/assets/61eea6e851c973acdac3f6433c9c9f94.png" alt="" draggable="false"></button>
 <img src="/assets/7739826d717a7e9b2e6d75630b54def8.jpg" alt="the hope by hand home page: hope, made by hand, beside taped photos of volunteers and pipe cleaner flowers" style="position:relative;display:block;width:100%;height:auto;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 14px 30px rgba(60,40,20,.2);transform:rotate(-1.2deg)">
 <img src="/assets/4c9689c0df35876f0fc6aaf19af09fb3.png" alt="" style="position:absolute;left:40px;top:32px;width:104px;height:28px;object-fit:cover;opacity:.9;transform:rotate(-7deg)">
 </div>
