@@ -135,6 +135,21 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="Ellie Feng"><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{margin:0;background:#F6F2EA;overflow-x:clip}#app{width:390px}</style>
+<link rel="preload" as="image" href="assets/3314adb0b2a318051d69f56bc9d5278e-3x.png"><link rel="preload" as="image" href="assets/a8cdd67766a78906da0a21204f7c8145-3x.png"><link rel="preload" as="image" href="assets/fcd763e2033b760f5652a9e313200729-3x.png"><link rel="preload" as="image" href="assets/7eff90b4385432044a441f60c95b0a9d-3x.png"><link rel="preload" as="image" href="assets/bed24b8aaf68f0ce4e777f12ea232c4a-3x.png">
+<script>try{if(innerWidth<700&&!location.hash&&!localStorage.getItem('ef-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro','introd')}catch(_){}</script>
+<style>
+/* first visit: a big "ellie" plops onto blank paper, then shrinks into place.
+   until then everything else waits at the start of its own entrance */
+.intro .hero>*,.intro .navin,.intro .sub,.intro .sub>*,.intro .beadline .bead,.intro .cord{animation-play-state:paused!important}
+.intro .cord{visibility:hidden}
+/* the letters arrive through the intro, so their usual drop is off */
+.introd h1 .bead{animation:none;will-change:auto}
+.introd .hero>:has(h1){animation:none!important}
+.intro h1{visibility:hidden}
+.intro.go h1{visibility:visible}
+.introd .hero~*{transition:opacity .5s ease .45s}
+.intro .hero~*{opacity:0;transition:none}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -186,11 +201,11 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <img class="stk" src="assets/f4ec91f158742747d2513d9aff10c75d.png" alt="" style="position:absolute;left:136px;top:636px;width:112px;height:auto;transform:rotate(5deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
 <div style="position:absolute;left:0;right:0;top:232px;display:flex;flex-direction:column;align-items:center;pointer-events:none">
 <h1 aria-label="Ellie Feng" style="pointer-events:auto;margin:0;display:flex;justify-content:center;align-items:flex-end">
-<img class="bead" src="assets/3314adb0b2a318051d69f56bc9d5278e.png" alt="" style="position:relative;width:56px;height:auto;margin-left:0px;transform:rotate(-6deg)">
-<img class="bead" src="assets/a8cdd67766a78906da0a21204f7c8145.png" alt="" style="position:relative;width:33px;height:auto;margin-left:3px;transform:rotate(4deg)">
-<img class="bead" src="assets/fcd763e2033b760f5652a9e313200729.png" alt="" style="position:relative;width:33px;height:auto;margin-left:3px;transform:rotate(-3deg)">
-<img class="bead" src="assets/7eff90b4385432044a441f60c95b0a9d.png" alt="" style="position:relative;width:29px;height:auto;margin-left:3px;transform:rotate(7deg)">
-<img class="bead" src="assets/bed24b8aaf68f0ce4e777f12ea232c4a.png" alt="" style="position:relative;width:56px;height:auto;margin-left:3px;transform:rotate(-4deg)">
+<img class="bead" src="assets/3314adb0b2a318051d69f56bc9d5278e-3x.png" alt="" style="position:relative;width:56px;height:auto;margin-left:0px;transform:rotate(-6deg)">
+<img class="bead" src="assets/a8cdd67766a78906da0a21204f7c8145-3x.png" alt="" style="position:relative;width:33px;height:auto;margin-left:3px;transform:rotate(4deg)">
+<img class="bead" src="assets/fcd763e2033b760f5652a9e313200729-3x.png" alt="" style="position:relative;width:33px;height:auto;margin-left:3px;transform:rotate(-3deg)">
+<img class="bead" src="assets/7eff90b4385432044a441f60c95b0a9d-3x.png" alt="" style="position:relative;width:29px;height:auto;margin-left:3px;transform:rotate(7deg)">
+<img class="bead" src="assets/bed24b8aaf68f0ce4e777f12ea232c4a-3x.png" alt="" style="position:relative;width:56px;height:auto;margin-left:3px;transform:rotate(-4deg)">
 </h1>
 <p class="beadline" role="img" aria-label="hello world" style="margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:auto"><span style="display:inline-flex;align-items:center"><img class="bead" src="assets/b3c77ba7d6247c00835d50d7d9c085ab.png" alt="" style="width:26px;height:auto;transform:rotate(-5deg);animation-delay:1.00s,1.90s"><img class="bead" src="assets/0800d8024af2dace5eeaec5e105299dc.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(4deg);animation-delay:1.06s,2.06s"><img class="bead" src="assets/c947e95b7846652b04ba7d0d2144b877.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-3deg);animation-delay:1.12s,2.22s"><img class="bead" src="assets/205e34b5662c54f3d855092f929df6e4.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(6deg);animation-delay:1.18s,2.38s"><img class="bead" src="assets/32731319eddbab7d0ec688010bbba205.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-4deg);animation-delay:1.24s,2.54s"></span><span style="display:inline-flex;align-items:center"><img class="bead" src="assets/4580e19ee69054c6a0cbdc8c8f90e7ca.png" alt="" style="width:26px;height:auto;transform:rotate(5deg);animation-delay:1.30s,2.70s"><img class="bead" src="assets/a13afb3a20e519b8560cedf6418eb050.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-6deg);animation-delay:1.36s,2.86s"><img class="bead" src="assets/3c82b285075668b8a3d153cb6a5847ba.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(3deg);animation-delay:1.42s,3.02s"><img class="bead" src="assets/2ec5e8d462f1fbe61d982b23605223c2.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-2deg);animation-delay:1.48s,3.18s"><img class="bead" src="assets/e4b7329c26d31495ed13abf8b8810acf.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(4deg);animation-delay:1.54s,3.34s"></span></p>
 </div>
@@ -323,6 +338,54 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
   room.querySelectorAll('.rv').forEach(el => io.observe(el));
 }
+const STEP = 65, PLOP = 660, HOLD = 900, SHRINK = 520, RELEASE = HOLD + 90;
+async function intro() {
+  const html = document.documentElement, h1 = app.querySelector('h1');
+  const letters = [...h1.querySelectorAll('.bead')], frame = () => new Promise(r => requestAnimationFrame(r));
+  // never wait long for a slow connection
+  await Promise.race([Promise.all(letters.map(i => i.decode().catch(() => 0))), new Promise(r => setTimeout(r, 1500))]);
+  await frame(); await frame();
+  try { localStorage.setItem('ef-intro', '1'); } catch (_) {}
+  // from its own spot to the middle of the window, about twice the size
+  const q = h1.getBoundingClientRect(), f = q.width / h1.offsetWidth;
+  const w = letters[letters.length - 1].getBoundingClientRect().right - letters[0].getBoundingClientRect().left;
+  const S = Math.max(1.2, Math.min(2.1, innerWidth * 0.84 / w));
+  const big = (innerWidth / 2 - (q.left + q.width / 2)) / f + 'px ' + (innerHeight * 0.47 - (q.top + q.height / 2)) / f + 'px';
+  const up = -(innerHeight * 0.5 + q.height * S) / f / S;
+  const anims = letters.map((b, i) => b.animate([
+    { translate: '0 ' + up + 'px', scale: '.92 1.12', easing: 'cubic-bezier(.5,0,.9,.6)' },
+    { translate: '0 0', scale: '.92 1.14', offset: 0.44, easing: 'ease-out' },
+    { translate: '0 12%', scale: '1.22 .76', offset: 0.56, easing: 'ease-in-out' },
+    { translate: '0 -8%', scale: '.92 1.12', offset: 0.73, easing: 'ease-in-out' },
+    { translate: '0 2%', scale: '1.05 .95', offset: 0.88, easing: 'ease-in-out' },
+    { translate: '0 0', scale: '1 1' }], { duration: PLOP, delay: i * STEP, fill: 'backwards' }));
+  const all = HOLD + SHRINK;
+  anims.push(h1.animate([
+    { translate: big, scale: S },
+    { translate: big, scale: S, offset: HOLD / all, easing: 'cubic-bezier(.55,0,.2,1)' },
+    { translate: '0 0', scale: 0.95, offset: (HOLD + SHRINK * 0.78) / all, easing: 'ease-in-out' },
+    { translate: '0 0', scale: 1 }], { duration: all }));
+  html.classList.add('go');
+  // the stickers start popping in while the title shrinks, a little ahead of their usual timing
+  let out = false;
+  const release = () => {
+    if (out) return;
+    out = true;
+    html.classList.remove('intro');
+    for (const a of document.getAnimations()) {
+      const el = a.animationName && a.effect.target;
+      if (el && el.closest('.hero,.navin,.beadline,.sub,.cord')) a.currentTime = el.matches('.inforow') ? 800 : 300;
+    }
+  };
+  const timer = setTimeout(release, RELEASE);
+  // any click, key, scroll or resize skips straight to the page
+  const skip = () => { clearTimeout(timer); anims.forEach(a => a.finish()); release(); };
+  const ways = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'resize'];
+  ways.forEach(e => addEventListener(e, skip, { passive: true }));
+  await Promise.all(anims.map(a => a.finished.catch(() => 0)));
+  ways.forEach(e => removeEventListener(e, skip));
+}
+if (document.documentElement.classList.contains('intro')) intro().catch(() => document.documentElement.classList.remove('intro'));
 </script>
 </body>
 </html>
