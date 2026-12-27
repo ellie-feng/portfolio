@@ -1,0 +1,9 @@
+/* first visit: a big "ellie" plops onto blank paper, then shrinks into place.
+   until then everything else waits at the start of its own entrance */
+.intro .hero>*,.intro .navin,.intro .sub,.intro .sub>*,.intro .beadline .bead,.intro .cord{animation-play-state:paused!important}
+.intro .cord{visibility:hidden}
+/* the letters arrive through the intro, so their usual drop is off */
+.introd h1 .bead{animation:none;will-change:auto}
+.introd .hero>:has(h1){animation:none!important}
+.intro h1{visibility:hidden}
+.intro.go h1{visibility:visible}

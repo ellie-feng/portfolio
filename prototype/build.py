@@ -168,6 +168,25 @@ def sized(m):
     wh = dims(os.path.join(here, src.group(1)))
     return tag.replace("<img", f'<img width="{wh[0]}" height="{wh[1]}"', 1) if wh else tag
 page = re.sub(r"<img\b[^>]*>", sized, page)
+# ---------- the jelly intro (first visit only) ----------
+def part(name):
+    return open(os.path.join(here, "source", name), encoding="utf-8").read()
+def with_intro(p, sizes, extra=""):
+    """Add the intro to a title page. sizes: the window widths this page keeps for itself."""
+    # the letters are shown twice their size, so they use the bigger, smoother files
+    a, b = p.index("<h1"), p.index("</h1>")
+    title = re.sub(r"assets/([0-9a-f]{32})\.png", lambda m: f"assets/{m.group(1)}-3x.png" if m.group(1) + "-3x" in ext else m.group(0), p[a:b])
+    p = p[:a] + title + p[b:]
+    load = "".join(f'<link rel="preload" as="image" href="{u}">' for u in dict.fromkeys(re.findall(r'src="([^"]+)"', title)))
+    head = f"""{load}
+<script>try{{if({sizes}&&!location.hash&&!localStorage.getItem('ef-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro','introd')}}catch(_){{}}</script>
+<style>
+{part("intro.css")}{extra}</style>
+</head>"""
+    p = p.replace("</head>", head, 1)
+    k = p.rindex("</script>")
+    return p[:k] + part("intro.js") + p[k:]
+page = with_intro(page, "innerWidth>=700")
 page = page.replace("HAS_MOBILE", "true" if len(args) > 1 else "false")
 open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(page)
 print("wrote prototype/index.html")
@@ -225,6 +244,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 """
     # an optional third argument names the phone page (for prototypes like ipod.html)
     mname = args[2] if len(args) > 2 else "mobile.html"
+    # the info list sits below the collage on a phone, so it waits for the intro too
+    mpage = with_intro(mpage, "innerWidth<700", ".introd .hero~*{transition:opacity .5s ease .45s}\n.intro .hero~*{opacity:0;transition:none}\n")
     open(os.path.join(here, mname), "w", encoding="utf-8").write(mpage)
     print("wrote prototype/" + mname)
 
@@ -256,6 +277,28 @@ function fit() {
     "ipod": """if (innerWidth >= 700) location.replace('/dvds/');
 function fit() { app.style.zoom = document.documentElement.clientWidth / 390; }""",
 }
+# ---------- the case studies' scroll animations ----------
+def typed(m):
+    """One span per letter, numbered, so a heading can type itself out."""
+    n = [0]
+    def word(w):
+        out = "".join(f'<span class="lt" style="--i:{n[0] + i}">{c}</span>' for i, c in enumerate(w.group(1)))
+        n[0] += len(w.group(1)) + 1
+        return f'<span class="jw">{out}</span>'
+    h = re.sub(r'<span class="jw">([^<]*)</span>', word, m.group(0))
+    a, b = h.rsplit('class="lt"', 1)
+    return a + 'class="lt last"' + b
+def inked(m):
+    """Number the six colours, so the ink can land on them one by one."""
+    n = iter(range(99))
+    chips = re.sub(r'<span style="background:', lambda _: f'<span class="chip" style="--n:{next(n)};background:', m.group(0))
+    return chips.replace("<div role", '<div class="sw" role', 1)
+def with_motion(p):
+    p, heads = re.subn(r'<h2 aria-label="[^"]*" class="jhd".*?</h2>', typed, p, flags=re.S)
+    p, swatches = re.subn(r'<div role="img" aria-label="the [^"]* colours: [^"]*"[^>]*>(?:<span style="background:#\w+;[^>]*>(?:<span[^>]*>[^<]*</span>){2}</span>)+</div>', inked, p)
+    if not heads or swatches != 1:
+        sys.exit(f"case study: {heads} headings and {swatches} swatches found")
+    return p
 SIZES = {"case": "", "dvds": "#app{width:1440px}", "ipod": "#app{width:390px}"}
 DOTS = "background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:22px 22px;"
 if not sys.argv[1:]:
@@ -264,6 +307,8 @@ if not sys.argv[1:]:
         absolute = lambda t: re.sub(r"/_blob/([0-9a-f]{32})", lambda m: "/" + blob(m), t)
         phelmet = absolute(re.search(r"<helmet>(.*?)</helmet>", psrc, re.S).group(1))
         pmarkup = absolute(re.search(r"</helmet>(.*?)</x-dc>", psrc, re.S).group(1))
+        if kind == "case":
+            pmarkup = with_motion(pmarkup)
         plogic = absolute(re.search(r"<script[^>]*data-dc-script[^>]*>(.*?)</script>", psrc, re.S).group(1))
         out = f"""<!doctype html>
 <html lang="en">
@@ -279,7 +324,7 @@ if not sys.argv[1:]:
 <meta property="og:image" content="https://elliefeng.xyz/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>html,body{{margin:0;background-color:#F6F2EA;overflow-x:clip}}{'body{' + DOTS + '}' if kind == 'dvds' else ''}{SIZES[kind]}</style>
+<style>html,body{{margin:0;background-color:#F6F2EA;overflow-x:clip}}{'body{' + DOTS + '}' if kind == 'dvds' else ''}{SIZES[kind]}{part("motion-case.css") if kind == "case" else ""}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -292,7 +337,7 @@ mount(Component, document.getElementById('tpl'), app);
 {FITS[kind]}
 fit();
 addEventListener('resize', fit);
-</script>
+{part("motion-case.js") if kind == "case" else ""}</script>
 </body>
 </html>
 """
