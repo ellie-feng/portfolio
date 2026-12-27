@@ -1,8 +1,10 @@
-"""Turn the canvas mockup into plain pages: Main.dc.html -> prototype/index.html,
-and, if given, Mobile.dc.html -> prototype/mobile.html. Each page sends phones
-(or desktops) to the other one.
+"""Turn the canvas mockups into plain pages: Main.dc.html -> prototype/index.html
+and Mobile.dc.html -> prototype/mobile.html. Each page sends phones (or desktops)
+to the other one. The dvds, the ipod and the case studies become folders, so
+they get short addresses: /dvds/, /ipod/, /uqlit/ and so on.
 
-usage: python3 prototype/build.py prototype/source/Main.dc.html prototype/source/Mobile.dc.html
+usage: python3 prototype/build.py                       (everything)
+       python3 prototype/build.py Main.dc.html Mobile.dc.html [ipod.html]
 Images are expected in prototype/assets/<id>.<ext> (the ids the mockup uses).
 """
 import os
@@ -10,7 +12,8 @@ import re
 import sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-src = open(sys.argv[1], encoding="utf-8").read()
+args = sys.argv[1:] or [os.path.join(here, "source", f) for f in ("Main.dc.html", "Mobile.dc.html")]
+src = open(args[0], encoding="utf-8").read()
 
 helmet = re.search(r"<helmet>(.*?)</helmet>", src, re.S).group(1)
 markup = re.search(r"</helmet>(.*?)</x-dc>", src, re.S).group(1)
@@ -33,12 +36,8 @@ SHIFT = "var(--shift, 0px)"
 for old, new in [
     ("top:886px;transform:translateY(-100%);",
      f"top:calc(886px + {SHIFT});transform:translateY(-100%);"),
-    ("height:2374px;position:relative;", f"height:calc(2374px + {SHIFT});position:relative;"),
+    ("<div style=\"height:1236px\"", f"<div style=\"height:calc(1236px + {SHIFT})\""),
     ("left:160px;right:160px;top:900px;padding", f"left:160px;right:160px;top:calc(900px + {SHIFT});padding"),
-    ("left:160px;top:1280px", f"left:160px;top:calc(1280px + {SHIFT})"),
-    ("top:1180px;width:1440px", f"top:calc(1180px + {SHIFT});width:1440px"),
-    ("top:-1180px;height:2374px", f"top:calc(-1180px - {SHIFT});height:calc(2374px + {SHIFT})"),
-    ("left:160px;right:160px;top:2120px", f"left:160px;right:160px;top:calc(2120px + {SHIFT})"),
     ("data-stickers style=\"position:absolute;left:0;top:0;", f"data-stickers style=\"position:absolute;left:0;top:{SHIFT};"),
 ]:
     if markup.count(old) != 1:
@@ -102,6 +101,13 @@ function fit() {{
 }}
 fit();
 addEventListener('resize', fit);
+// links like /#projects: go there once the page exists
+function toHash() {{
+  const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (el) el.scrollIntoView();
+}}
+toHash();
+addEventListener('load', toHash, {{ once: true }});
 // scroll animations: sections rise in, stickers pop on, as they come into view
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
   const room = app.querySelector('[data-room]');
@@ -114,13 +120,13 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </body>
 </html>
 """
-page = page.replace("HAS_MOBILE", "true" if len(sys.argv) > 2 else "false")
+page = page.replace("HAS_MOBILE", "true" if len(args) > 1 else "false")
 open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(page)
 print("wrote prototype/index.html")
 
 # ---------- the phone page: drawn at 390px wide, scaled to the phone's width ----------
-if len(sys.argv) > 2:
-    msrc = open(sys.argv[2], encoding="utf-8").read()
+if len(args) > 1:
+    msrc = open(args[1], encoding="utf-8").read()
     mhelmet = re.sub(r"/_blob/([0-9a-f]{32})", blob, re.search(r"<helmet>(.*?)</helmet>", msrc, re.S).group(1))
     mmarkup = re.sub(r"/_blob/([0-9a-f]{32})", blob, re.search(r"</helmet>(.*?)</x-dc>", msrc, re.S).group(1))
     mlogic = re.search(r"<script[^>]*data-dc-script[^>]*>(.*?)</script>", msrc, re.S).group(1)
@@ -152,6 +158,13 @@ mount(Component, document.getElementById('tpl'), app);
 function fit() {{ app.style.zoom = document.documentElement.clientWidth / 390; }}
 fit();
 addEventListener('resize', fit);
+// links like /#projects: go there once the page exists
+function toHash() {{
+  const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (el) el.scrollIntoView();
+}}
+toHash();
+addEventListener('load', toHash, {{ once: true }});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
   const room = app.querySelector('[data-room]');
   room.classList.add('rv-on');
@@ -163,6 +176,78 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </html>
 """
     # an optional third argument names the phone page (for prototypes like ipod.html)
-    mname = sys.argv[3] if len(sys.argv) > 3 else "mobile.html"
+    mname = args[2] if len(args) > 2 else "mobile.html"
     open(os.path.join(here, mname), "w", encoding="utf-8").write(mpage)
     print("wrote prototype/" + mname)
+
+# ---------- the other pages, each in its own folder ----------
+# fit: "case" is a fluid page that scales up with the window like the main page,
+# "dvds" is a 1440x900 room that always fits the window, "ipod" is a phone page.
+PAGES = [
+    ("CaseUqlit", "uqlit", "uqlit", "the website for uq ladies in technology, designed and built by ellie feng", "case"),
+    ("CaseHyphae", "hyphae", "hyphae", "a rebrand for a founder community in queensland, by ellie feng", "case"),
+    ("CaseHope", "hope-by-hand", "hope by hand", "a website for a charity that makes flowers by hand for children with cancer, by ellie feng", "case"),
+    ("CaseSite", "this-website", "this website", "how ellie feng made this portfolio", "case"),
+    ("Dvds", "dvds", "the dvds", "ellie feng's projects, on dvd", "dvds"),
+    ("Ipod", "ipod", "the ipod", "ellie feng's projects, on an ipod", "ipod"),
+]
+FITS = {
+    "case": """function fit() {
+  const w = document.documentElement.clientWidth;
+  app.style.zoom = w >= 1200 ? w / 1440 : 1;
+}""",
+    "dvds": """if (innerWidth < 700) location.replace('/ipod/');
+function fit() {
+  // the whole shelf, screen and player stay in view, however short the window
+  const w = document.documentElement.clientWidth;
+  const z = Math.min(w / 1440, Math.max(560, innerHeight) / 900);
+  app.style.zoom = z;
+  app.style.marginLeft = Math.max(0, (w / z - 1440) / 2) + 'px';
+  document.body.style.backgroundSize = 22 * z + 'px ' + 22 * z + 'px';
+}""",
+    "ipod": """if (innerWidth >= 700) location.replace('/dvds/');
+function fit() { app.style.zoom = document.documentElement.clientWidth / 390; }""",
+}
+SIZES = {"case": "", "dvds": "#app{width:1440px}", "ipod": "#app{width:390px}"}
+DOTS = "background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:22px 22px;"
+if not sys.argv[1:]:
+    for name, folder, title, desc, kind in PAGES:
+        psrc = open(os.path.join(here, "source", name + ".dc.html"), encoding="utf-8").read()
+        absolute = lambda t: re.sub(r"/_blob/([0-9a-f]{32})", lambda m: "/" + blob(m), t)
+        phelmet = absolute(re.search(r"<helmet>(.*?)</helmet>", psrc, re.S).group(1))
+        pmarkup = absolute(re.search(r"</helmet>(.*?)</x-dc>", psrc, re.S).group(1))
+        plogic = absolute(re.search(r"<script[^>]*data-dc-script[^>]*>(.*?)</script>", psrc, re.S).group(1))
+        out = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | Ellie Feng</title>
+{phelmet}
+<meta name="description" content="{desc}">
+<link rel="canonical" href="https://elliefeng.xyz/{folder}/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/{folder}/">
+<meta property="og:title" content="{title} | Ellie Feng"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>html,body{{margin:0;background-color:#F6F2EA;overflow-x:clip}}{'body{' + DOTS + '}' if kind == 'dvds' else ''}{SIZES[kind]}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">{pmarkup}</template>
+<script type="module">
+import {{ DCLogic, mount }} from '/runtime.js';
+{plogic}
+const app = document.getElementById('app');
+mount(Component, document.getElementById('tpl'), app);
+{FITS[kind]}
+fit();
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
+"""
+        os.makedirs(os.path.join(here, folder), exist_ok=True)
+        open(os.path.join(here, folder, "index.html"), "w", encoding="utf-8").write(out)
+        print(f"wrote prototype/{folder}/index.html")

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uqlit | Ellie Feng</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EA}
+a{color:#24201C}a:hover{color:#A64563}
+a:focus-visible{outline:2px solid #24201C;outline-offset:3px}
+.jelly{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 20px;border-radius:999px;border:2px solid var(--edge);font-size:14px;font-weight:600;line-height:1.45;white-space:nowrap;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,var(--hi) 0%,var(--c) 58%,var(--glow) 100%);box-shadow:inset 0 -2px 3px rgba(255,255,255,.55),0 2px 5px var(--sh);transition:transform .4s cubic-bezier(.3,1.8,.5,1),filter .2s}
+.jelly::before{content:'';position:absolute;left:7%;right:7%;top:3px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.25));pointer-events:none}
+.jelly>*{position:relative}.jelly:hover{color:var(--ink);transform:translateY(-1px) scale(1.05,.96);filter:brightness(1.04) saturate(1.1)}.jelly:active{transform:scale(1.07,.9)}
+.big{font-size:16px;padding:12px 24px}
+.j-pink{--hi:#FFE4F3;--c:#FFC0E5;--glow:#FFEDF7;--edge:#FFC0E5;--sh:rgba(224,127,184,.3);--ink:#7A1F57}.j-lilac{--hi:#F5E7F9;--c:#E2B9EB;--glow:#F8EEFB;--edge:#E2B9EB;--sh:rgba(179,134,199,.3);--ink:#4E2560}.j-mint{--hi:#E0F5F0;--c:#A9DBD1;--glow:#EDF9F6;--edge:#A9DBD1;--sh:rgba(106,174,159,.3);--ink:#1E5249}.j-blue{--hi:#E4EDF9;--c:#BBD0EE;--glow:#EEF4FC;--edge:#BBD0EE;--sh:rgba(124,157,203,.3);--ink:#1F3A63}.j-brown{--hi:#F7E8DF;--c:#E3BFA9;--glow:#FBF2EC;--edge:#E3BFA9;--sh:rgba(160,100,70,.3);--ink:#5C2D1E}
+.pxn{font-family:'Jersey 10',sans-serif;font-size:38px;line-height:1;letter-spacing:1px;display:inline-flex;align-items:flex-end;text-decoration:none}
+.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.5px var(--s);text-shadow:0 2px 0 var(--s)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:20px}
+.navb{display:flex;align-items:center;gap:14px}
+.page{container-type:inline-size}
+.jhd{margin:0;font-family:'Jersey 10',sans-serif;font-weight:400;font-size:58px;line-height:.86;letter-spacing:3px;display:flex;flex-wrap:wrap;gap:6px 14px}.jw{color:var(--f);-webkit-text-stroke:1.75px var(--s);text-shadow:0 2px 0 var(--s)}
+.bw{display:inline-flex;align-items:center;margin-left:-5px}.bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.bead:hover{transform:translateY(-10px) rotate(16deg)!important}
+.fmw{display:block}.fmn{display:none}
+@container (max-width:700px){.fmw{display:none}.fmn{display:block}.pxn{font-size:27px;letter-spacing:.5px}.nav{gap:8px;padding-top:18px}.navb{gap:6px}.navb .jelly{font-size:12px;padding:6px 10px}.navb .jelly::before{top:2px}}
+@media (prefers-reduced-motion:reduce){.jelly,.bead{transition:none}}
+.jt{margin:10px 0 0 calc(var(--u)*-2);display:flex;flex-wrap:wrap;column-gap:calc(var(--u)*30);line-height:0;font-size:0}.jtw{display:inline-flex}.jt .jtw+.jtw{margin-top:0}.jt img{height:calc(var(--u)*170);width:auto;margin:0 calc(var(--u)*-1.5)}.jt .bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.25))}
+.dbtn{border:none;padding:0;background:none;cursor:pointer;border-radius:50%;aspect-ratio:1;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.2,.9,.3,1.25);-webkit-tap-highlight-color:transparent}
+.dbtn img{display:block;width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(60,40,20,.25))}
+.dbtn:focus-visible{outline:3px solid #24201C;outline-offset:3px;transform:translateY(var(--lift)) rotate(calc(var(--tilt) + 16deg))}
+@media (hover:hover){.dbtn:hover{transform:translateY(var(--lift)) rotate(calc(var(--tilt) + 16deg))}}
+.dshelf{--w:min(236px,24cqw);display:flex;justify-content:space-around;margin-top:clamp(28px,7cqw,72px);padding:0 1cqw}
+.dvd{position:relative;width:calc(var(--w)*1.1);padding-top:calc(var(--w)*.4);perspective:1300px}
+.dcase{position:relative;width:var(--w);aspect-ratio:342 / 475;margin:0 auto;transform-style:preserve-3d;transform:rotateY(24deg)}
+.dfront{position:absolute;inset:0;border-radius:1.5% 3.5% 3.5% 1.5%;padding:2.4%;box-sizing:border-box}
+.dfront img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+.dspine{position:absolute;right:100%;top:0;height:100%;width:10.5%;object-fit:fill;transform-origin:right center;transform:rotateY(-90deg);filter:brightness(.86)}
+.dplank{height:16px;margin:-1px 0 0;border-radius:2px;background:linear-gradient(180deg,#DDA36F 0,#C98B55 45%,#A96C3A 100%);box-shadow:0 12px 18px rgba(60,40,20,.22)}
+.dveil{position:absolute;inset:0;background:rgba(40,32,24,.91);animation:dfade .3s ease both}
+.dstage{width:min(420px,76vw,56vh);aspect-ratio:1;perspective:1300px;touch-action:none;cursor:grab;pointer-events:auto;user-select:none;-webkit-user-select:none}
+.dstage:active{cursor:grabbing}
+.dfly,.dspin{width:100%;height:100%;transform-style:preserve-3d}
+.dfly{animation:dfly .75s cubic-bezier(.2,.9,.3,1.1) both}
+.dspin{position:relative;transform:rotateX(-10deg) rotateY(-22deg)}
+.dface,.dback,.dhub,.dring{position:absolute;inset:0;border-radius:50%}
+.dface{transform:translateZ(2.2px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dface img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+.dsheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from calc(var(--g,0)*2deg + 20deg),rgba(255,255,255,0),rgba(255,255,255,.42) 7%,rgba(255,255,255,0) 15%,rgba(255,255,255,0) 50%,rgba(255,255,255,.34) 57%,rgba(255,255,255,0) 65%);-webkit-mask:radial-gradient(closest-side,transparent 33.5%,#000 34%);mask:radial-gradient(closest-side,transparent 33.5%,#000 34%)}
+.dback{transform:translateZ(-2.2px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:repeating-radial-gradient(closest-side,rgba(255,255,255,.10) 0 .5%,rgba(90,90,120,.10) .5% 1%),conic-gradient(from calc(var(--g,0)*3deg),#e9ecf2,#ffd3ec 6%,#fff3bf 10%,#c9f7dd 14%,#bfe3ff 18%,#dccbff 22%,#c3c8d3 30%,#eef0f5 42%,#a9afbd 50%,#eef0f5 56%,#ffd3ec 61%,#fff3bf 65%,#c9f7dd 69%,#bfe3ff 73%,#dccbff 77%,#b9bfcc 86%,#e9ecf2);-webkit-mask:radial-gradient(closest-side,transparent 35.5%,#000 36%);mask:radial-gradient(closest-side,transparent 35.5%,#000 36%)}
+.dhub{background:radial-gradient(closest-side,rgba(235,238,245,.55) 0 17%,rgba(255,255,255,.85) 17.6% 18.6%,rgba(225,229,238,.42) 19.4% 29%,rgba(255,255,255,.8) 29.6% 30.6%,rgba(215,220,230,.5) 31.4% 36.4%,transparent 36.8%);-webkit-mask:radial-gradient(closest-side,transparent 12.4%,#000 12.9%);mask:radial-gradient(closest-side,transparent 12.4%,#000 12.9%)}
+.dring{box-sizing:border-box;border:1.5px solid #D3D7E0}
+.dclose{border:none;background:none;padding:10px 6px;font:600 16px 'Instrument Sans',sans-serif;color:#FFFDF8;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.dclose:focus-visible,[data-pop] .jelly:focus-visible{outline:2px solid #FFFDF8;outline-offset:3px}
+@keyframes dfade{from{opacity:0}}
+@keyframes dfly{from{transform:translate3d(0,40px,-900px)}}
+@media (prefers-reduced-motion:reduce){.dbtn{transition:none}.dfly,.dveil{animation:none}}
+
+</style>
+
+<meta name="description" content="the website for uq ladies in technology, designed and built by ellie feng">
+<link rel="canonical" href="https://elliefeng.xyz/uqlit/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/uqlit/">
+<meta property="og:title" content="uqlit | Ellie Feng"><meta property="og:description" content="the website for uq ladies in technology, designed and built by ellie feng">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>html,body{margin:0;background-color:#F6F2EA;overflow-x:clip}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div data-root style="position:relative"><div id="top" class="page" style="font-family:'Instrument Sans',sans-serif;color:#24201C;background-color:#F6F2EA;background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:22px 22px">
+<div style="max-width:1120px;margin:0 auto;padding:0 20px">
+<header class="nav">
+<a class="pxn" href="/" aria-label="Ellie Feng, home"><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="--f:#E2B9EB;--s:#B784C6">L</span><span style="--f:#FFE38A;--s:#D9B04A">L</span><span style="--f:#A9DBD1;--s:#6FB3A4">I</span><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="width:12px"></span><span style="--f:#B9D7F5;--s:#7FA9D6">F</span><span style="--f:#FFD0A8;--s:#E09A66">E</span><span style="--f:#C9E6A6;--s:#90BD68">N</span><span style="--f:#E2B9EB;--s:#B784C6">G</span></a>
+<nav class="navb" aria-label="Main"><a class="jelly j-lilac" href="/#about"><span>about</span></a><a class="jelly j-pink" href="/#projects"><span>projects</span></a><a class="jelly j-mint" href="#contact"><span>contact</span></a></nav>
+</header>
+<main>
+<section style="margin-top:130px;display:flex;flex-wrap:wrap;gap:84px 56px;align-items:center">
+<div style="flex:1 1 min(360px,100%);min-width:0">
+<a href="/#projects" style="font-size:14px;color:#6E675C;text-underline-offset:3px">← all projects</a>
+<h1 aria-label="uqlit" class="jt" style="--u:min(.146cqw,.72px)"><span class="jtw"><img class="bead" src="/assets/41ca9da1e9cf5cafe624a5154f46c852.png" alt="" style="transform:rotate(-4deg)"><img class="bead" src="/assets/503cd25690246981e256a7be369dd5e1.png" alt="" style="transform:rotate(3deg)"><img class="bead" src="/assets/a72458023f6b87b163d8f6f332a64796.png" alt="" style="transform:rotate(-2deg)"><img class="bead" src="/assets/49b01258c0aeeda11c5c9b0c467445da.png" alt="" style="transform:rotate(4deg)"><img class="bead" src="/assets/a2d79281b570c8eb61794ad21bf357eb.png" alt="" style="transform:rotate(-3deg)"></span></h1>
+<p style="margin:14px 0 0;font-size:20px;line-height:1.5;color:#3A3631;max-width:420px;text-wrap:pretty">uqlit is a supportive community for women in tech at the university of queensland, where you find your first mentors, your confidence and your closest friends.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-pink big" href="https://uqlit.com/" target="_blank" rel="noopener"><span>visit uqlit.com ↗</span></a><a href="#outcome" style="font-size:15px;text-underline-offset:3px">skip to the outcome</a></div>
+</div>
+<div style="flex:1.5 1 min(520px,100%);min-width:0;position:relative;padding:44px 6px 0;box-sizing:border-box">
+<button type="button" class="dbtn" onClick="{{pick_uqlit}}" aria-label="pick up the uqlit disc and look at both sides" style="position:absolute;right:34px;top:-42px;width:29%;--tilt:14deg;--lift:-42%"><img src="/assets/557b4604daaa84daa6ad7dfcf3c15d5b.png" alt="" draggable="false"></button>
+<img src="/assets/07f8aa399a35e940af11525487c6fd5a.jpg" alt="the uqlit home page: a desktop window that says a place to belong in tech, with an icon dock along the bottom" style="position:relative;display:block;width:100%;height:auto;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 14px 30px rgba(60,40,20,.2);transform:rotate(-1.2deg)">
+<img src="/assets/4c9689c0df35876f0fc6aaf19af09fb3.png" alt="" style="position:absolute;left:40px;top:32px;width:104px;height:28px;object-fit:cover;opacity:.9;transform:rotate(-7deg)">
+</div>
+</section>
+<dl style="margin:56px 0 0;border-top:1px dashed #CFC6B6;border-bottom:1px dashed #CFC6B6;padding:22px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:22px 32px"><div><dt style="font-size:13px;color:#6E675C">role</dt><dd style="margin:5px 0 0;font-size:16px;line-height:1.4;font-weight:500;text-wrap:pretty">end to end: design, build + deploy</dd></div><div><dt style="font-size:13px;color:#6E675C">client</dt><dd style="margin:5px 0 0;font-size:16px;line-height:1.4;font-weight:500;text-wrap:pretty">UQ Ladies in Technology</dd></div><div><dt style="font-size:13px;color:#6E675C">timeline</dt><dd style="margin:5px 0 0;font-size:16px;line-height:1.4;font-weight:500;text-wrap:pretty">28 october to 3 november 2026, still maintained today</dd></div><div><dt style="font-size:13px;color:#6E675C">built with</dt><dd style="margin:5px 0 0;font-size:16px;line-height:1.4;font-weight:500;text-wrap:pretty">figma, claude design, claude code and astro</dd></div></dl>
+<section aria-label="at a glance" style="margin-top:56px;position:relative;background:#FFFDF8;box-shadow:0 10px 24px rgba(60,40,20,.13);padding:40px clamp(22px,3.4cqw,44px) 44px">
+<img src="/assets/619dd4dfdaa5442fb3dc64e4a14fe38a.png" alt="" style="position:absolute;left:50%;top:-14px;width:110px;height:28px;margin-left:-55px;object-fit:cover;opacity:.92;transform:rotate(-2deg)">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.1">at a glance</h2>
+<div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 40px"><div><h3 style="margin:0;font-size:15px;font-weight:600;color:#6E1F45">the job</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#3A3631;text-wrap:pretty">we only had an outdated squarespace page, and our sponsors needed somewhere to be seen.</p></div><div><h3 style="margin:0;font-size:15px;font-weight:600;color:#6E1F45">what i did</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#3A3631;text-wrap:pretty">i designed it, built it and deployed it, and i still look after it now.</p></div><div><h3 style="margin:0;font-size:15px;font-weight:600;color:#6E1F45">how it went</h3><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#3A3631;text-wrap:pretty">we have 2 platinum sponsorships for 2027, and the website is one of their exclusive benefits. it’s had 200+ visits too!</p></div></div>
+</section>
+<section id="problem" style="margin-top:96px;display:flex;flex-wrap:wrap;gap:24px 40px">
+<h2 aria-label="the problem" class="jhd" style="--f:#FFC0E5;--s:#C4568F;flex:1 1 300px;max-width:320px;align-self:flex-start"><span class="jw">THE</span><span class="jw">PROBLEM</span></h2>
+<div style="flex:999 1 min(560px,100%);min-width:0;display:flex;flex-direction:column;gap:32px"><div style="display:flex;flex-direction:column;gap:16px"><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;max-width:620px">before this we didn’t really have a website, just a squarespace page that was very outdated. it’s been taken down now, so sadly there’s no before photo!</p><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;max-width:620px">the biggest motivation was our sponsors. we wanted somewhere to show off their logos and get more eyes on them, and for new sponsors to see what we’re all about.</p></div></div>
+</section>
+
+<section id="decisions" style="margin-top:104px">
+<h2 aria-label="design decisions" class="jhd" style="--f:#FFC0E5;--s:#C4568F;"><span class="jw">DESIGN</span><span class="jw">DECISIONS</span></h2>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px 40px"><article style="grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center"><div style="flex:1.55 1 min(480px,100%);min-width:0"><img loading="lazy" src="/assets/098422a6c0a0b9b57b24545cdef15dea.jpg" alt="the uqlit about page inside a desktop window, with the icon dock at the bottom" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:top;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16)"></div><div style="flex:1 1 min(300px,100%);min-width:0"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.1;text-wrap:balance">the desktop window</h3><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;margin:12px 0 0">we’re a club for women in stem and computers are such a big part of that, so i made the whole site sit inside a desktop window with its own little dock. i also wanted new sponsors to get the vibe as soon as they land on it, that we’re serious and polished but still have a really strong brand.</p></div></article><article style="grid-column:1 / -1"><h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1.1">the scrapbook look</h3><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;margin:12px 0 0;max-width:680px">all of our marketing has this scrapbook vibe (we’re very into it), so i wanted the website to match. these are some of the posters that inspired it.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:32px 40px;align-items:flex-end"><figure style="margin:0;flex:2 1 min(560px,100%);min-width:0"><div style="display:flex;gap:clamp(8px,1.6cqw,18px);padding:0 6px"><img loading="lazy" src="/assets/dc7880b8caa53eaff5eb6dbffae58f6d.jpg" alt="a pink bake sale poster with polaroids of brownies and cookies" style="flex:1 1 0;min-width:0;width:0;aspect-ratio:4 / 5;object-fit:cover;box-sizing:border-box;border:6px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.2);transform:rotate(-3deg)"><img loading="lazy" src="/assets/eff0dfd431b7c306e567979c1e02ee49.jpg" alt="a launch picnic poster with taped photos, a bulldog clip and letter beads" style="flex:1 1 0;min-width:0;width:0;aspect-ratio:4 / 5;object-fit:cover;box-sizing:border-box;border:6px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.2);transform:rotate(2deg)"><img loading="lazy" src="/assets/dd2a4bb7d8dcb9fdd80d9db5110eaee9.jpg" alt="a game night poster with a board game, dice and pixel stickers" style="flex:1 1 0;min-width:0;width:0;aspect-ratio:4 / 5;object-fit:cover;box-sizing:border-box;border:6px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.2);transform:rotate(-2deg)"></div><figcaption style="margin:18px 0 0;font-size:14px;line-height:1.4;color:#6E675C">some of our event posters</figcaption></figure><figure style="margin:0;flex:1 1 min(300px,100%);min-width:0"><img loading="lazy" src="/assets/916bb8bfe53861e78b20f6121e596014.jpg" alt="life at uqlit: taped-up event photos captioned trivia night, paint and sip, out on campus, LIT gala, high frequency networking and mock interviews" style="display:block;width:100%;aspect-ratio:373 / 275;object-fit:cover;object-position:top;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16)"><figcaption style="margin:18px 0 0;font-size:14px;line-height:1.4;color:#6E675C">and the photos on the site</figcaption></figure></div></article><article><div role="img" aria-label="the uqlit colours: blush, cream, tint, card pink, rose, ink" style="aspect-ratio:16 / 9;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr"><span style="background:#EBC4C4;color:#3A2F2F;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35;min-width:0"><span style="font-weight:600">blush</span><span style="font-size:13px">#ebc4c4</span></span><span style="background:#FFF9F2;color:#3A2F2F;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35;min-width:0"><span style="font-weight:600">cream</span><span style="font-size:13px">#fff9f2</span></span><span style="background:#FBEEE9;color:#3A2F2F;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35;min-width:0"><span style="font-weight:600">tint</span><span style="font-size:13px">#fbeee9</span></span><span style="background:#F3B7D7;color:#3A2F2F;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35;min-width:0"><span style="font-weight:600">card pink</span><span style="font-size:13px">#f3b7d7</span></span><span style="background:#B8405F;color:#FFF9F2;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35;min-width:0"><span style="font-weight:600">rose</span><span style="font-size:13px">#b8405f</span></span><span style="background:#3A2F2F;color:#FFF9F2;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35;min-width:0"><span style="font-weight:600">ink</span><span style="font-size:13px">#3a2f2f</span></span></div><h3 style="margin:20px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1;text-wrap:balance">the colours</h3><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;margin:10px 0 0">the pinks match our posters. i used cream for the background, and a darker rose for buttons and anything i wanted to stand out.</p></article><article><img loading="lazy" src="/assets/28352e76e3a7988c4778f0e66e955e65.jpg" alt="stat cards: 352 members this year, founded 2019, 2 times EAIT Club of the Year, 25+ events a year" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:top;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16)"><h3 style="margin:20px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1;text-wrap:balance">our numbers</h3><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;margin:10px 0 0">these are mainly for sponsors, but they’re also a nice way for new members to get an idea of who we are.</p></article><article><img loading="lazy" src="/assets/d4667454a3bb2e4dea07425e3da8eb0f.jpg" alt="sponsor logos in two tiers: four featured partners above seven supporting partners" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:top;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16)"><h3 style="margin:20px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1;text-wrap:balance">events, job hub and sponsors</h3><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;margin:10px 0 0">members can see what’s on, which jobs are open and who’s supporting us. sponsors get more awareness, and where their logo goes depends on their package, so there’s a good reason to pick a higher tier.</p></article><article><img loading="lazy" src="/assets/5d4dffa1489f650e799e680395025b5d.jpg" alt="a pink UQ Ladies in Technology membership card, tilted, with a barcode" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:top;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16)"><h3 style="margin:20px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1;text-wrap:balance">the membership card</h3><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;margin:10px 0 0">we get compliments all the time about our apple wallet membership card, so i thought it’d be cool to make it 3d. you can flip it too!</p></article></div>
+</section>
+<section id="built" style="margin-top:96px;display:flex;flex-wrap:wrap;gap:24px 40px">
+<h2 aria-label="how i built it" class="jhd" style="--f:#FFC0E5;--s:#C4568F;flex:1 1 300px;max-width:320px;align-self:flex-start"><span class="jw">HOW</span><span class="jw">I</span><span class="jw">BUILT</span><span class="jw">IT</span></h2>
+<div style="flex:999 1 min(560px,100%);min-width:0;display:flex;flex-direction:column;gap:32px"><img loading="lazy" src="/assets/14cbcb851f7ed18ff1bcc54cfcf05e61.jpg" alt="the home, about and events pages side by side in the design file" style="display:block;width:100%;aspect-ratio:5 / 2;object-fit:cover;object-position:top;box-sizing:border-box;border:8px solid #FFFDF8;box-shadow:0 8px 18px rgba(60,40,20,.16)"><div style="display:flex;flex-direction:column;gap:16px"><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;max-width:680px">i worked out the main pages in figma and claude design, then built it in astro with claude code. the code lives on github and it’s hosted on cloudflare pages.</p><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;max-width:680px">events and sponsors each have their own file, so an exec can update them on github and see it on the site about a minute later. the trickiest part was getting the scroll animations to work on every browser and on phones, which took a few goes!</p></div></div>
+</section>
+<section id="outcome" style="margin-top:104px;position:relative;background:#6E1F45;color:#FFFDF8;padding:clamp(32px,5cqw,64px) clamp(22px,5cqw,64px)">
+<h2 aria-label="outcome" class="jhd" style="--f:#FFC0E5;--s:#C4568F;"><span class="jw">OUTCOME</span></h2>
+<p style="margin:20px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,4.2cqw,50px);line-height:1.18;max-width:860px;text-wrap:pretty">we have 2 platinum sponsorships for 2027, and being on the website is one of their exclusive benefits. it’s had 200+ visits too!</p>
+</section>
+<section id="next" style="margin-top:96px;display:flex;flex-wrap:wrap;gap:24px 40px">
+<h2 aria-label="what i’d change next" class="jhd" style="--f:#FFC0E5;--s:#C4568F;flex:1 1 300px;max-width:320px;align-self:flex-start"><span class="jw">WHAT</span><span class="jw">I’D</span><span class="jw">CHANGE</span><span class="jw">NEXT</span></h2>
+<div style="flex:999 1 min(560px,100%);min-width:0;display:flex;flex-direction:column;gap:32px"><p style="margin:0;font-size:17px;line-height:1.65;color:#3A3631;text-wrap:pretty;max-width:680px">eventually i want our exec team to add their own personal touches, so the site feels a bit different with each new cohort of execs.</p></div>
+</section>
+</main>
+<footer id="contact" style="margin-top:104px;border-top:1px dashed #CFC6B6;padding:32px 0 48px;display:flex;flex-direction:column;gap:36px">
+<h2 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:28px;line-height:1.1">more case studies</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px 32px"><a href="/hyphae/" style="min-width:0;display:flex;align-items:center;gap:18px;text-decoration:none">
+<img src="/assets/80e820ebe9793e3ead42835189159d1e.jpg" alt="" style="width:136px;height:88px;object-fit:cover;object-position:top;display:block;border:6px solid #FFFDF8;box-shadow:0 6px 14px rgba(60,40,20,.18);flex:none;box-sizing:border-box">
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">hyphae</span><span style="font-size:14px;color:#6E675C">design consulting</span></span></a><a href="/hope-by-hand/" style="min-width:0;display:flex;align-items:center;gap:18px;text-decoration:none">
+<img src="/assets/a09df822eb0c8ea4436550137b73bbab.jpg" alt="" style="width:136px;height:88px;object-fit:cover;object-position:top;display:block;border:6px solid #FFFDF8;box-shadow:0 6px 14px rgba(60,40,20,.18);flex:none;box-sizing:border-box">
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">hope by hand</span><span style="font-size:14px;color:#6E675C">design + build</span></span></a><a href="/this-website/" style="min-width:0;display:flex;align-items:center;gap:18px;text-decoration:none">
+<img src="/assets/d514378ad54b897573ce36b19e726979.jpg" alt="" style="width:136px;height:88px;object-fit:cover;object-position:top;display:block;border:6px solid #FFFDF8;box-shadow:0 6px 14px rgba(60,40,20,.18);flex:none;box-sizing:border-box">
+<span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif',serif;font-weight:400;font-size:32px;line-height:1">this website</span><span style="font-size:14px;color:#6E675C">design + build</span></span></a></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><a class="jelly j-blue" href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener"><span>say hi on linkedin ↗</span></a><span style="font-size:13px;color:#6E675C">© ellie feng 2026</span></div>
+</footer>
+</div>
+</div><sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div data-pop role="dialog" aria-modal="true" aria-label="{{popLabel}}" tabindex="-1" onKeyDown="{{key}}" style="position:{{popPos}};inset:0;z-index:60;outline:none;font-family:'Instrument Sans',sans-serif">
+<div class="dveil" onClick="{{close}}"></div>
+<div style="position:absolute;left:0;right:0;top:{{popTop}};transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none">
+<div class="dstage" data-stage onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}"><div class="dfly"><div class="dspin" data-spin>
+<span class="dback"></span><span class="dhub" style="transform:translateZ(-2px)"></span><span class="dring" style="transform:translateZ(-1.5px)"></span><span class="dring" style="transform:translateZ(-0.75px)"></span><span class="dring" style="transform:translateZ(0px)"></span><span class="dring" style="transform:translateZ(0.75px)"></span><span class="dring" style="transform:translateZ(1.5px)"></span><span class="dhub" style="transform:translateZ(2px)"></span><div class="dface"><img src="/assets/557b4604daaa84daa6ad7dfcf3c15d5b.png" alt="" draggable="false" style="display:{{is_uqlit}}"><span class="dsheen"></span></div>
+</div></div></div>
+<p style="margin:30px 0 0;font-family:'Instrument Serif',serif;font-size:36px;line-height:1.05;color:#FFFDF8">{{popName}}</p>
+<p style="margin:8px 0 0;font-size:16px;line-height:1.45;color:#FFFDF8">drag the disc to spin it around</p>
+<div style="margin-top:20px;display:flex;gap:22px;align-items:center;pointer-events:auto"><button type="button" data-pb class="jelly j-pink big" onClick="{{flip}}" style="display:{{isf_uqlit}}"><span>flip it over</span></button><button type="button" data-pb class="dclose" onClick="{{close}}">close</button></div>
+</div></div>
+</sc-if></div>
+</template>
+<script type="module">
+import { DCLogic, mount } from '/runtime.js';
+
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={open:null,pos:'fixed',top:'50%'};this.r={x:-10,y:-22};this.v={x:0,y:0};this.to=null;this.g=null;this.raf=0;}
+  calm(){return typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  paint(){const el=document.querySelector('[data-spin]');if(!el)return false;el.style.transform='rotateX('+this.r.x.toFixed(2)+'deg) rotateY('+this.r.y.toFixed(2)+'deg)';el.style.setProperty('--g',(this.r.y+this.r.x).toFixed(1));return true;}
+  run(){cancelAnimationFrame(this.raf);const step=()=>{let on=false;
+      if(this.to!=null){const d=this.to-this.r.y;this.r.y+=d*.09;this.r.x+=(-10-this.r.x)*.09;if(Math.abs(d)<.2){this.r.y=this.to;this.to=null;}else on=true;}
+      else if(!this.g){this.r.y+=this.v.y;this.r.x=Math.max(-75,Math.min(75,this.r.x+this.v.x));this.v.y*=.955;this.v.x*=.9;on=Math.abs(this.v.y)>.04||Math.abs(this.v.x)>.04;}
+      if(this.paint()&&on)this.raf=requestAnimationFrame(step);};this.raf=requestAnimationFrame(step);}
+  turn(to){this.v={x:0,y:0};if(this.calm()){this.r={x:-10,y:to};this.to=null;this.paint();}else{this.to=to;this.run();}}
+  pick(k,e){const b=e.currentTarget,q=b.getBoundingClientRect(),root=b.closest('[data-root]'),o=root.getBoundingClientRect(),z=o.width/root.offsetWidth||1;this.from=b;
+    const page=true;  // the canvas needs its own placement, a real page never does
+    this.setState({open:k,pos:page?'fixed':'absolute',top:page?'50%':Math.round(Math.max(400,Math.min(root.offsetHeight-400,(q.top+q.height/2-o.top)/z+160)))+'px'});
+    if(page){this.lock=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';}
+    this.r={x:-10,y:this.calm()?-22:-382};this.v={x:0,y:0};this.to=null;
+    setTimeout(()=>{const d=document.querySelector('[data-pop]');if(d)d.focus({preventScroll:true});this.paint();if(!this.calm())this.turn(-22);},30);}
+  shut(){cancelAnimationFrame(this.raf);this.g=null;this.to=null;if(this.lock!=null){document.documentElement.style.overflow=this.lock;this.lock=null;}const b=this.from;this.setState({open:null});if(b)setTimeout(()=>b.focus({preventScroll:true}),30);}
+  componentWillUnmount(){cancelAnimationFrame(this.raf);if(this.lock!=null)document.documentElement.style.overflow=this.lock;}
+  renderVals(){const s=this.state,N={uqlit:'uqlit',hyphae:'hyphae',hope:'hope by hand'},v={open:!!s.open,popPos:s.pos,popTop:s.top,popName:N[s.open]||'',popLabel:'the '+(N[s.open]||'')+' disc',
+      close:()=>this.shut(),flip:()=>this.turn((this.to!=null?this.to:Math.round((this.r.y+22)/180)*180-22)+180),
+      down:e=>{try{e.currentTarget.setPointerCapture(e.pointerId);}catch(_){}cancelAnimationFrame(this.raf);this.to=null;this.v={x:0,y:0};this.g={x:e.clientX,y:e.clientY,t:e.timeStamp};},
+      move:e=>{const g=this.g;if(!g)return;const s=Math.cos(this.r.x*Math.PI/180)<0?-1:1,dx=(e.clientX-g.x)*.5*s,dy=(g.y-e.clientY)*.4;this.r.y+=dx;this.r.x=Math.max(-75,Math.min(75,this.r.x+dy));this.v={x:Math.max(-6,Math.min(6,dy)),y:Math.max(-14,Math.min(14,dx))};this.g={x:e.clientX,y:e.clientY,t:e.timeStamp};this.paint();},
+      up:e=>{const g=this.g;if(!g)return;this.g=null;if(e.timeStamp-g.t>80||this.calm())this.v={x:0,y:0};this.run();},
+      key:e=>{const k=e.key;if(k==='Escape'){e.preventDefault();this.shut();}
+        else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();this.turn((this.to!=null?this.to:this.r.y)+(k==='ArrowRight'?30:-30));}
+        else if(k==='Tab'){const L=[...e.currentTarget.querySelectorAll('[data-pb]')].filter(b=>b.offsetWidth);const i=L.indexOf(document.activeElement);e.preventDefault();const n=L[(i+(e.shiftKey?-1:1)+L.length)%L.length]||L[0];if(n)n.focus();}}};
+    for(const k in N){v['is_'+k]=s.open===k?'block':'none';v['isf_'+k]=s.open===k?'inline-flex':'none';v['pick_'+k]=e=>this.pick(k,e);}
+    return v;}
+}
+
+const app = document.getElementById('app');
+mount(Component, document.getElementById('tpl'), app);
+function fit() {
+  const w = document.documentElement.clientWidth;
+  app.style.zoom = w >= 1200 ? w / 1440 : 1;
+}
+fit();
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
