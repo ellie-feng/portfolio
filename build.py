@@ -54,8 +54,8 @@ page = f"""<!doctype html>
 <meta name="description" content="Ellie Feng">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/">
 <meta property="og:title" content="Ellie Feng"><meta property="og:description" content="Ellie Feng">
-<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The jelly letters ellie and the words designs experiences that make u feel, among stickers on dotted cream paper">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="Ellie Feng"><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The jelly letters ellie and hello world in letter beads, among stickers on dotted cream paper">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="Ellie Feng"><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{{margin:0;background:#F6F2EA;overflow-x:clip}}#app{{width:1440px;transform-origin:0 0}}</style>
 </head>
@@ -83,7 +83,7 @@ function fit() {{
   // (a 14" laptop): it shrinks so nothing covers the info row's text.
   const lb = room.querySelector('.Lb'), h1 = room.querySelector('h1');
   if (!lb || !h1) return;
-  const collage = [...lb.children, h1.closest('[style*="top:306px"]')]
+  const collage = [...lb.children, h1.parentElement]
     .filter(el => {{ if (!el || !el.style) return false; const t = parseFloat(el.style.top); return t > 40 && t < 800; }});
   const top = Math.min(...collage.map(el => el.offsetTop));
   const bottom = Math.max(...collage.map(el => el.offsetTop + el.offsetHeight));
@@ -91,12 +91,34 @@ function fit() {{
   const avail = bottom + shift + 18 - (top + GAP);
   const k = Math.min(1, avail / (bottom - top));
   const extra = (avail - (bottom - top) * k) / 2;
+  const y = v => (v - top) * k + top + GAP + extra;  // where a height in the drawing ends up
+  // the title keeps its full size when the rest shrinks. what sits right above
+  // and below it moves over a little to make room, and it only gives up size
+  // when there's none left.
+  const title = h1.parentElement, H = title.offsetHeight, MT = 6, MB = 20, UP = 24, DOWN = 16;  // MB is bigger: the tilted scooter pokes up
+  const mid = el => el.offsetLeft + el.offsetWidth / 2;
+  const over = collage.filter(el => el !== title && el.offsetTop + el.offsetHeight < 300 && mid(el) > 500 && mid(el) < 990);
+  const under = collage.filter(el => el !== title && el.offsetTop > 470 && el.offsetTop < 620 && mid(el) > 640 && mid(el) < 960);
+  const near = els => els.filter(el => Math.abs(mid(el) - 720) < 200);
+  const roof = y(Math.max(...near(over).map(el => el.offsetTop + el.offsetHeight))), floor = y(Math.min(...near(under).map(el => el.offsetTop)));
+  const kt = Math.max(k, Math.min(Math.max(k, 1 / z), (floor - roof + UP + DOWN - MT - MB) / H));
+  const need = kt > k ? Math.max(0, H * kt + MT + MB - (floor - roof)) : 0;
+  const up = need * UP / (UP + DOWN), down = need - up;
   for (const el of collage) {{
-    const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
-    el.style.translate = `${{((k - 1) * (cx - 720)).toFixed(1)}}px ${{((k - 1) * (cy - top) + GAP + extra).toFixed(1)}}px`;
+    const cx = mid(el), cy = el.offsetTop + el.offsetHeight / 2;
+    const s = el === title ? kt : k;
+    let ty = (k - 1) * (cy - top) + GAP + extra;
+    if (el === title && kt > k) {{ const half = H * kt / 2; ty = Math.max(roof - up + MT + half, Math.min(floor + down - MB - half, y(cy))) - cy; }}
+    if (over.includes(el)) ty -= up; else if (under.includes(el)) ty += down;
+    // the small things beside the title slide outwards if it would reach them
+    let tx = (k - 1) * (cx - 720);
+    const reach = Math.abs(cx - 720) * k - el.offsetWidth * k / 2, b = el.offsetTop + el.offsetHeight;
+    if (kt > k && el !== title && b > 285 && el.offsetTop < 480 && Math.abs(cx - 720) > 180 && Math.abs(cx - 720) < 330)
+      tx += Math.sign(cx - 720) * Math.max(0, (el.offsetTop > 420 ? 165 : 172) * kt + 14 - reach);
+    el.style.translate = `${{tx.toFixed(1)}}px ${{ty.toFixed(1)}}px`;
     // the scale goes through --fk so the jelly wobble can multiply it
-    if (k < 1) el.style.setProperty('--fk', k.toFixed(3)); else el.style.removeProperty('--fk');
-    if (!el.__wob) el.style.scale = k < 1 ? 'var(--fk)' : '';
+    if (s !== 1) el.style.setProperty('--fk', s.toFixed(3)); else el.style.removeProperty('--fk');
+    if (!el.__wob) el.style.scale = s !== 1 ? 'var(--fk)' : '';
   }}
 }}
 fit();
@@ -120,6 +142,32 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </body>
 </html>
 """
+# the page lays the title page out before its pictures have arrived, so each one
+# says how big it is: otherwise a first visit measures them as 0px tall
+def dims(path):
+    d = open(path, "rb").read()
+    if d[:4] == b"\x89PNG":
+        return int.from_bytes(d[16:20], "big"), int.from_bytes(d[20:24], "big")
+    if d[:4] == b"RIFF":
+        if d[12:16] == b"VP8X":
+            return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+        if d[12:16] == b"VP8L":
+            b = int.from_bytes(d[21:25], "little")
+            return (b & 0x3FFF) + 1, (b >> 14 & 0x3FFF) + 1
+        return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+    i = 2
+    while d[:2] == b"\xff\xd8" and i < len(d):
+        if 0xC0 <= d[i + 1] <= 0xCF and d[i + 1] not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(d[i + 7:i + 9], "big"), int.from_bytes(d[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+def sized(m):
+    tag = m.group(0)
+    src = re.search(r'src="(assets/[^"]+)"', tag)
+    if not src or not re.search(r"width:[\d.]+(px|%);height:auto", tag) or re.search(r'\s(width|height)="', tag):
+        return tag
+    wh = dims(os.path.join(here, src.group(1)))
+    return tag.replace("<img", f'<img width="{wh[0]}" height="{wh[1]}"', 1) if wh else tag
+page = re.sub(r"<img\b[^>]*>", sized, page)
 page = page.replace("HAS_MOBILE", "true" if len(args) > 1 else "false")
 open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(page)
 print("wrote prototype/index.html")
@@ -141,8 +189,8 @@ if len(args) > 1:
 <meta name="description" content="Ellie Feng">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/">
 <meta property="og:title" content="Ellie Feng"><meta property="og:description" content="Ellie Feng">
-<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The jelly letters ellie and the words designs experiences that make u feel, among stickers on dotted cream paper">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="Ellie Feng"><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The jelly letters ellie and hello world in letter beads, among stickers on dotted cream paper">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ellie Feng"><meta name="twitter:description" content="Ellie Feng"><meta name="twitter:image" content="https://elliefeng.xyz/og-image.jpg?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{{margin:0;background:#F6F2EA;overflow-x:clip}}#app{{width:390px}}</style>
 </head>
@@ -228,7 +276,7 @@ if not sys.argv[1:]:
 <link rel="canonical" href="https://elliefeng.xyz/{folder}/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/{folder}/">
 <meta property="og:title" content="{title} | Ellie Feng"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>html,body{{margin:0;background-color:#F6F2EA;overflow-x:clip}}{'body{' + DOTS + '}' if kind == 'dvds' else ''}{SIZES[kind]}</style>
