@@ -169,6 +169,15 @@ def sized(m):
     return tag.replace("<img", f'<img width="{wh[0]}" height="{wh[1]}"', 1) if wh else tag
 page = re.sub(r"<img\b[^>]*>", sized, page)
 # ---------- the jelly intro (first visit only) ----------
+RESUME = "ellie-feng-resume.pdf"
+def nav(p):
+    """The last nav button downloads the resume once the PDF is in this folder. Until then it stays as contact."""
+    if not os.path.exists(os.path.join(here, RESUME)):
+        return p
+    p, n = re.subn(r'<a class="(jelly j-mint(?: sm)?)" href="/?#contact"><span>contact</span></a>',
+                   rf'<a class="\1" href="/{RESUME}" download="Ellie Feng resume.pdf"><span>resumé</span></a>', p)
+    assert n == 1, "expected one contact button in the nav"
+    return p
 def part(name):
     return open(os.path.join(here, "source", name), encoding="utf-8").read()
 def with_intro(p, sizes, extra=""):
@@ -188,7 +197,7 @@ def with_intro(p, sizes, extra=""):
     return p[:k] + part("intro.js") + p[k:]
 page = with_intro(page, "innerWidth>=700")
 page = page.replace("HAS_MOBILE", "true" if len(args) > 1 else "false")
-open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(page)
+open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(nav(page))
 print("wrote prototype/index.html")
 
 # ---------- the phone page: drawn at 390px wide, scaled to the phone's width ----------
@@ -246,7 +255,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     mname = args[2] if len(args) > 2 else "mobile.html"
     # the info list sits below the collage on a phone, so it waits for the intro too
     mpage = with_intro(mpage, "innerWidth<700", ".introd .hero~*{transition:opacity .5s ease .45s}\n.intro .hero~*{opacity:0;transition:none}\n")
-    open(os.path.join(here, mname), "w", encoding="utf-8").write(mpage)
+    open(os.path.join(here, mname), "w", encoding="utf-8").write(nav(mpage))
     print("wrote prototype/" + mname)
 
 # ---------- the other pages, each in its own folder ----------
@@ -342,5 +351,5 @@ addEventListener('resize', fit);
 </html>
 """
         os.makedirs(os.path.join(here, folder), exist_ok=True)
-        open(os.path.join(here, folder, "index.html"), "w", encoding="utf-8").write(out)
+        open(os.path.join(here, folder, "index.html"), "w", encoding="utf-8").write(nav(out))
         print(f"wrote prototype/{folder}/index.html")
