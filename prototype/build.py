@@ -184,7 +184,7 @@ def with_intro(p, sizes, extra=""):
     """Add the intro to a title page. sizes: the window widths this page keeps for itself."""
     # the letters are shown twice their size, so they use the bigger, smoother files
     a, b = p.index("<h1"), p.index("</h1>")
-    title = re.sub(r"assets/([0-9a-f]{32})\.png", lambda m: f"assets/{m.group(1)}-3x.png" if m.group(1) + "-3x" in ext else m.group(0), p[a:b])
+    title = re.sub(r"assets/([0-9a-f]{32})\.\w+", lambda m: "assets/" + ext.get(m.group(1) + "-3x", ext[m.group(1)]), p[a:b])
     p = p[:a] + title + p[b:]
     load = "".join(f'<link rel="preload" as="image" href="{u}">' for u in dict.fromkeys(re.findall(r'src="([^"]+)"', title)))
     head = f"""{load}
