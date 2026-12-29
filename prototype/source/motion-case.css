@@ -1,0 +1,17 @@
+/* case studies: headings type themselves out, swatches fill from a drop of ink.
+   .mo is only set when motion is welcome, so without it everything just shows */
+.jhd .lt{position:relative}
+.mo .jhd .lt{opacity:0}
+.mo .jhd.in .lt{animation:type 1ms calc(var(--i)*60ms) both}
+.mo .jhd .lt::after{content:"";position:absolute;left:100%;bottom:.16em;width:.36em;height:.56em;margin-left:.06em;background:var(--s);opacity:0}
+.mo .jhd.in .lt::after{animation:cur 60ms calc(var(--i)*60ms) steps(1)}
+.mo .jhd.in .lt.last::after{animation:blk .5s calc(var(--i)*60ms) steps(1) 3}
+@keyframes type{from{opacity:0}to{opacity:1}}
+@keyframes cur{0%,99%{opacity:1}100%{opacity:0}}
+@keyframes blk{0%{opacity:1}55%,100%{opacity:0}}
+.sw{background:#FFFDF8}
+.mo .sw .chip{visibility:hidden}
+.mo .sw.in .chip{visibility:visible;--d:calc(var(--n)*156ms);animation:ink .95s var(--d) backwards}
+.mo .sw.in .chip>span{animation:inklabel .3s ease calc(var(--d) + 620ms) backwards}
+@keyframes ink{0%{clip-path:circle(0% at 50% 45%);animation-timing-function:cubic-bezier(.3,1.8,.5,1)}26%{clip-path:circle(9% at 50% 45%);animation-timing-function:ease-in-out}42%{clip-path:circle(7% at 50% 45%);animation-timing-function:cubic-bezier(.3,.7,.2,1)}100%{clip-path:circle(82% at 50% 45%)}}
+@keyframes inklabel{from{opacity:0}}

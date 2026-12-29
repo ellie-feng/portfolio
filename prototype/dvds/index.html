@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the dvds | Ellie Feng</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Jersey+10&family=Anton&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Archivo+Black&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#24201C}a:hover{color:#A64563}
+.Lb,.Lm,.Lf{position:absolute;inset:0;pointer-events:none;transition:transform .25s ease-out;will-change:transform}
+.Lb>*,.Lm>*,.Lf>*{pointer-events:auto}
+.bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1);will-change:transform}
+.bead:not(.jl):hover{transform:translateY(-10px) rotate(16deg)!important}
+.jl{cursor:pointer}
+.pxn{font-family:'Jersey 10',sans-serif;font-size:38px;line-height:1;letter-spacing:1px;display:flex;align-items:flex-end;cursor:default}
+.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.5px var(--s);text-shadow:0 2px 0 var(--s);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.pxn:hover span{transform:translateY(-5px)}
+.pxn span:nth-child(2){transition-delay:0.03s}.pxn span:nth-child(3){transition-delay:0.06s}.pxn span:nth-child(4){transition-delay:0.09s}.pxn span:nth-child(5){transition-delay:0.12s}.pxn span:nth-child(6){transition-delay:0.15s}.pxn span:nth-child(7){transition-delay:0.18s}.pxn span:nth-child(8){transition-delay:0.21s}.pxn span:nth-child(9){transition-delay:0.24s}.pxn span:nth-child(10){transition-delay:0.27s}
+.bx{animation:bx 6.2s linear infinite alternate}.by{animation:by 4.1s linear infinite alternate}
+@keyframes bx{from{transform:translateX(0)}to{transform:translateX(524px)}}
+@keyframes by{from{transform:translateY(0)}to{transform:translateY(255px)}}
+.blink{animation:blink 1.1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+/* upright DVD spines: 14mm x 190mm, so 15px x 204px */
+.row{position:absolute;bottom:0;display:flex;align-items:flex-end;perspective:600px}
+.spine{position:relative;top:0;width:15px;height:204px;flex:none;margin-right:3px;border:none;padding:4px 0 3px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;border-radius:1px;box-shadow:inset 1px 0 0 rgba(255,255,255,.55),inset -1px 0 0 rgba(0,0,0,.28),1px 0 2px rgba(0,0,0,.45);font-family:'Instrument Sans',sans-serif}
+.film{cursor:default}
+.clamped{transition:transform .4s cubic-bezier(.3,1.6,.5,1);will-change:transform}.clamped:hover{transform:rotate(calc(var(--r) * -1)) translateY(3px)!important}.clamp{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 20%}.clamped:hover .clamp{transform:translateY(-4px) rotate(-6deg)}
+.jelly{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 20px;border-radius:999px;border:2px solid var(--edge);font:inherit;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer;background:linear-gradient(180deg,var(--hi) 0%,var(--c) 58%,var(--glow) 100%);box-shadow:inset 0 -2px 3px rgba(255,255,255,.55),0 2px 5px var(--sh);transition:transform .4s cubic-bezier(.3,1.8,.5,1),filter .2s}
+.jelly::before{content:'';position:absolute;left:7%;right:7%;top:3px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.25));pointer-events:none}
+.jelly::after{content:none}
+.jelly>*{position:relative}.jelly:hover{transform:translateY(-1px) scale(1.05,.96);filter:brightness(1.04) saturate(1.1)}.jelly:active{transform:scale(1.07,.9);transition-duration:.12s}.jelly:focus-visible{outline:2px solid #24201C;outline-offset:3px}
+.j-pink{--hi:#FFE4F3;--c:#FFC0E5;--glow:#FFEDF7;--edge:#FFC0E5;--sh:rgba(224,127,184,.3);--ink:#7A1F57}.j-lilac{--hi:#F5E7F9;--c:#E2B9EB;--glow:#F8EEFB;--edge:#E2B9EB;--sh:rgba(179,134,199,.3);--ink:#4E2560}.j-mint{--hi:#E0F5F0;--c:#A9DBD1;--glow:#EDF9F6;--edge:#A9DBD1;--sh:rgba(106,174,159,.3);--ink:#1E5249}.j-blue{--hi:#E4EDF9;--c:#BBD0EE;--glow:#EEF4FC;--edge:#BBD0EE;--sh:rgba(124,157,203,.3);--ink:#1F3A63}.j-yellow{--hi:#FBF4DB;--c:#F1E1A8;--glow:#FCF8EA;--edge:#F1E1A8;--sh:rgba(201,170,94,.3);--ink:#5A4810}
+.stk{transition:transform .35s cubic-bezier(.3,1.7,.5,1);will-change:transform;cursor:grab;touch-action:none}.stk:hover{transform:rotate(6deg) scale(1.08)!important}
+.ixr:hover,.ixr:focus-within{background:rgba(255,216,77,.25)!important}.ixr button:focus-visible,.ixr a:focus-visible{outline:2px solid #24201C;outline-offset:2px}.ixr a:hover{color:#24201C!important}
+.proj{height:220px;cursor:pointer;transition:top .2s ease,box-shadow .2s,transform .45s cubic-bezier(.3,.9,.3,1),opacity .3s;z-index:1}
+.proj::before{content:'';position:absolute;top:0;bottom:0;left:-6px;right:-6px}
+.proj:hover,.proj:focus-visible{top:-16px;outline:none;z-index:3;box-shadow:0 0 0 2px #FFD84D,0 0 16px 4px rgba(255,216,77,.7),1px 0 2px rgba(0,0,0,.45)}
+.gl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.gl::after{content:'';position:absolute;left:0;right:0;top:-40%;height:30%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,60%{top:-40%}100%{top:130%}}
+.sh{writing-mode:vertical-rl;font-size:5.5px;font-weight:800;letter-spacing:.3px;line-height:1;white-space:nowrap;flex:none}
+.st{writing-mode:vertical-rl;flex:1;min-height:0;text-align:center;white-space:nowrap;overflow:hidden;line-height:1}
+.rb{width:11px;height:11px;box-sizing:border-box;font-size:5.5px;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:2px;flex:none}
+@keyframes popin{from{opacity:0;scale:.55}}
+@keyframes feelhop{0%{translate:0 0;animation-timing-function:cubic-bezier(.2,.6,.35,1)}8%{translate:0 -26px;animation-timing-function:cubic-bezier(.6,0,.8,.4)}14%{translate:0 3px;animation-timing-function:ease-out}18%,100%{translate:0 0}}
+.beadline .bead{animation:popin .6s cubic-bezier(.3,1.7,.5,1) backwards,beadhop 5s linear infinite}
+@keyframes beadhop{0%{translate:0 0;animation-timing-function:cubic-bezier(.2,.6,.35,1)}8%{translate:0 -20px;animation-timing-function:cubic-bezier(.6,0,.8,.4)}14%{translate:0 2px;animation-timing-function:ease-out}18%,100%{translate:0 0}}
+@keyframes dropin{from{opacity:0;translate:0 -80px}55%{opacity:1;translate:0 8px}78%{translate:0 -3px}}
+@keyframes riseup{from{opacity:0;translate:0 22px}}
+.hero>*{animation:popin .7s cubic-bezier(.3,1.5,.5,1) backwards}
+.hero>.inforow{animation:riseup .8s cubic-bezier(.2,.8,.2,1) 1.4s backwards}
+.navin{animation:riseup .7s cubic-bezier(.2,.8,.2,1) .1s backwards}
+h1 .bead{animation:dropin .9s cubic-bezier(.3,.8,.4,1) backwards}
+.sub>span:first-child{animation:riseup .7s ease .8s backwards;display:inline-block}
+.sub .bead{animation:popin .6s cubic-bezier(.3,1.7,.5,1) backwards,feelhop 5s linear infinite}
+.rv-on .rv{opacity:0;translate:0 34px;transition:opacity .7s ease var(--rd,0s),translate .9s cubic-bezier(.2,.9,.25,1) var(--rd,0s)}.rv-on .rv.in{opacity:1;translate:none}
+.rv-on .rvp{opacity:0;scale:.4;transition:opacity .35s ease var(--rd,0s),scale .6s cubic-bezier(.3,1.7,.5,1) var(--rd,0s)}.rv-on .rvp.in{opacity:1;scale:none}
+.hero>:nth-child(1){animation-delay:0.335s}
+.hero>:nth-child(2){animation-delay:0.370s}
+.hero>:nth-child(3){animation-delay:0.405s}
+.hero>:nth-child(4){animation-delay:0.440s}
+.hero>:nth-child(5){animation-delay:0.475s}
+.hero>:nth-child(6){animation-delay:0.510s}
+.hero>:nth-child(7){animation-delay:0.545s}
+.hero>:nth-child(8){animation-delay:0.580s}
+.hero>:nth-child(9){animation-delay:0.615s}
+.hero>:nth-child(10){animation-delay:0.650s}
+.hero>:nth-child(11){animation-delay:0.685s}
+.hero>:nth-child(12){animation-delay:0.720s}
+.hero>:nth-child(13){animation-delay:0.755s}
+.hero>:nth-child(14){animation-delay:0.790s}
+.hero>:nth-child(15){animation-delay:0.825s}
+.hero>:nth-child(16){animation-delay:0.860s}
+.hero>:nth-child(17){animation-delay:0.895s}
+.hero>:nth-child(18){animation-delay:0.930s}
+.hero>:nth-child(19){animation-delay:0.965s}
+.hero>:nth-child(20){animation-delay:1.000s}
+.hero>:nth-child(21){animation-delay:1.035s}
+.hero>:nth-child(22){animation-delay:1.070s}
+.hero>:nth-child(23){animation-delay:1.105s}
+.hero>:nth-child(24){animation-delay:1.140s}
+.hero>:nth-child(25){animation-delay:1.175s}
+.hero>:nth-child(26){animation-delay:1.210s}
+.hero>:nth-child(27){animation-delay:1.245s}
+.hero>:nth-child(28){animation-delay:1.280s}
+.hero>:nth-child(29){animation-delay:1.315s}
+.hero>:nth-child(30){animation-delay:1.350s}
+.hero>:nth-child(31){animation-delay:1.385s}
+.hero>:nth-child(32){animation-delay:1.420s}
+.hero>:nth-child(33){animation-delay:1.455s}
+.hero>:nth-child(34){animation-delay:1.490s}
+.hero>:nth-child(35){animation-delay:1.525s}
+.hero>:nth-child(36){animation-delay:1.560s}
+.hero>:nth-child(37){animation-delay:1.595s}
+.hero>:nth-child(38){animation-delay:1.630s}
+.hero>:nth-child(39){animation-delay:1.665s}
+.hero>:nth-child(40){animation-delay:1.700s}
+h1 .bead:nth-child(1){animation-delay:0.25s}
+h1 .bead:nth-child(2){animation-delay:0.35s}
+h1 .bead:nth-child(3){animation-delay:0.45s}
+h1 .bead:nth-child(4){animation-delay:0.55s}
+h1 .bead:nth-child(5){animation-delay:0.65s}
+h1 .bead:nth-child(6){animation-delay:0.75s}
+h1 .bead:nth-child(7){animation-delay:0.85s}
+h1 .bead:nth-child(8){animation-delay:0.95s}
+.sub .bead:nth-child(1){animation-delay:1.05s,1.9s}
+.sub .bead:nth-child(2){animation-delay:1.15s,2.06s}
+.sub .bead:nth-child(3){animation-delay:1.25s,2.22s}
+.sub .bead:nth-child(4){animation-delay:1.35s,2.38s}
+.pwr{animation:pwr .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pwr{from{transform:scale(1,.006);filter:brightness(5)}45%{transform:scale(1,.006);filter:brightness(5)}}
+.case{transform-origin:530px 237.5px;will-change:transform}
+.mq{display:inline-block;padding-left:104px;animation:mq 5.5s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.cover{will-change:transform;transform-style:preserve-3d;transform-origin:left center;transition:transform .95s cubic-bezier(.4,0,.2,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.grip span.bar{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px 1px rgba(255,216,77,.5)}50%{box-shadow:0 0 18px 6px rgba(255,216,77,.9)}}
+.tray{transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .3s}
+.knob{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pop2{animation:pop .4s cubic-bezier(.3,1.3,.5,1)}@keyframes pop{from{transform:translateY(30px) scale(.9);opacity:0}}
+/* stickers you can peel off and stick anywhere */
+[data-peel]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22));transition:filter .25s}
+[data-peel]:hover{filter:drop-shadow(0 6px 9px rgba(60,40,20,.28))}[data-peel].up{filter:drop-shadow(0 18px 16px rgba(60,40,20,.3))}
+/* the disc's rainbow, turned by the cursor */
+.iri{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:1;opacity:.72;background:radial-gradient(circle at var(--lx,36%) var(--ly,30%),rgba(255,255,255,.6),rgba(255,255,255,0) 30%),conic-gradient(from var(--ang,0deg),rgba(255,90,170,0) 0deg,rgba(255,90,170,.6) 12deg,rgba(255,206,84,.6) 26deg,rgba(110,240,150,.6) 40deg,rgba(80,200,255,.6) 54deg,rgba(160,110,255,.6) 68deg,rgba(160,110,255,0) 84deg,rgba(255,90,170,0) 180deg,rgba(255,90,170,.6) 192deg,rgba(255,206,84,.6) 206deg,rgba(110,240,150,.6) 220deg,rgba(80,200,255,.6) 234deg,rgba(160,110,255,.6) 248deg,rgba(160,110,255,0) 264deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 16%,#000 18% 97%,transparent 99%);mask:radial-gradient(circle closest-side,transparent 0 16%,#000 18% 97%,transparent 99%)}
+/* the pull cord drops in, then sways a little */
+.cord{transform-origin:50% 0;animation:cordin 1s cubic-bezier(.3,1.35,.5,1) backwards,sway 5s ease-in-out 1s infinite alternate}
+@keyframes cordin{from{transform:translateY(-100%)}}@keyframes sway{from{rotate:-.45deg}to{rotate:.45deg}}
+@media (prefers-reduced-motion: reduce){.cord{animation:none}.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover,.pxn span{transition:none}}
+.big{font-size:16px!important;padding:12px 24px!important}
+.pxn{font-family:'Jersey 10',sans-serif;font-size:38px;line-height:1;letter-spacing:1px;display:inline-flex;align-items:flex-end;text-decoration:none}
+.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.5px var(--s);text-shadow:0 2px 0 var(--s)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:20px}
+.navb{display:flex;align-items:center;gap:14px}
+</style>
+
+<meta name="description" content="ellie feng's projects, on dvd">
+<link rel="canonical" href="https://elliefeng.xyz/dvds/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ellie Feng"><meta property="og:url" content="https://elliefeng.xyz/dvds/">
+<meta property="og:title" content="the dvds | Ellie Feng"><meta property="og:description" content="ellie feng's projects, on dvd">
+<meta property="og:image" content="https://elliefeng.xyz/og-image.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>html,body{margin:0;background-color:#F6F2EA;overflow-x:clip}body{background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:22px 22px;}#app{width:1440px}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div data-room onMouseMove="{{look}}" style="width:1440px;height:900px;position:relative;font-family:'Instrument Sans',sans-serif;color:#24201C;">
+<div style="position:absolute;left:160px;top:0;width:1120px;z-index:3"><header class="nav">
+<a class="pxn" href="/" aria-label="Ellie Feng, home"><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="--f:#E2B9EB;--s:#B784C6">L</span><span style="--f:#FFE38A;--s:#D9B04A">L</span><span style="--f:#A9DBD1;--s:#6FB3A4">I</span><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="width:12px"></span><span style="--f:#B9D7F5;--s:#7FA9D6">F</span><span style="--f:#FFD0A8;--s:#E09A66">E</span><span style="--f:#C9E6A6;--s:#90BD68">N</span><span style="--f:#E2B9EB;--s:#B784C6">G</span></a>
+<nav class="navb" aria-label="Main"><a class="jelly j-lilac" href="/#about"><span>about</span></a><a class="jelly j-pink" href="/#projects"><span>projects</span></a><a class="jelly j-mint" href="/ellie-feng-resume.pdf" download="Ellie Feng resume.pdf"><span>resumé</span></a></nav>
+</header></div>
+<div class="rv" style="position:absolute;left:160px;top:100px;text-align:left">
+<h1 aria-label="projects" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap"><span aria-hidden="true" style="display:inline-flex;align-items:center"><img class="bead" src="/assets/73d5828eab02ce5995447b13bdd1cc97.png" alt="" style="width:50px;height:auto;transform:rotate(-6deg)"><img class="bead" src="/assets/3c82b285075668b8a3d153cb6a5847ba.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/assets/a13afb3a20e519b8560cedf6418eb050.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/assets/4190714fa1452cd6ef7c66a2371c1b48.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(7deg)"><img class="bead" src="/assets/1cf379d3e4b2c0b285f89acc9d44b892.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-5deg)"><img class="bead" src="/assets/198de643ae3a665a16f2ce523ef37e03.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(3deg)"><img class="bead" src="/assets/dbab89b576d4583585c98f43bfd34e60.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-7deg)"><img class="bead" src="/assets/31d9e31d4d3d2b3accef4ca2bc77a26f.png" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(5deg)"></span></h1>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.45;color:#6E675C">pick a glowing case and play the disc, or <a href="/#projects" style="font-weight:600;text-underline-offset:3px">go back</a>.</p>
+</div>
+<div data-stickers style="position:absolute;left:0;top:0;width:1440px;height:900px;pointer-events:none">
+<img class="stk" src="/assets/5e3539108a276ba9e6d8c7ee368645fb.webp" alt="" style="position:absolute;left:800px;top:112px;width:96px;height:auto;transform:rotate(-8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/assets/e790f6a199f623eaed57ed67f4a53369.webp" alt="" style="position:absolute;left:1110px;top:104px;width:160px;height:auto;transform:rotate(6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/assets/bddf6d01ce601a235d7be3c55b5a2c22.webp" alt="" style="position:absolute;left:420px;top:442px;width:120px;height:auto;transform:rotate(-6deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/assets/ff8b11f0ac89fe80ebd86c76580311d6.webp" alt="" style="position:absolute;left:176px;top:436px;width:80px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img class="stk" src="/assets/1b7ff7c34c1848ed93ae03ce26eaa54c.webp" alt="" style="position:absolute;left:318px;top:450px;width:48px;height:auto;transform:rotate(8deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
+<img src="/assets/9bd92a9bc0341ad7c13f5ec89a2e46f8.png" alt="" style="position:absolute;left:1182px;top:98px;width:30px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))">
+<img src="/assets/ca87334c60f1c0e29aa10a1a6ac162a1.png" alt="" style="position:absolute;left:206px;top:428px;width:26px;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))">
+</div>
+<!-- ============ FEATURED PROJECTS: shelf, monitor, player ============ -->
+<div id="featured" style="position:absolute;left:56px;top:0;width:1440px;height:900px;pointer-events:none">
+<div class="Lb">
+<div class="rv" style="position:absolute;left:104px;top:210px;width:352px;--rd:.1s">
+<div style="border-top:1px solid #24201C">
+<sc-for list="{{index}}" as="ix" hint-placeholder-count="3">
+<div class="ixr" style="width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #24201C;color:#24201C">
+<span style="font-size:12px;color:#6E675C">{{ix.num}}</span>
+<span><button onClick="{{ix.pick}}" aria-label="{{ix.label}}" style="display:block;padding:0;border:none;background:none;cursor:pointer;text-align:left;font-family:'Instrument Serif',serif;font-size:28px;line-height:1;color:inherit">{{ix.title}}</button><a href="{{ix.url}}" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;color:#6E675C;margin-top:4px;text-decoration:underline;text-underline-offset:2px">{{ix.host}} ↗</a></span>
+<a class="jelly {{ix.j}}" href="{{ix.cs}}" aria-label="{{ix.csl}}" style="font-size:13px;padding:8px 14px"><span>case study</span></a>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- ============ MID LAYER: the tv + cabinet ============ -->
+<div class="Lm">
+
+
+<!-- widescreen aluminium display on a stand (cinema-display style, unbranded) -->
+<svg aria-hidden="true" class="rv" style="--rd:.25s;position:absolute;left:730px;top:688px;overflow:visible" width="260" height="98" viewBox="0 0 260 98">
+<defs>
+<linearGradient id="alu" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B4B6BA"/><stop offset=".25" stop-color="#D9DADD"/><stop offset=".45" stop-color="#ECEDEF"/><stop offset=".6" stop-color="#E2E3E5"/><stop offset=".85" stop-color="#C3C5C8"/><stop offset="1" stop-color="#A9ABAF"/></linearGradient>
+<linearGradient id="aluV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+<linearGradient id="foot" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F4F5"/><stop offset=".45" stop-color="#D8D9DC"/><stop offset="1" stop-color="#AFB1B5"/></linearGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
+</defs>
+<ellipse cx="130" cy="97" rx="120" ry="4" fill="rgba(0,0,0,.35)" filter="url(#soft)"/>
+<path d="M59 0 H201 V42 C201 66 222 78 248 82 V86 H12 V82 C38 78 59 66 59 42 Z" fill="url(#alu)"/>
+<path d="M59 0 H201 V42 C201 66 222 78 248 82 V86 H12 V82 C38 78 59 66 59 42 Z" fill="url(#aluV)"/>
+<rect x="10" y="84" width="240" height="10" rx="3" fill="url(#foot)"/>
+<rect x="14" y="84.5" width="232" height="1" fill="#FFFFFF" opacity=".9"/>
+</svg>
+<div class="rv" style="--rd:.2s;position:absolute;left:496px;top:210px;width:728px;height:479px;border-radius:5px;background:linear-gradient(180deg,#E9EAEC 0%,#DCDDDF 6%,#D6D7DA 50%,#D0D1D4 94%,#C3C4C7 100%);box-shadow:inset 0 0 0 1px #B1B3B6,inset 0 1px 0 #FAFAFB,inset 0 -1px 0 #A5A7AA,0 1px 2px rgba(0,0,0,.22),0 22px 36px rgba(50,35,20,.22)">
+
+<div aria-hidden="true" style="position:absolute;left:23px;top:23px;width:682px;height:427px;background:#3A3B3E;box-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.10)"></div>
+<div style="position:absolute;left:24px;top:24px;width:680px;height:425px;background:#0C0D10;overflow:hidden">
+<sc-if value="{{showIdle}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;background:#3A7BD5">
+<img src="/assets/104f1b12ca0cb31f22657f46ee24ae80.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+<div style="position:absolute;left:30px;top:40px"><div class="bx"><div class="by">
+<div style="width:96px;height:42px;border-radius:50%;background:#F7B9C9;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10',sans-serif;font-size:27px;color:#0B0F1A">ellie</div>
+</div></div></div>
+<div class="blink" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:30px;color:#FFFFFF;letter-spacing:4px;text-shadow:0 1px 3px rgba(0,30,80,.5)">INSERT DISC</div>
+<div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:18px;color:#DCEBFF;letter-spacing:2px;text-shadow:0 1px 3px rgba(0,30,80,.5)">PICK A GLOWING CASE OFF THE SHELF</div>
+</div>
+</sc-if>
+<sc-if value="{{showPlay}}" hint-placeholder-val="{{ false }}">
+<div class="pwr" style="position:absolute;inset:0;background:{{cur.screen}}">
+<sc-if value="{{tabSite}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;overflow-y:auto;background:#fff">
+<sc-if value="{{isUqlit}}" hint-placeholder-val="{{ false }}"><img src="/assets/5fa801229bc2e80bb9d7ffe1ce002efd.jpg" alt="uqlit.com, the whole home page" style="width:100%;display:block"></sc-if>
+<sc-if value="{{isHyphae}}" hint-placeholder-val="{{ false }}"><img src="/assets/a5bd38d56e898a550b8b7beb8cc558b6.jpg" alt="hyphae.space, the whole home page" style="width:100%;display:block"></sc-if>
+<sc-if value="{{isHbh}}" hint-placeholder-val="{{ false }}"><img src="/assets/4ee455e548c4767a731f7d9dce19218d.jpg" alt="hopebyhandcharity.org, the whole home page" style="width:100%;display:block"></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{tabScenes}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:30px 34px;box-sizing:border-box">
+<div style="font-family:'Jersey 10',sans-serif;font-size:30px;letter-spacing:2px;color:#E6E9F5">SCENE SELECTION</div>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<sc-for list="{{cur.scenes}}" as="sc" hint-placeholder-count="3">
+<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:14px 12px;height:250px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-family:'Jersey 10',sans-serif;font-size:46px;line-height:.9;color:{{cur.accent}}">{{sc.n}}</div>
+<div style="font-family:'Jersey 10',sans-serif;font-size:23px;line-height:1;color:#F2EEE4;margin-top:auto">{{sc.t}}</div>
+<div style="font-size:12px;line-height:1.4;color:#C9C4BA;margin-top:6px">{{sc.d}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{tabExtras}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;padding:30px 34px 34px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-family:'Jersey 10',sans-serif;font-size:30px;letter-spacing:2px;color:#E6E9F5">SPECIAL FEATURES</div>
+<div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{cur.extras}}" as="x" hint-placeholder-count="4">
+<div style="font-family:'Jersey 10',sans-serif;font-size:24px;line-height:1.05;color:#F2EEE4"><span style="color:{{cur.accent}}">✦ </span>{{x.t}}</div>
+</sc-for>
+</div>
+<div style="margin-top:auto;font-family:'Jersey 10',sans-serif;font-size:20px;letter-spacing:1px;color:{{cur.accent}}">{{cur.live}} ↗</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showOff}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:#050607"></div>
+</sc-if>
+<!-- screensaver: after a minute with nothing happening, the ef logo bounces round the screen -->
+<div data-saver aria-hidden="true" style="position:absolute;inset:0;background:#000;opacity:0;visibility:hidden;overflow:hidden;pointer-events:none"><img src="/assets/623307baa44e5e1c5ef6e7142cf9e070.webp" alt="" style="position:absolute;left:0;top:0;width:140px;height:125px;object-fit:contain;display:block;will-change:transform"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 34%,rgba(255,255,255,0) 35%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 30%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)"></div>
+</div>
+
+<svg aria-hidden="true" style="position:absolute;left:357px;top:456px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.85))" width="14" height="17" viewBox="0 0 24 29"><path fill="#A9ABAE" d="M19.67 15.42c-.03-3.03 2.47-4.49 2.58-4.56-1.41-2.06-3.6-2.34-4.38-2.37-1.86-.19-3.64 1.1-4.58 1.1-.95 0-2.4-1.07-3.95-1.04-2.03.03-3.9 1.18-4.95 3-2.11 3.66-.54 9.08 1.52 12.05 1 1.45 2.2 3.09 3.77 3.03 1.51-.06 2.08-.98 3.91-.98 1.82 0 2.34.98 3.94.95 1.63-.03 2.66-1.48 3.66-2.94 1.15-1.69 1.63-3.32 1.66-3.4-.04-.02-3.17-1.22-3.19-4.84zM16.67 6.52c.83-1.01 1.39-2.41 1.24-3.81-1.2.05-2.65.8-3.51 1.81-.77.89-1.45 2.32-1.27 3.69 1.34.1 2.71-.68 3.54-1.69z"/></svg>
+<div style="position:absolute;right:12px;top:452px;height:24px;display:flex;align-items:center;gap:6px">
+<button onClick="{{channel}}" aria-label="Change channel: site, scenes, extras" style="height:24px;min-width:34px;padding:0 6px;border:none;border-radius:4px;background:transparent;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:1.2px;color:#8C8E92;text-shadow:0 1px 0 rgba(255,255,255,.8)">CH ›</button>
+<button onClick="{{power}}" aria-label="Power" style="width:24px;height:24px;border:none;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="#8C8E92" stroke-width="2" stroke-linecap="round"><path d="M9 2v7"/><path d="M5 4.5a6 6 0 1 0 8 0"/></svg></button>
+<span aria-hidden="true" style="width:4px;height:4px;margin-right:6px;border-radius:50%;background:{{ledCol}};box-shadow:0 0 5px {{ledCol}}"></span>
+</div>
+</div>
+
+<!-- the collection: bigger DVDs standing on an open wall shelf -->
+<div class="rv" style="position:absolute;left:112px;top:532px;width:336px;height:312px;--rd:.15s">
+<div class="row" style="left:0;zoom:1.333">
+<sc-for list="{{shelf}}" as="d" hint-placeholder-count="20">
+<sc-if value="{{d.isProj}}" hint-placeholder-val="{{ false }}">
+<button class="spine proj" onClick="{{d.pick}}" aria-label="{{d.label}}" style="width:17px;padding:0;background:{{d.bg}};transform:{{d.pull}};opacity:{{d.op}}">
+<sc-if value="{{d.isU}}" hint-placeholder-val="{{ false }}"><img src="/assets/36ba959e3f283bb49b978d7ab82b1449.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isH}}" hint-placeholder-val="{{ false }}"><img src="/assets/d12dac02f92b9a41fa1a2ee6073623c7.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{d.isB}}" hint-placeholder-val="{{ false }}"><img src="/assets/cd463e3977d30de6e83109c53682c3ab.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if>
+<span class="gl"></span>
+</button>
+</sc-if>
+<sc-if value="{{d.isFilm}}" hint-placeholder-val="{{ true }}">
+<div class="spine film" role="img" aria-label="{{d.label}}" style="background:{{d.bg}}">
+<span class="sh" style="color:{{d.hc}};font-style:{{d.hi}}">{{d.house}}</span>
+<span class="st"><span style="font-family:{{d.p1.f}};font-size:{{d.p1.z}};color:{{d.p1.c}};letter-spacing:{{d.p1.l}};background:{{d.p1.g}};-webkit-background-clip:{{d.p1.k}};background-clip:{{d.p1.k}};-webkit-text-fill-color:{{d.p1.x}}">{{d.p1.t}}</span><span style="font-family:{{d.p2.f}};font-size:{{d.p2.z}};color:{{d.p2.c}};letter-spacing:{{d.p2.l}}">{{d.p2.t}}</span><span style="font-family:{{d.p3.f}};font-size:{{d.p3.z}};color:{{d.p3.c}};letter-spacing:{{d.p3.l}}">{{d.p3.t}}</span></span>
+<span class="rb" style="background:{{d.rb}};color:{{d.rc}};border:{{d.rd}}">{{d.rating}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" class="rv" style="position:absolute;left:104px;top:844px;width:352px;height:14px;--rd:.15s;background:linear-gradient(#D9A06B,#B97A45);border-radius:2px;box-shadow:0 2px 0 #8E5A2E,0 10px 14px rgba(60,40,20,.28)"></div>
+<div aria-hidden="true" class="rv" style="position:absolute;left:146px;top:858px;width:10px;height:14px;--rd:.15s;background:#8E5A2E"></div>
+<div aria-hidden="true" class="rv" style="position:absolute;left:404px;top:858px;width:10px;height:14px;--rd:.15s;background:#8E5A2E"></div>
+</div>
+
+<!-- ============ the player cubby (above the dim, so you can drop into it) ============ -->
+<div class="Lm" style="z-index:20">
+<div data-drop class="rv" style="--rd:.3s;position:absolute;left:565px;top:780px;width:590px;height:120px;border-radius:12px;box-shadow:{{dropRing}}">
+<!-- a slim black blu-ray player, drawn flat and front-on -->
+<div style="position:absolute;left:15px;top:16px;width:560px;height:76px;border-radius:3px;background:#0B0B0D">
+<!-- panel seams -->
+<span aria-hidden="true" style="position:absolute;left:160px;top:4px;width:1px;height:48px;background:rgba(255,255,255,.07)"></span>
+<span aria-hidden="true" style="position:absolute;left:420px;top:4px;width:1px;height:48px;background:rgba(255,255,255,.09)"></span>
+<!-- disc slot, hidden behind the glass -->
+<div aria-hidden="true" style="position:absolute;left:168px;top:25px;width:244px;height:3px;background:#020202;border-radius:1px"></div>
+<!-- the tray: a real plane in perspective, so the disc lies flat in it -->
+<div aria-hidden="true" class="tray" style="position:absolute;z-index:6;left:170px;top:28px;width:240px;height:44px;transform:translateY({{trayY}}) scaleY({{trayS}});transform-origin:top center;opacity:{{trayOp}}">
+<div style="position:absolute;left:0;top:0;width:240px;height:1px;perspective:1300px;perspective-origin:50% 0">
+<div style="position:absolute;left:0;top:0;width:240px;height:170px;transform-origin:top center;transform:rotateX(-60deg);background:linear-gradient(#18181B,#26262A);border-radius:0 0 8px 8px">
+<span style="position:absolute;left:42px;top:7px;width:156px;height:156px;border-radius:50%;background:#0B0B0C;box-shadow:inset 0 0 0 2px #333"></span>
+<sc-if value="{{trayU}}" hint-placeholder-val="{{ false }}"><img src="/assets/557b4604daaa84daa6ad7dfcf3c15d5b.webp" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayB}}" hint-placeholder-val="{{ false }}"><img src="/assets/61eea6e851c973acdac3f6433c9c9f94.webp" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayH}}" hint-placeholder-val="{{ false }}"><img src="/assets/86ec03e832660e812e8e00111e049e34.webp" alt="" style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;display:block"></sc-if>
+<sc-if value="{{trayOther}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:45px;top:10px;width:150px;height:150px;border-radius:50%;background:{{trayDisc}};box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)"><span style="position:absolute;left:52px;top:52px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.6)"></span><span style="position:absolute;left:68px;top:68px;width:14px;height:14px;border-radius:50%;background:#121213"></span></span></sc-if>
+</div>
+</div>
+<div style="position:absolute;left:12px;top:74px;width:216px;height:6px;background:#0E0E10;border-top:1px solid #3A3A3D;border-radius:0 0 3px 3px"></div>
+</div>
+<!-- lit blue disc logo -->
+<svg aria-hidden="true" width="44" height="26" viewBox="0 0 44 26" style="position:absolute;left:12px;top:14px;overflow:visible;filter:drop-shadow(0 0 3px #3E8BFF) drop-shadow(0 0 8px rgba(62,139,255,.8))">
+<ellipse cx="22" cy="10" rx="14" ry="8" fill="none" stroke="#9CCBFF" stroke-width="2"/>
+<ellipse cx="22" cy="10" rx="6" ry="3.4" fill="none" stroke="#CFE6FF" stroke-width="1.6"/>
+<circle cx="22" cy="10" r="1.4" fill="#EAF4FF"/>
+<text x="22" y="24.5" text-anchor="middle" font-family="Instrument Sans,Helvetica,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#9CCBFF">disc</text>
+</svg>
+<!-- wordmark -->
+<div aria-hidden="true" style="position:absolute;left:160px;width:260px;top:17px;text-align:center;font-family:Helvetica,Arial,sans-serif;line-height:1">
+<div style="font-size:13px;font-weight:700;letter-spacing:.2px;color:#E4E4E8">Panasonic</div>
+<div style="margin-top:3px;font-size:6px;font-weight:600;letter-spacing:.8px;color:#9A9AA2">DMP-BD35</div>
+</div>
+<!-- display, glowing through the dark glass -->
+<div style="position:absolute;left:432px;top:10px;width:104px;height:24px;border-radius:2px;background:#040405;display:flex;align-items:center;justify-content:{{ledJust}};overflow:hidden;white-space:nowrap;font-family:'Jersey 10',sans-serif;font-size:16px;letter-spacing:2px;color:#8FD0FF;text-shadow:0 0 4px rgba(110,190,255,.9),0 0 10px rgba(80,160,255,.5)"><span class="{{ledCls}}">{{led}}</span></div>
+<div aria-hidden="true" style="position:absolute;left:432px;top:38px;width:104px;display:flex;justify-content:space-between;align-items:center;font-family:Helvetica,Arial,sans-serif;font-size:5px;font-weight:700;letter-spacing:.6px;color:#8C8C94">
+<span>BLU-RAY DISC PLAYER</span><span style="font-style:italic;font-size:6px;color:#B4B4BC">BD LIVE</span>
+</div>
+<span aria-hidden="true" style="position:absolute;left:543px;top:14px;width:9px;height:14px;border:1px solid #5A5A62;border-radius:1px 4px 1px 1px;font:700 4px Helvetica,Arial,sans-serif;color:#8C8C94;display:flex;align-items:center;justify-content:center">SD</span>
+<!-- a flat silver strip -->
+<div aria-hidden="true" style="position:absolute;left:0;top:56px;width:420px;height:4px;background:#BDBDC3"></div>
+<div aria-hidden="true" style="position:absolute;left:0;top:61px;width:420px;height:15px;background:#121214;border-radius:0 0 0 3px"></div>
+<!-- the control flap: buttons and an SD card slot -->
+<div style="position:absolute;left:420px;top:52px;width:140px;height:24px;background:#151518;border-top:1px solid #3A3A40;border-radius:0 0 3px 0">
+<span aria-hidden="true" style="position:absolute;left:10px;top:8px;width:10px;height:6px;border-radius:1px;background:#3C3C42"></span>
+<span aria-hidden="true" style="position:absolute;left:24px;top:8px;width:10px;height:6px;border-radius:1px;background:#3C3C42"></span>
+<span aria-hidden="true" style="position:absolute;left:38px;top:8px;width:10px;height:6px;border-radius:1px;background:#3C3C42"></span>
+<span aria-hidden="true" style="position:absolute;left:56px;top:8px;width:26px;height:5px;border-radius:1px;background:#030303;border:1px solid #3C3C42;box-sizing:border-box"></span>
+<button onClick="{{eject}}" aria-label="Eject disc" style="position:absolute;left:92px;top:4px;width:38px;height:15px;padding:0;background:#E53935;border:none;border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="10" height="9" viewBox="0 0 16 14" aria-hidden="true"><path d="M8 1 L14 8 H2 Z M2 10 H14 V13 H2 Z" fill="#FFFFFF"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ FRONT LAYER: the case (standard 135 x 190 mm, 14 mm spine, at 2.5px/mm) ============ -->
+<sc-if value="{{caseOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:-260px;width:1960px;top:-1180px;height:2374px;pointer-events:auto;background:rgba(40,32,24,.55);z-index:10"></div>
+<div class="Lf" style="z-index:25">
+<div style="position:absolute;left:-56px;top:0;transform:translateX({{caseShift}});transition:transform .95s cubic-bezier(.4,0,.2,1)">
+<div class="case" style="position:absolute;left:190px;top:200px;width:740px;height:475px;transform:{{caseTf}};transition:{{caseTr}};transform-style:{{caseTs}};perspective:{{caseP}}">
+<!-- spine face: what faces you while the case turns off / back onto the shelf -->
+<div aria-hidden="true" style="position:absolute;left:316px;top:0;width:36px;height:475px;transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/assets/36ba959e3f283bb49b978d7ab82b1449.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/assets/d12dac02f92b9a41fa1a2ee6073623c7.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if><sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/assets/cd463e3977d30de6e83109c53682c3ab.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:1px;object-fit:fill"></sc-if>
+</div>
+
+<!-- back half: black plastic with the disc hub -->
+<div aria-hidden="true" style="position:absolute;left:352px;top:0;width:356px;height:475px;background:{{sel.case}};border-radius:5px 12px 12px 5px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 1px {{sel.caseEdge}},inset 0 0 40px rgba(255,255,255,.18)"></div>
+<div aria-hidden="true" style="position:absolute;left:352px;top:0;width:14px;height:475px;background:repeating-linear-gradient(to bottom,{{sel.caseEdge}} 0 6px,{{sel.caseDark}} 6px 8px);border-radius:5px 0 0 5px"></div>
+<div aria-hidden="true" style="visibility:{{innerVis}};position:absolute;left:379px;top:81px;width:312px;height:312px;border-radius:50%;box-shadow:inset 0 0 0 2px {{sel.caseDark}},inset 0 0 22px rgba(0,0,0,.35)"></div>
+<div aria-hidden="true" style="visibility:{{innerVis}};position:absolute;left:510px;top:212px;width:50px;height:50px;border-radius:50%;background:radial-gradient({{sel.caseEdge}} 40%,{{sel.caseDark}} 42%,{{sel.caseDark}} 60%,{{sel.caseEdge}} 62%)"></div>
+
+<!-- the disc: 120mm = 300px -->
+<button onPointerDown="{{discDown}}" onPointerMove="{{discMove}}" onPointerUp="{{discUp}}" onPointerCancel="{{discCancel}}" onClick="{{discClick}}" aria-label="{{sel.discLabel}}" style="position:absolute;left:385px;top:87px;width:300px;height:300px;border-radius:50%;border:none;padding:0;cursor:{{discCursor}};touch-action:none;pointer-events:{{discPE}};z-index:{{discZ}};background:{{sel.bg}};background-image:conic-gradient(from 200deg,rgba(255,255,255,0),rgba(255,255,255,.28) 12%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.22) 62%,rgba(255,255,255,0) 75%);box-shadow:{{discShadow}},inset 0 0 0 1px rgba(255,255,255,.3);opacity:{{discOp}};transform:{{discTf}};transition:{{discTr}};display:flex;align-items:center;justify-content:center">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/assets/557b4604daaa84daa6ad7dfcf3c15d5b.webp" alt="" draggable="false" style="position:absolute;inset:0;width:300px;height:300px;border-radius:50%;display:block;pointer-events:none"><span style="position:absolute;left:138px;top:138px;width:24px;height:24px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.7)"></span></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/assets/61eea6e851c973acdac3f6433c9c9f94.webp" alt="" draggable="false" style="position:absolute;inset:0;width:300px;height:300px;border-radius:50%;display:block;pointer-events:none"><span style="position:absolute;left:138px;top:138px;width:24px;height:24px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.7)"></span></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/assets/86ec03e832660e812e8e00111e049e34.webp" alt="" draggable="false" style="position:absolute;inset:0;width:300px;height:300px;border-radius:50%;display:block;pointer-events:none"><span style="position:absolute;left:138px;top:138px;width:24px;height:24px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.7)"></span></sc-if>
+<sc-if value="{{notU}}" hint-placeholder-val="{{ true }}">
+<span style="position:absolute;inset:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></span>
+<span style="position:absolute;top:50px;left:20px;right:20px;text-align:center;font-family:'Jersey 10',sans-serif;font-size:42px;line-height:.9;color:{{sel.fg}}">{{sel.upper}}</span>
+<span style="position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:2px;font-weight:700;color:{{sel.fg}};opacity:.85">PROJECT {{sel.num}} · {{sel.year}}</span>
+<span style="width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center"><span style="width:30px;height:30px;border-radius:50%;background:#121213;box-shadow:0 0 0 5px rgba(200,200,205,.8)"></span></span>
+</sc-if>
+<span class="iri" aria-hidden="true"></span>
+</button>
+
+<!-- front half: swings open from the right edge on its spine hinge -->
+<div class="cover" style="position:absolute;left:366px;top:0;width:342px;height:475px;transform:{{coverTf}};z-index:2">
+<div class="face" style="background:{{sel.case}};border-radius:4px 12px 12px 4px;box-shadow:inset 0 0 0 1px {{sel.caseEdge}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/assets/503c9cce6028ef053c54c314d2076f54.jpg" alt="uqlit DVD cover: now showing UQLIT, the website, special edition" style="position:absolute;left:8px;top:8px;width:326px;height:459px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/assets/38854f43660f12da952e8dece3796e39.jpg" alt="hope by hand DVD cover: Hope, made by hand." style="position:absolute;left:8px;top:8px;width:326px;height:459px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/assets/0910e3f7852e7631b64d748fc9792283.jpg" alt="hyphae DVD cover: now showing hyphae, hyphae space" style="position:absolute;left:8px;top:8px;width:326px;height:459px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{notU}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:8px;top:8px;width:326px;height:459px;background:{{sel.bg}};overflow:hidden;border-radius:2px">
+<div style="height:34px;background:{{sel.band}};display:flex;align-items:center;justify-content:space-between;padding:0 12px">
+<span style="font-size:15px;font-weight:800;font-style:italic;letter-spacing:2px;color:#fff">PROJECT</span>
+<span style="font-size:9px;font-weight:700;letter-spacing:2px;color:#fff;opacity:.85">ELLIE FENG · {{sel.num}}</span>
+</div>
+<div style="position:absolute;left:18px;top:52px;width:290px;height:226px;background:#fff;padding:6px;box-sizing:border-box;transform:rotate(-2deg);box-shadow:0 8px 16px rgba(0,0,0,.3)">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/assets/cb729eb62a7f9a7c2b75c1f7844e9199.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/assets/f4bb90452f4987771550ff2a477e0c05.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/assets/f06796c0298d402ab1fc381b2c52ebce.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></sc-if>
+<img src="/assets/1125be38ebe58e3c86f54ad9892d1d00.webp" alt="" style="position:absolute;left:96px;top:-16px;width:96px;height:30px;object-fit:contain;transform:rotate(4deg)">
+</div>
+<div style="position:absolute;left:18px;right:18px;top:296px;font-family:'Jersey 10',sans-serif;font-size:{{sel.coverZ}};line-height:.85;color:{{sel.fg}}">{{sel.upper}}</div>
+<div style="position:absolute;left:18px;right:18px;top:352px;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;line-height:1.15;color:{{sel.fg}}">{{sel.tag}}</div>
+<div style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:28px;height:28px;border-radius:4px;background:#151413;color:#FFD84D;display:flex;align-items:center;justify-content:center;font-size:15px">★</span><span style="font-size:9px;line-height:1.2;font-weight:600;color:{{sel.fg}}">my<br>work</span></span>
+<span style="font-size:9px;letter-spacing:1.5px;font-weight:700;color:{{sel.fg}};opacity:.85">{{sel.kindUp}} · {{sel.year}}</span>
+</div>
+</div>
+</sc-if>
+<div aria-hidden="true" style="position:absolute;left:8px;top:8px;width:326px;height:459px;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 55%);pointer-events:none"></div>
+</div>
+<div class="face" style="transform:rotateY(180deg);background:{{sel.case}};border-radius:12px 4px 4px 12px;box-shadow:inset 0 0 0 1px {{sel.caseEdge}}">
+<sc-if value="{{selU}}" hint-placeholder-val="{{ false }}"><img src="/assets/9df3136e6fb0a2764ae59395b2a4a522.jpg" alt="uqlit insert: scene selection, what's inside, special features. Designed and built by Ellie Feng" style="position:absolute;left:10px;top:10px;width:322px;height:455px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selB}}" hint-placeholder-val="{{ false }}"><img src="/assets/271def28194aafd175580770dfff63a9.jpg" alt="hope by hand insert: what's inside, five chapters of hope, special features" style="position:absolute;left:10px;top:10px;width:322px;height:455px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{selH}}" hint-placeholder-val="{{ false }}"><img src="/assets/c813cec504cc150ec1a7125aa5147d87.jpg" alt="hyphae insert: our three spaces, past events scene selection, community board" style="position:absolute;left:10px;top:10px;width:322px;height:455px;object-fit:cover;border-radius:2px;display:block"></sc-if>
+<sc-if value="{{notU}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:10px;top:10px;width:322px;height:455px;background:#F2EEE4;color:#151413;border-radius:2px;padding:20px 22px;box-sizing:border-box;display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:2px;font-weight:700;color:#6E675C">PROJECT · {{sel.num}}</div>
+<div style="font-family:'Jersey 10',sans-serif;font-size:46px;line-height:.85;margin-top:6px;color:{{sel.ink2}}">{{sel.upper}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;font-size:10px;font-weight:600">
+<span style="background:{{sel.bg}};color:{{sel.fg}};padding:3px 7px;border-radius:2px">{{sel.kind}}</span>
+<span style="background:#E2DDD2;padding:3px 7px;border-radius:2px">{{sel.year}}</span>
+</div>
+<div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;line-height:1.15;margin-top:10px;color:#2E2B27">{{sel.tag}}</div>
+<p style="margin:6px 0 0;font-size:12px;line-height:1.48;color:#2E2B27">{{sel.blurb}}</p>
+<div style="margin-top:auto;border-top:1px dashed #BDB6A8;padding-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:11px;line-height:1.4">
+<div><div style="color:#6E675C;font-weight:700;letter-spacing:1px;font-size:9px;margin-bottom:3px">SCENE SELECTION</div>
+<sc-for list="{{sel.scenes}}" as="sc" hint-placeholder-count="3"><div>{{sc.n}} {{sc.t}}</div></sc-for>
+</div>
+<div><div style="color:#6E675C;font-weight:700;letter-spacing:1px;font-size:9px;margin-bottom:3px">SPECIAL FEATURES</div>
+<sc-for list="{{sel.extras2}}" as="x" hint-placeholder-count="2"><div>{{x.t}}</div></sc-for>
+<div>{{sel.live}}</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+
+
+<button onClick="{{close}}" aria-label="Put the case back" style="position:absolute;left:690px;top:-18px;width:44px;height:44px;border-radius:50%;background:#FFFDF8;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.3)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#151413" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+
+<sc-if value="{{showDragHint}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:410px;top:500px;display:flex;align-items:center;gap:8px;pointer-events:none">
+<span style="background:#FFFDF8;color:#24201C;font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;padding:4px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap">{{dragHint}}</span>
+<svg width="74" height="44" viewBox="0 0 74 44" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8 C 30 2, 56 12, 68 38"/><path d="M59 33 L68 39 L71 28"/></svg>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+
+<!-- once a disc is playing, the way on to its case study -->
+<sc-if value="{{showPlay}}" hint-placeholder-val="{{ false }}">
+<a class="jelly {{curJ}} big pop2" href="{{curCs}}" style="position:absolute;left:1062px;top:716px;z-index:4"><span>read the case study</span></a>
+</sc-if>
+</div>
+</template>
+<script type="module">
+import { DCLogic, mount } from '/runtime.js';
+
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={open:null,phase:'front',peekOpen:false,playing:null,ejecting:null,tab:0,flying:false,drag:null,over:false,about:false,off:false,pull:null,fx:'0px',ret:null,ct:'rest',ctT:'none',held:null,top:false,cheer:false};this.g=null;if(typeof window!=='undefined'){const warm=()=>{for(const u of ['/assets/0910e3f7852e7631b64d748fc9792283.jpg','/assets/1125be38ebe58e3c86f54ad9892d1d00.webp','/assets/271def28194aafd175580770dfff63a9.jpg','/assets/36ba959e3f283bb49b978d7ab82b1449.jpg','/assets/38854f43660f12da952e8dece3796e39.jpg','/assets/503c9cce6028ef053c54c314d2076f54.jpg','/assets/557b4604daaa84daa6ad7dfcf3c15d5b.webp','/assets/61eea6e851c973acdac3f6433c9c9f94.webp','/assets/86ec03e832660e812e8e00111e049e34.webp','/assets/9df3136e6fb0a2764ae59395b2a4a522.jpg','/assets/c813cec504cc150ec1a7125aa5147d87.jpg','/assets/cb729eb62a7f9a7c2b75c1f7844e9199.jpg','/assets/cd463e3977d30de6e83109c53682c3ab.jpg','/assets/d12dac02f92b9a41fa1a2ee6073623c7.jpg','/assets/f06796c0298d402ab1fc381b2c52ebce.jpg','/assets/f4bb90452f4987771550ff2a477e0c05.jpg']){const im=new Image();im.src=u;im.decode&&im.decode().catch(()=>{});}};setTimeout(warm,1200);}if(typeof window!=='undefined')window.addEventListener('scroll',()=>{const v=window.scrollY>window.innerHeight*.8;if(v!==this.state.top)this.setState({top:v});},{passive:true});this.skip=false;this.fxs={};if(typeof window!=='undefined')setTimeout(()=>this.toys(),0);}
+  reduce(){return typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  projects(){return {
+    uqlit:{title:'uqlit',led:'UQLIT',num:'01',kind:'web design + build',year:'2026',bg:'#E890AC',case:'#E890AC',caseEdge:'#C9708F',caseDark:'#B4607E',band:'#7A2C45',fg:'#5A1430',ink2:'#A64563',screen:'#2B0F18',accent:'#F7B9C9',
+      tag:'A place to belong in tech.',
+      blurb:'UQLIT is more than a society, it’s a supportive community and a place to belong. In a male-dominated industry, we know how important it is for members to feel seen, valued and encouraged to explore their potential.',
+      scenes:[['no. 1','Community','Find your first mentors and your closest friends, in a place where you belong.'],['no. 2','Confidence','Feel seen, valued and encouraged to explore your potential.'],['no. 3','Industry','Connect with industry and learn from our industry representatives.']],
+      extras:['352 members this year','founded 2019, now entering our 9th year','EAIT Club of the Year winners, 2022 & 2025','25+ career and community events a year'],live:'live site: uqlit.com'},
+    hyphae:{title:'hyphae',led:'HYPHAE',num:'02',kind:'client work · studio_17',year:'2026',bg:'#B9A6E0',case:'#B9A6E0',caseEdge:'#9C87C9',caseDark:'#8B75BA',band:'#6F58A3',fg:'#2E1B47',ink2:'#5B3F86',screen:'#1B1230',accent:'#D9CCF5',
+      tag:'Nature figured out the perfect network long before we did.',
+      blurb:'A collective of highly ambitious and passionate young founders in Queensland. Hyphae is a founder-first social community. We form friendships over social experiences and cozy get togethers.',
+      scenes:[['01','social.','/ the community / invite or referral only monthly social hangouts.'],['02','reach.','/ connection to the broader ecosystem / events with VC’s, sponsors and broader communities.'],['03','impact.','/ social entrepreneurship / open to all soon-to-be-founders.']],
+      extras:['Hyphae x Airwallex, at Airwallex HQ, Brisbane','our community board: opportunities, events, asks, news and spotlights','whether you are new to entrepreneurship or an exited founder, there is a space for you','/hʌɪfə/, noun, plural'],live:'live site: hyphae.space'},
+    hbh:{title:'hope by hand',led:'HBH',num:'03',kind:'website design',year:'2026',bg:'#8A4B34',case:'#8A4B34',caseEdge:'#6E3826',caseDark:'#5C2D1E',band:'#272439',fg:'#FDFAEB',ink2:'#7F402F',screen:'#272439',accent:'#E9B8AA',
+      tag:'Hope, made by hand.',
+      blurb:'Hope by Hand is a charity that runs events where anyone can come along, sit down and make flowers by hand for children with cancer. Handmade flowers, picnics on the grass and a whole lot of people who care.',
+      scenes:[['01','Opportunities','A chance for people who need it most to move forward.'],['02','Resources','The tools and the helping hands to turn good intentions into action.'],['03','Support','So hope isn’t just a word. It’s something people can hold onto.']],
+      extras:['Paper Flowers','Pipe Cleaner Flowers','Made by hand, given with hope.','Meet the team: the people behind the petals'],live:'live site: hopebyhandcharity.org'}
+  };}
+  films(){
+    const AN="'Anton',sans-serif",OS="'Oswald',sans-serif",PF="'Playfair Display',serif",GV="'Great Vibes',cursive",AB="'Archivo Black',sans-serif",FR="'Fredoka',sans-serif";
+    const P=(t,f,z,c,l,g)=>({t,f,z,c,l:l||'0px',g:g||'none',k:g?'text':'border-box',x:g?'transparent':c});
+    const PG={r:'PG',rb:'#F2C200',rc:'#151413'},M={r:'M',rb:'#1E88E5',rc:'#fff'},G={r:'G',rb:'#43A047',rc:'#fff'},MA={r:'MA',rb:'#D32F2F',rc:'#fff'};
+    return {
+      meangirls:{m:'Mean Girls',bg:'linear-gradient(90deg,#FAFAFA,#D9DCDF)',house:'PLATINUM',hc:'#1E5BB8',hi:'italic',parts:[P('MEAN',AN,'12px','#A3A8AE','.5px'),P('GIRLS',AN,'12px','#C4C8CD','.5px')],...M},
+      myfairlady:{m:'My Fair Lady',bg:'#F7F5F3',parts:[P('My Fair Lady',PF,'11px','#C2185B')],...G},
+      bridget:{m:"Bridget Jones's Diary",bg:'#FAFAFA',parts:[P("BRIDGET JONES'S DIARY",OS,'9px','#E0457B','.3px')],...M},
+      soundofmusic:{m:'The Sound of Music',bg:'#FBFBFB',parts:[P('The Sound of Music',GV,'13px','#2E3D9E')],...G},
+      prada:{m:'The Devil Wears Prada',bg:'#F7F5F1',parts:[P('THE ',PF,'7px','#3A2E2E'),P('DEVIL',PF,'11px','#C62828'),P(' WEARS PRADA',PF,'8px','#3A2E2E')],...PG},
+      tiffany:{m:"Breakfast at Tiffany's",bg:'linear-gradient(90deg,#3E1A1F,#8E2A36 55%,#4E1C22)',hc:'#E8C9A0',parts:[P("Breakfast at Tiffany's",GV,'12px','#E8C9A0')],...PG},
+      sleeping:{m:'While You Were Sleeping',bg:'#FAFAFA',parts:[P('While You Were Sleeping',PF,'9px','#2B5BA8')],...PG},
+      babydriver:{m:'Baby Driver',bg:'#EEE7D6',parts:[P('BABY DRIVER',AN,'11px','#D32F2F','.5px')],...MA},
+      smith:{m:'Mr. & Mrs. Smith',bg:'#FAFAFA',parts:[P('Mr.',PF,'10px','#222'),P('&',PF,'11px','#D32F2F'),P('Mrs. Smith',PF,'10px','#222')],...M},
+      breakfastclub:{m:'The Breakfast Club',bg:'#FBFBFB',parts:[P('The Breakfast Club',FR,'10px','#D12E2E')],...M},
+      hairspray:{m:'Hairspray',bg:'#FBFBFB',parts:[P('HAIRSPRAY',AN,'12px','#E53935','1px','linear-gradient(180deg,#E53935,#FB8C00,#FDD835,#43A047,#1E88E5,#8E24AA)')],...PG},
+      satc:{m:'Sex and the City, season one',bg:'#141414',hc:'#fff',parts:[P('SEX AND THE CITY',PF,'9px','#E0457B'),P(' SEASON ONE',OS,'6px','#FFFFFF','.5px')],...MA},
+      oceans13:{m:"Ocean's Thirteen",bg:'#121212',hc:'#999',parts:[P("OCEAN'S ",OS,'10px','#E53935'),P('THIRTEEN',OS,'10px','#FFFFFF')],...PG},
+      nottinghill:{m:'Notting Hill',bg:'linear-gradient(90deg,#F3F5F8,#DDE4EB)',parts:[P('Notting Hill',PF,'11px','#2B5BA8')],...M},
+      prettywoman:{m:'Pretty Woman',bg:'#F6F1E2',parts:[P('PRETTY WOMAN',OS,'10px','#D4A21B','.5px')],...M},
+      easya:{m:'Easy A',bg:'#FFFFFF',parts:[P('easy',AB,'10px','#151515'),P('A',AB,'12px','#E02424')],...M},
+      oceans12:{m:"Ocean's Twelve",bg:'#F4F4F4',parts:[P("OCEAN'S ",OS,'10px','#151515'),P('TWELVE',OS,'10px','#D32F2F')],...M},
+      wind:{m:'Gone with the Wind',bg:'#FAFAFA',parts:[P('GONE WITH THE WIND',PF,'8px','#4C6B5A','1px')],...PG},
+      pride:{m:'Pride & Prejudice',bg:'#F7F6F1',parts:[P('PRIDE & PREJUDICE',PF,'7.5px','#6B6B6B','2px')],...G},
+      roman:{m:'Roman Holiday',bg:'linear-gradient(180deg,#F2F2F2 0 20%,#36A2DA 20%)',parts:[P('ROMAN HOLIDAY',OS,'10px','#FFFFFF','.5px')],...G}
+    };
+  }
+  full(id){const p=this.projects()[id];return {...p,spineBg:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),'+p.bg,coverZ:p.title.length>8?'44px':'56px',upper:p.title.toUpperCase(),kindUp:p.kind.toUpperCase(),scenes:p.scenes.map(s=>({n:s[0],t:s[1],d:s[2]})),extras:p.extras.map(t=>({t})),extras2:p.extras.slice(0,2).map(t=>({t})),discLabel:'Drag the '+p.title+' disc into the player, or press to put it in'};}
+  spine(e,x){
+    const s=this.state;const blank={t:'',f:'inherit',z:'1px',c:'transparent',l:'0px',g:'none',k:'border-box',x:'transparent'};
+    if(e.p){const p=this.projects()[e.p];
+      return {isProj:true,isFilm:false,isU:e.p==='uqlit',isH:e.p==='hyphae',isB:e.p==='hbh',label:'Open the '+p.title+' case (one of my projects)',title:p.title.toUpperCase(),fg:p.fg,
+        bg:'linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 40%,rgba(0,0,0,.18)),'+p.bg,
+        pull:s.pull===e.p?'translateY(6px) scale(1.12)':'none',op:((s.open===e.p&&s.ret!=='land')||s.playing===e.p)?'0.15':'1',
+        pick:()=>{if(this.state.pull||this.state.open||this.state.ret)return;this.ac();this.calm();const sp=this.spinePos(e.p)||{fx:Math.round(x-720),fy:268};this.fxs[e.p]=sp;if(this.reduce()){this.setState({open:e.p,phase:'open',ct:'rest',about:false});this.snap('open');return;}this.setState({pull:e.p,fx:sp.fx,fy:sp.fy,about:false});setTimeout(()=>{this.setState({open:e.p,phase:'front',pull:null,flying:false,drag:null,ct:'spine',ctT:'none'});setTimeout(()=>this.turnFront(),40);this.autoOpen(e.p);},380);}};}
+    const f=this.films()[e.f];const pp=f.parts;
+    return {isProj:false,isFilm:true,label:f.m+' (a film on Ellie’s shelf)',bg:f.bg,house:f.house||'DVD',hc:f.hc||'#8A8580',hi:f.hi||'normal',
+      p1:pp[0],p2:pp[1]||blank,p3:pp[2]||blank,rating:f.r,rb:f.rb,rc:f.rc,rd:f.rd||'none'};
+  }
+  spinePos(id){try{const p=this.projects()[id];const room=document.querySelector('[data-room]');const el=room&&room.querySelector('.spine.proj[aria-label="Open the '+p.title+' case (one of my projects)"]');const drop=room&&room.querySelector('[data-drop]');if(!el||!drop)return null;
+    // measure with the mouse parallax switched off for an instant, so a moved layer can't skew where the case goes
+    const Ls=[...room.querySelectorAll('.Lb,.Lm,.Lf')];const was=Ls.map(L=>[L.style.transition,L.style.transform]);for(const L of Ls){L.style.transition='none';L.style.transform='none';}
+    const rr=room.getBoundingClientRect();const k=rr.width/1440;const b=el.getBoundingClientRect();const d=drop.getBoundingClientRect();
+    Ls.forEach((L,n)=>{L.style.transform=was[n][1];void L.offsetWidth;L.style.transition=was[n][0];});
+    if(!k)return null;const cx=(b.left+b.width/2-rr.left)/k,cy=(b.top+b.height/2-rr.top)/k,dt=(d.top-rr.top)/k;return {fx:Math.round(cx-720),fy:Math.round(cy+8-(dt-342.5))};}catch(_){return null;}}
+  // hold the parallax still while a case is out, so the case and the shelf line up
+  calm(){if(typeof document==='undefined')return;for(const L of document.querySelectorAll('[data-room] .Lb,[data-room] .Lm,[data-room] .Lf'))L.style.transform='';}
+  turnFront(){this.setState({ct:'front',ctT:'transform .85s cubic-bezier(.3,.7,.2,1)'});setTimeout(()=>{if(this.state.ct==='front')this.setState({ct:'rest',ctT:'none'});},900);}
+  autoOpen(id){setTimeout(()=>{if(this.state.open!==id||this.state.phase!=='front')return;this.setState({phase:'opening'});this.snap('open');setTimeout(()=>{if(this.state.open===id&&this.state.phase==='opening')this.setState({phase:'open'});},950);},1150);}
+  insertNow(){const id=this.state.open;if(!id)return;this.setState({open:null,phase:'front',playing:id,tab:0,flying:false,drag:null,over:false,off:false});}
+  fly(){if(this.state.flying||this.state.phase!=='open')return;if(this.reduce()){this.insertNow();return;}this.setState({flying:true,drag:null});setTimeout(()=>this.insertNow(),720);}
+  eject(){
+    const s=this.state;if(!s.playing||s.ret)return;const id=s.playing;
+    const sp=this.spinePos(id)||this.fxs[id];
+    if(this.reduce()||!sp){this.setState({playing:null,ejecting:id,tab:0,off:false});setTimeout(()=>this.setState({ejecting:null}),1300);return;}
+    const T=(ms,f)=>setTimeout(f,ms);this.calm();this.fxs[id]=sp;
+    // 1. the case is just there, open, with the tray sliding out holding the disc
+    this.setState({playing:null,held:id,ret:'tray',open:id,phase:'open',ct:'rest',ctT:'none',pull:null,fx:sp.fx,fy:sp.fy,tab:0,off:false,flying:false,drag:null,over:false});
+    // 2. the disc lifts out of the tray and goes back into the case
+    T(650,()=>this.setState({ret:'at',held:null}));
+    T(700,()=>this.setState({ret:'fly'}));
+    // 3. the case closes, turns to its spine and slides back to its own spot on the shelf
+    T(1550,()=>this.setState({ret:'closing',phase:'front'}));
+    T(2420,()=>this.snap('close'));
+    T(2550,()=>{const q=this.spinePos(id)||sp;this.setState({ret:'turn',pull:id,fx:q.fx,fy:q.fy,ct:'front',ctT:'none'});setTimeout(()=>this.setState({ct:'spine',ctT:'transform .85s cubic-bezier(.5,0,.6,1)'}),40);});
+    T(3470,()=>this.setState({ret:'land'}));
+    T(3800,()=>this.setState({ret:null,open:null,ct:'rest',ctT:'none',pull:null}));
+  }
+  // ---------- little toys: peelable stickers, jelly physics, shiny discs, the screensaver ----------
+  toys(){
+    if(typeof window==='undefined'||typeof document==='undefined')return;
+    const room=document.querySelector('[data-room]');
+    if(!room||!room.querySelector('h1')){this._tt=(this._tt||0)+1;if(this._tt<80)setTimeout(()=>this.toys(),100);return;}
+    if(room.__toys)return;room.__toys=1;
+    const self=this,RM=this.reduce(),raf=f=>requestAnimationFrame(f);
+    const R=()=>room.getBoundingClientRect(),K=()=>(R().width/1440)||1;
+    const shift=()=>parseFloat(room.style.getPropertyValue('--shift'))||0;
+    const pt=(x,y)=>{const r=R(),k=r.width/1440||1;return [(x-r.left)/k,(y-r.top)/k];};
+    const mid=el=>{const b=el.getBoundingClientRect();return pt(b.left+b.width/2,b.top+b.height/2);};
+    const rotOf=el=>{const m=/rotate\((-?[\d.]+)deg\)/.exec(el.style.transform||'');return m?parseFloat(m[1]):0;};
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+    // ---- jelly physics: every jelly thing is a spring that squashes and stretches ----
+    const W=new Map();
+    const wob=el=>{let s=W.get(el);if(!s){s={a:0,v:0,k:360+Math.random()*140,d:7+Math.random()*3,b:1,on:false,vis:false,sc:false};W.set(el,s);}return s;};
+    const rest=(el,s)=>{const fk=el.style.getPropertyValue('--fk');el.style.scale=s.b!==1?'calc(var(--fk,1) * '+s.b.toFixed(4)+')':(fk?'var(--fk)':'');};
+    const put=(el,s)=>{const sy=(1+s.a)*s.b,sx=(1-s.a*.8)*s.b;el.style.scale='calc(var(--fk,1) * '+sx.toFixed(4)+') calc(var(--fk,1) * '+sy.toFixed(4)+')';};
+    let wr=0,wl=0,sv=0,lastY=window.scrollY,lastT=0;
+    const tick=t=>{wr=0;const dt=Math.min(.034,(t-(wl||t))/1000)||.016;wl=t;
+      if(t-lastT>70)sv*=Math.pow(.02,dt);
+      const tgt=RM?0:Math.min(.06,Math.abs(sv)*.000024);let live=Math.abs(sv)>4;
+      for(const [el,s] of W){
+        const g=(s.sc&&s.vis)?tgt:0;
+        for(let i=0;i<3;i++){const h=dt/3;s.v+=(-s.k*(s.a-g)-s.d*s.v)*h;s.a+=s.v*h;}
+        if(g===0&&Math.abs(s.a)<.0006&&Math.abs(s.v)<.005){if(s.on){s.a=0;s.v=0;s.on=false;el.__wob=0;rest(el,s);}continue;}
+        live=true;s.on=true;el.__wob=1;
+        if(el.classList.contains('rvp')&&!el.classList.contains('in'))continue;
+        put(el,s);
+      }
+      if(live)wr=raf(tick);else wl=0;
+    };
+    const go=()=>{if(!wr)wr=raf(tick);};
+    const kick=(el,v)=>{if(RM)return;const s=wob(el);s.v+=v;go();};
+    const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{const s=W.get(e.target);if(s)s.vis=e.isIntersecting;}),{rootMargin:'80px'}):null;
+    const jelly=el=>{const s=wob(el);s.sc=true;if(io)io.observe(el);else s.vis=true;};
+    room.querySelectorAll('h1 .bead,.bead,.jelly,.stk').forEach(el=>{if(!el.closest('[data-cord]'))jelly(el);});
+    addEventListener('scroll',()=>{const t=performance.now(),y=window.scrollY,dt=Math.max(8,t-(lastT||t-16));sv=sv*.55+((y-lastY)/dt*1000)*.45;lastY=y;lastT=t;go();},{passive:true});
+
+    // the jelly letters: one squashes, the ones beside it jiggle a bit less
+    const JL=[...room.querySelectorAll('h1 .bead')];
+    const boing=(i,p)=>JL.forEach((el,j)=>{const d=Math.abs(i-j),amt=[1,.55,.28,.12,.06][d]||0;setTimeout(()=>kick(el,-3.3*p*amt),d*55);});
+    JL.forEach((el,i)=>{el.addEventListener('pointerenter',()=>boing(i,1));el.addEventListener('pointerdown',()=>boing(i,1.7));});
+
+    // ---- peelable stickers ----
+    const LS='ef-stickers-dvds-1';
+    let saved={};try{saved=JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(_){saved={};}
+    const save=()=>{try{localStorage.setItem(LS,JSON.stringify(saved));}catch(_){}};
+    const board=document.createElement('div');board.setAttribute('data-board','');board.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9';room.appendChild(board);
+    let Z=1;
+    const fold=(p,c,L)=>{const w=p._w,h=p._h,f=p._f,fl=p._fl;
+      if(L<.6){f.style.clipPath='';fl.style.display='none';return;}
+      L=Math.min(L,Math.min(w,h)*.9);let a,b,m;
+      if(c==='br'){const q=w+h-L;a=[[0,0],[w,0],[w,h-L],[w-L,h],[0,h]];b=[[w,h-L],[w,h],[w-L,h]];m=[0,-1,-1,0,q,q];}
+      else if(c==='tl'){a=[[L,0],[w,0],[w,h],[0,h],[0,L]];b=[[0,0],[L,0],[0,L]];m=[0,-1,-1,0,L,L];}
+      else if(c==='tr'){const q=w-L;a=[[0,0],[w-L,0],[w,L],[w,h],[0,h]];b=[[w-L,0],[w,0],[w,L]];m=[0,1,1,0,q,-q];}
+      else{const q=L-h;a=[[0,0],[w,0],[w,h],[L,h],[0,h-L]];b=[[0,h-L],[0,h],[L,h]];m=[0,1,1,0,q,-q];}
+      const P=z=>'polygon('+z.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
+      f.style.clipPath=P(a);fl.style.clipPath=P(b);fl.style.transform='matrix('+m.map(v=>+v.toFixed(2)).join(',')+')';fl.style.display='block';};
+    const place=p=>{p.style.left=(p._cx-p._w/2).toFixed(1)+'px';p.style.top=(p._cy-p._h/2).toFixed(1)+'px';p.style.transform='rotate('+(p._r+p._tilt).toFixed(2)+'deg)';};
+    const PL=new Set();let pr=0,pl=0;
+    const ptick=t=>{pr=0;const dt=Math.min(.05,(t-(pl||t))/1000)||.016;pl=t;
+      for(const p of PL){p._L+=(p._Lt-p._L)*(1-Math.exp(-dt*(p._Lt>p._L?22:14)));if(!p._drag)p._tilt*=Math.exp(-dt*9);
+        fold(p,p._corner,p._L);place(p);
+        if(!p._drag&&Math.abs(p._L-p._Lt)<.4&&Math.abs(p._tilt)<.08){p._L=p._Lt;p._tilt=0;fold(p,p._corner,p._L);place(p);PL.delete(p);}}
+      if(PL.size)pr=raf(ptick);else pl=0;};
+    const pgo=p=>{PL.add(p);if(!pr)pr=raf(ptick);};
+    const mk=(src,w,h)=>{const p=document.createElement('div');p.setAttribute('data-peel','');p.style.cssText='position:absolute;width:'+w+'px;height:'+h+'px';
+      const f=new Image();f.src=src;f.alt='';f.draggable=false;f.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none';
+      const fw=document.createElement('div');fw.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(-1px -2px 2px rgba(60,40,20,.3))';
+      const fl=new Image();fl.src=src;fl.alt='';fl.draggable=false;fl.style.cssText='position:absolute;left:0;top:0;width:'+w+'px;height:'+h+'px;display:none;pointer-events:none;transform-origin:0 0;filter:brightness(0) invert(1) sepia(.2) brightness(.96)';
+      fw.appendChild(fl);p.append(f,fw);Object.assign(p,{_f:f,_fl:fl,_w:w,_h:h,_L:0,_Lt:0,_tilt:0,_r:0,_corner:'br',_drag:false});
+      p.addEventListener('pointerdown',e=>down(e,p));p.addEventListener('pointermove',move);p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+      p.addEventListener('dblclick',e=>{e.preventDefault();home(p,true);});
+      board.appendChild(p);jelly(p);return p;};
+    // a sticker's spot, kept apart from the window height when it's below the title page
+    const keep=p=>{const b=p._cy>886+shift();p._b=b;p._y0=b?p._cy-shift():p._cy;};
+    const record=p=>{keep(p);saved[p._home.key]={x:+p._cx.toFixed(1),y:+p._y0.toFixed(1),r:+p._r.toFixed(1),b:p._b?1:0};save();};
+    addEventListener('resize',()=>{for(const p of board.children){if(p._b){p._cy=p._y0+shift();place(p);}}});
+
+    // the page's own stickers and the sheet's
+    const homes=[...room.querySelectorAll('img.stk')].map((img,i)=>({img,key:'p'+i+'-'+(img.getAttribute('src')||'').slice(-8),page:true}));
+    const lift=(h,at)=>{const img=h.img;let w,hh,cx,cy,r,tilt=0;
+      if(h.page){const fk=parseFloat(img.style.getPropertyValue('--fk'))||1;w=img.offsetWidth*fk;hh=img.offsetHeight*fk;
+        if(!at){[cx,cy]=mid(img);r=rotOf(img);if(img.matches(':hover'))tilt=6-r;}
+        const ph=img.cloneNode(false);ph.className='stk-home';ph.alt='';ph.style.visibility='hidden';ph.style.pointerEvents='none';ph.style.scale=img.style.getPropertyValue('--fk')?'var(--fk)':'';
+        img.replaceWith(ph);h.ph=ph;}
+      else{w=img.offsetWidth;hh=img.offsetHeight;if(!at){[cx,cy]=mid(img);r=rotOf(img);}img.style.visibility='hidden';}
+      if(at){cx=at.x;cy=at.y+(at.b?shift():0);r=at.r;}
+      const p=mk(img.getAttribute('src'),w,hh);p._home=h;h.p=p;p._r=r;p._tilt=tilt;p._cx=cx;p._cy=cy;place(p);if(at)keep(p);return p;};
+    const backHome=h=>{if(h.page){if(h.ph){const ph=h.ph,im=h.img,fk=ph.style.getPropertyValue('--fk');im.style.translate=ph.style.translate;if(fk)im.style.setProperty('--fk',fk);else im.style.removeProperty('--fk');im.style.scale=fk?'var(--fk)':'';ph.replaceWith(im);h.ph=null;}}else h.img.style.visibility='';};
+    const home=(p,anim)=>{const h=p._home;if(!h||p._going)return;p._going=true;delete saved[h.key];save();
+      const done=()=>{backHome(h);W.delete(p);if(io)io.unobserve(p);PL.delete(p);p.remove();h.p=null;kick(h.img,-2.6);};
+      if(!anim||RM){done();return;}
+      const tgt=h.page?h.ph:h.img;const [tx,ty]=mid(tgt);const tr=rotOf(tgt);const fk=h.page?(parseFloat(h.ph.style.getPropertyValue('--fk'))||1):1;
+      const ts=(tgt.offsetWidth*fk)/p._w||1;const x0=p._cx,y0=p._cy,r0=p._r+p._tilt,s0=wob(p).b;p._tilt=0;p.classList.add('up');p.style.zIndex=++Z;p._Lt=Math.min(p._w,p._h)*.3;pgo(p);
+      const t0=performance.now(),ms=600;
+      const st=t=>{const u=Math.min(1,(t-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+        p._cx=x0+(tx-x0)*e;p._cy=y0+(ty-y0)*e-Math.sin(Math.PI*u)*46;p._r=r0+(tr-r0)*e;const s=wob(p);s.b=s0+(ts-s0)*e;if(!s.on)rest(p,s);place(p);
+        if(u>.78)p._Lt=0;if(u<1)raf(st);else setTimeout(done,90);};
+      raf(st);};
+    let dr=null;
+    const down=(e,p)=>{if(e.button!==0||dr)return;e.preventDefault();e.stopPropagation();try{p.setPointerCapture(e.pointerId);}catch(_){}
+      const [x,y]=pt(e.clientX,e.clientY);const a=-(p._r+p._tilt)*Math.PI/180,dx=x-p._cx,dy=y-p._cy;
+      const lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);p._corner=(ly<0?'t':'b')+(lx<0?'l':'r');
+      dr={p,id:e.pointerId,x0:x,y0:y,cx:p._cx,cy:p._cy,px:x,pt:performance.now(),moved:false};
+      p._drag=true;p.classList.add('up');p.style.zIndex=++Z;p.style.cursor='grabbing';p._Lt=RM?0:Math.min(p._w,p._h)*.42;pgo(p);kick(p,2.4);};
+    const move=e=>{if(!dr||e.pointerId!==dr.id)return;const p=dr.p;const [x,y]=pt(e.clientX,e.clientY);const dx=x-dr.x0,dy=y-dr.y0;
+      if(!dr.moved&&Math.hypot(dx,dy)<4)return;dr.moved=true;const t=performance.now();
+      const vx=(x-dr.px)/Math.max(4,t-dr.pt)*16;dr.px=x;dr.pt=t;if(!RM)p._tilt+=(clamp(vx*1.1,-14,14)-p._tilt)*.22;
+      p._cx=dr.cx+dx;p._cy=dr.cy+dy;place(p);};
+    const up=e=>{if(!dr||e.pointerId!==dr.id)return;const d=dr,p=d.p;dr=null;try{p.releasePointerCapture(e.pointerId);}catch(_){}
+      p._drag=false;p.classList.remove('up');p.style.cursor='';p._Lt=0;pgo(p);kick(p,-3.6);
+      if(d.moved){p._fresh=false;record(p);}else if(p._fresh){p._fresh=false;home(p,false);}};
+    const grab=(e,h)=>{if(e.button!==0||dr||h.p)return;e.preventDefault();const p=lift(h,null);p._fresh=true;down(e,p);};
+    homes.forEach(h=>h.img.addEventListener('pointerdown',e=>grab(e,h)));
+    room.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.stk,[data-peel]'))e.preventDefault();});
+    // put back the stickers this visitor moved last time
+    const ready=img=>img.complete&&img.naturalWidth?Promise.resolve():new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});setTimeout(r,4000);});
+    const all=homes.filter(h=>saved[h.key]);
+    Promise.all(all.map(h=>ready(h.img))).then(()=>all.forEach(h=>{if(!h.p&&h.img.offsetWidth)lift(h,saved[h.key]);}));
+
+    // ---- shiny discs: the rainbow follows the light (your cursor) round the disc ----
+    addEventListener('pointermove',e=>{for(const d of room.querySelectorAll('.iri')){const b=d.getBoundingClientRect();if(!b.width)continue;
+      const cx=b.left+b.width/2,cy=b.top+b.height/2,ang=Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI;
+      d.style.setProperty('--ang',(ang+48).toFixed(1)+'deg');
+      d.style.setProperty('--lx',(50+clamp((e.clientX-cx)/b.width,-1,1)*34).toFixed(1)+'%');d.style.setProperty('--ly',(50+clamp((e.clientY-cy)/b.height,-1,1)*34).toFixed(1)+'%');}},{passive:true});
+
+    // ---- the screensaver: a minute of nothing and the display bounces the ef logo ----
+    const sv2=room.querySelector('[data-saver]'),logo=sv2&&sv2.querySelector('img');
+    if(sv2&&logo){
+      const LW=540,LH=300,V=88,HUE=[0,48,110,170,235,300];
+      let on=false,sr=0,sl=0,q=0,hue=0,idle=0,lastWake=0;
+      const tri=(v,L)=>{const m=((v%(2*L))+2*L)%(2*L);return m<=L?m:2*L-m;};
+      const draw=()=>{logo.style.transform='translate('+tri(q,LW).toFixed(1)+'px,'+tri(q,LH).toFixed(1)+'px)';};
+      const burst=()=>{const cols=['#FFC0E5','#A9DBD1','#F1E1A8','#E2B9EB','#BBD0EE'];const x=tri(q,LW)+70,y=tri(q,LH)+62;
+        for(let i=0;i<16;i++){const s=document.createElement('span');const c=cols[i%cols.length],a=Math.random()*Math.PI*2,r=60+Math.random()*90;
+          s.textContent=i%3?'●':'★';s.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;font-size:'+(10+Math.random()*12)+'px;color:'+c+';pointer-events:none;line-height:1';sv2.appendChild(s);
+          s.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(calc(-50% + '+(Math.cos(a)*r).toFixed(0)+'px),calc(-50% + '+(Math.sin(a)*r).toFixed(0)+'px)) scale(1)',opacity:0}],{duration:1100+Math.random()*400,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove();}};
+      const cheer=()=>{self.setState({cheer:true});clearTimeout(self._ch);self._ch=setTimeout(()=>self.setState({cheer:false}),2600);burst();
+        logo.animate([{scale:'1'},{scale:'1.18'},{scale:'1'}],{duration:420,iterations:3});
+        room.querySelectorAll('h1 .bead').forEach((b,i)=>b.animate([{translate:'0 0',rotate:'0deg'},{translate:'0 -34px',rotate:(i%2?-14:14)+'deg',offset:.38},{translate:'0 5px',rotate:'0deg',offset:.72},{translate:'0 0',rotate:'0deg'}],{duration:640,delay:i*70,easing:'ease-out',iterations:3}));};
+      const st=t=>{sr=0;if(!on)return;const dt=Math.min(.05,(t-(sl||t))/1000);sl=t;const q0=q;q+=V*dt;
+        const bx=Math.floor(q/LW)!==Math.floor(q0/LW),by=Math.floor(q/LH)!==Math.floor(q0/LH);
+        if(bx||by){hue=(hue+1)%HUE.length;logo.style.filter='hue-rotate('+HUE[hue]+'deg)';}
+        if(bx&&by)cheer();
+        draw();sr=raf(st);};
+      const sleep=()=>{if(document.hidden){idle=setTimeout(sleep,5000);return;}on=true;sv2.style.transition='opacity .9s';sv2.style.visibility='visible';sv2.style.opacity='1';
+        // start so the first exact corner comes 10 to 20 seconds in (and then every 30 or so)
+        q=2700*4-V*(10+Math.random()*10);hue=0;logo.style.filter='';
+        if(RM){logo.style.transform='translate(270px,150px)';return;}draw();sl=0;if(!sr)sr=raf(st);};
+      const wake=()=>{const t=performance.now();if(!on&&t-lastWake<400)return;lastWake=t;clearTimeout(idle);idle=setTimeout(sleep,60000);
+        if(on){on=false;sv2.style.transition='opacity .25s,visibility 0s linear .25s';sv2.style.opacity='0';sv2.style.visibility='hidden';}};
+      ['pointermove','pointerdown','keydown','wheel','scroll','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true,capture:true}));
+      wake();
+    }
+  }
+  // the case's soft plastic snap: a click of filtered noise over a little low tock
+  ac(){try{if(typeof window==='undefined')return null;if(!this._ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this._ac=new A();}if(this._ac.state==='suspended')this._ac.resume();return this._ac;}catch(_){return null;}}
+  snap(kind){
+    const c=typeof document!=='undefined'&&document.querySelector('[data-room] .case');
+    if(c&&c.animate&&!this.reduce())c.animate([{scale:'1'},{scale:kind==='open'?'1.022 0.978':'0.986 1.012',offset:.22},{scale:kind==='open'?'0.992 1.008':'1.006 0.995',offset:.6},{scale:'1'}],{duration:340,easing:'ease-out'});
+    const ac=this._ac;if(!ac||ac.state!=='running')return;
+    try{const t=ac.currentTime+.004,out=ac.createGain();out.gain.value=kind==='open'?.32:.24;out.connect(ac.destination);
+      const n=ac.createBuffer(1,Math.floor(ac.sampleRate*.035),ac.sampleRate),ch=n.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,5);
+      const src=ac.createBufferSource();src.buffer=n;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=kind==='open'?2800:2000;bp.Q.value=1.1;src.connect(bp).connect(out);src.start(t);
+      const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='open'?340:250,t);o.frequency.exponentialRampToValueAtTime(110,t+.06);
+      og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.55,t+.004);og.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(og).connect(out);o.start(t);o.stop(t+.11);}catch(_){}
+  }
+  // the pull cord back to the top
+  cordSpring(c,from,then){const t0=performance.now();const st=t=>{const u=(t-t0)/1000;const d=from*Math.exp(-u*9)*Math.cos(u*22);c.style.bottom=(34-d).toFixed(1)+'px';if(u<.7&&c.isConnected)requestAnimationFrame(st);else c.style.bottom='34px';};requestAnimationFrame(st);if(then)setTimeout(then,120);}
+  cordGo(c,d){window.scrollTo({top:0,behavior:'smooth'});this.cordSpring(c,d,()=>{if(c.animate)c.animate([{transform:'translateY(0)'},{transform:'translateY(-26px)',offset:.2},{transform:'translateY(-105%)'}],{duration:650,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});});
+    // if the scroll got stopped part way, drop the cord back in
+    setTimeout(()=>{if(c.isConnected){c.getAnimations().forEach(a=>a.cancel());c.style.animation='none';void c.offsetWidth;c.style.animation='';}},1600);}
+  renderVals(){
+    const s=this.state;const P=this.projects();
+    const A=['meangirls','*hyphae','bridget','prada','tiffany','*uqlit','babydriver','breakfastclub'];
+    const B=['hairspray','nottinghill','*hbh','easya','pride','roman'];
+    const map=(L,x0)=>L.map((k,i)=>this.spine(k[0]==='*'?{p:k.slice(1)}:{f:k},x0+(i*18+7.5)*1.333));
+    const AB=A.concat(B);const shelf=map(AB,168);
+    const CS={uqlit:{cs:'/uqlit/',j:'j-pink'},hyphae:{cs:'/hyphae/',j:'j-lilac'},hbh:{cs:'/hope-by-hand/',j:'j-blue'}};
+    const index=['uqlit','hyphae','hbh'].map(id=>{const sp=shelf[AB.indexOf('*'+id)];const p=P[id];const W={uqlit:['https://uqlit.com/','uqlit.com'],hyphae:['https://www.hyphae.space/home','hyphae.space'],hbh:['https://hopebyhandcharity.org/','hopebyhandcharity.org']}[id];return {...CS[id],csl:p.title+' case study',num:p.num,title:p.title,kind:p.kind,year:p.year,bg:p.bg,url:W[0],host:W[1],label:'Open the '+p.title+' case',pick:sp.pick};});
+    const blank={spineBg:'#000',case:'#0E0E0F',caseEdge:'#29292C',caseDark:'#151517',coverZ:'56px',title:'',upper:'',bg:'#000',band:'#000',fg:'#fff',ink2:'#000',kind:'',kindUp:'',year:'',tag:'',blurb:'',live:'',num:'',discLabel:'',scenes:[],extras:[],extras2:[],screen:'#000',accent:'#fff'};
+    const sel=s.open?this.full(s.open):blank;
+    const cur=s.playing?this.full(s.playing):blank;
+    const d=s.drag;const isOpen=s.phase==='open';
+    let discTf='none',discTr='transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .2s';
+    const TRAY='translate(32px,442px) perspective(1300px) rotateX(-50.5deg) scale(.464)';
+    if(s.flying){discTf=TRAY;discTr='transform .72s cubic-bezier(.5,0,.3,1)';}
+    else if(s.held||s.ret==='at'){discTf=TRAY;discTr='none';}
+    else if(s.ret==='fly'){discTf='none';discTr='transform .75s cubic-bezier(.4,0,.2,1)';}
+    else if(d&&s.over){discTf='translate('+d.dx+'px,'+d.dy+'px) perspective(1300px) rotateX(-68deg) scale(.6)';discTr='transform .15s ease-out';}
+    else if(d){discTf='translate('+d.dx+'px,'+d.dy+'px) scale(.78) rotate('+(d.dx*0.3).toFixed(1)+'deg)';discTr='transform .15s ease-out';}
+    if(s.phase==='opening')discTr+=',opacity 0s linear .32s';
+    const inTray=s.playing||s.ejecting||s.held;const rest=!s.ct||s.ct==='rest';
+    return {
+      
+      look:e=>{if(this.reduce())return;if(this.state.open||this.state.ret||this.state.pull||this.state.held){this.calm();return;}const el=e.currentTarget;const r=el.getBoundingClientRect();if(!r.width)return;this.mxy=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;const [x,y]=this.mxy;for(const L of el.querySelectorAll('.Lb,.Lm,.Lf')){const k=L.classList.contains('Lb')?[-12,-8]:L.classList.contains('Lm')?[7,5]:[16,11];L.style.transform='translate('+(x*k[0]).toFixed(1)+'px,'+(y*k[1]).toFixed(1)+'px)';}});},
+      shelf,index,curCs:s.playing?CS[s.playing].cs:'/',curJ:s.playing?CS[s.playing].j:'',
+      cordDown:e=>{const h=e.currentTarget,c=h.closest('[data-cord]');if(!c||this.reduce())return;try{h.setPointerCapture(e.pointerId);}catch(_){}const r=document.querySelector('[data-room]').getBoundingClientRect();this.cg={y:e.clientY,k:(r.width/1440)||1,c,d:0,id:e.pointerId,moved:false};},
+      cordMove:e=>{const g=this.cg;if(!g||e.pointerId!==g.id)return;const raw=Math.max(0,(e.clientY-g.y)/g.k);if(raw>3)g.moved=true;g.d=120*(1-Math.exp(-raw/120));g.c.style.bottom=(34-g.d).toFixed(1)+'px';},
+      cordUp:e=>{const g=this.cg;if(!g||e.pointerId!==g.id)return;this.cg=null;try{e.currentTarget.releasePointerCapture(e.pointerId);}catch(_){}if(!g.moved)return;this.cskip=true;if(g.d>34)this.cordGo(g.c,g.d);else this.cordSpring(g.c,g.d);},
+      cordClick:e=>{if(this.cskip){this.cskip=false;return;}const c=e.currentTarget.closest('[data-cord]');if(this.reduce()||!c){window.scrollTo({top:0,behavior:'auto'});return;}const t0=performance.now();const st=t=>{const u=Math.min(1,(t-t0)/150);c.style.bottom=(34-26*Math.sin(u*Math.PI/2)).toFixed(1)+'px';if(u<1)requestAnimationFrame(st);else this.cordGo(c,26);};requestAnimationFrame(st);},toTop:()=>window.scrollTo({top:0,behavior:this.reduce()?'auto':'smooth'}),
+      caseOpen:!!s.open,sel,caseTf:rest?'none':(s.ct==='spine'?'translate('+((s.fx||0)+13)+'px,'+(s.fy==null?268:s.fy)+'px) perspective(2200px) scale(.635) rotateY(90deg)':'translate(0px,0px) perspective(2200px) scale(1) rotateY(0deg)'),caseTr:s.ctT||'none',caseTs:rest?'flat':'preserve-3d',caseP:rest?'2200px':'none',discOp:(s.held||(s.phase==='front'&&s.ret!=='closing'))?'0':'1',innerVis:(s.phase==='front'&&s.ret!=='closing')?'hidden':'visible',
+      selU:s.open==='uqlit',selH:s.open==='hyphae',selB:s.open==='hbh',
+      coverTf:(s.phase==='opening'||isOpen)?'translateZ(3px) rotateY(-180deg)':'translateZ(3px) rotateY(0deg)',
+      caseShift:(s.phase==='opening'||isOpen)?'164px':'0px',
+      notU:!!s.open&&s.open!=='uqlit'&&s.open!=='hyphae'&&s.open!=='hbh',trayU:inTray==='uqlit',trayH:inTray==='hyphae',trayB:inTray==='hbh',trayOther:!!inTray&&inTray!=='uqlit'&&inTray!=='hyphae'&&inTray!=='hbh',
+      discPE:(isOpen&&!s.ret)?'auto':'none',discZ:isOpen?'3':'1',
+      showDragHint:isOpen&&!s.ret,
+      showIdle:!s.playing&&!s.off,showPlay:!!s.playing&&!s.off,showOff:s.off,cur,
+      isUqlit:s.playing==='uqlit',isHyphae:s.playing==='hyphae',isHbh:s.playing==='hbh',
+      tabSite:s.tab===0,tabScenes:s.tab===1,tabExtras:s.tab===2,
+      knobDeg:(s.tab*120)+'deg',
+      channel:()=>{if(s.playing)this.setState({tab:(s.tab+1)%3,off:false});},
+      power:()=>this.setState({off:!s.off}),
+      led:s.cheer?'CORNER!':s.flying?'LOADING':(s.ejecting||['pull','emerge','tray','at','fly'].includes(s.ret))?'EJECT':s.playing?'PLAYING '+P[s.playing].title.toUpperCase():(isOpen?'OPEN':'NO DISC'),
+      ledCls:(s.playing&&!s.ejecting&&!s.cheer)?'mq':'',ledJust:(s.playing&&!s.ejecting&&!s.cheer)?'flex-start':'center',
+      ledCol:s.off?'#E0483E':(s.playing?'#7CFF9B':'#F2B33D'),
+      playerHint:isOpen?(s.over?'LET GO, IT LANDS IN THE TRAY ↓':'DRAG THE DISC IN HERE ↓'):(s.playing?'NOW PLAYING · RED BUTTON TO EJECT':'THE PLAYER'),
+      dropRing:s.over?'inset 0 0 0 3px #7CC4FF,0 0 40px rgba(124,196,255,.55)':((isOpen&&!s.ret)?'inset 0 0 0 2px rgba(124,196,255,.55)':'0 0 0 0 transparent'),
+      trayY:(isOpen||s.ejecting)?'14px':'0px',trayS:(isOpen||s.ejecting)?'1':'0.05',trayOp:(isOpen||s.ejecting)?'1':'0',
+      trayHasDisc:!!inTray,trayDisc:inTray?P[inTray].bg:'#000',
+      dragHint:s.over?'let go to drop it in':(s.drag?'into the player':'drag the disc into the player'),
+      discTf,discTr,discCursor:d?'grabbing':'grab',
+      discShadow:d?'0 30px 40px rgba(0,0,0,.55)':'0 4px 12px rgba(0,0,0,.5)',
+      discDown:e=>{if(s.flying||!isOpen)return;const el=e.currentTarget;try{el.setPointerCapture(e.pointerId);}catch(_){}const room=el.closest('[data-room]');const rr=room?room.getBoundingClientRect():null;this.g={x:e.clientX,y:e.clientY,k:(rr&&rr.width)?rr.width/1440:1,room,moved:false};this.setState({drag:{dx:0,dy:0},over:false});},
+      discMove:e=>{const g=this.g;if(!g)return;const dx=(e.clientX-g.x)/g.k,dy=(e.clientY-g.y)/g.k;if(Math.abs(dx)+Math.abs(dy)>6)g.moved=true;let over=false;const t=g.room&&g.room.querySelector('[data-drop]');if(t){const r=t.getBoundingClientRect();over=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}this.setState({drag:{dx:Math.round(dx),dy:Math.round(dy)},over});},
+      discUp:e=>{const g=this.g;if(!g)return;this.g=null;try{e.currentTarget.releasePointerCapture(e.pointerId);}catch(_){}this.skip=true;if(!g.moved||this.state.over){this.fly();}else{this.setState({drag:null,over:false});}},
+      discCancel:()=>{this.g=null;this.setState({drag:null,over:false});},
+      discClick:()=>{if(this.skip){this.skip=false;return;}this.fly();},
+      close:()=>this.setState({open:null,phase:'front',peekOpen:false,flying:false,drag:null,over:false}),
+      eject:()=>{this.ac();this.eject();},
+      aboutOpen:s.about,openAbout:()=>this.setState({about:true}),closeAbout:()=>this.setState({about:false})
+    };
+  }
+}
+
+const app = document.getElementById('app');
+mount(Component, document.getElementById('tpl'), app);
+if (innerWidth < 700) location.replace('/ipod/');
+function fit() {
+  // the whole shelf, screen and player stay in view, however short the window
+  const w = document.documentElement.clientWidth;
+  const z = Math.min(w / 1440, Math.max(560, innerHeight) / 900);
+  app.style.zoom = z;
+  app.style.marginLeft = Math.max(0, (w / z - 1440) / 2) + 'px';
+  document.body.style.backgroundSize = 22 * z + 'px ' + 22 * z + 'px';
+}
+fit();
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
