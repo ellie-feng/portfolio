@@ -14,10 +14,12 @@ a{color:#24201C}a:hover{color:#A64563}
 .bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1);will-change:transform}
 .bead:not(.jl):hover{transform:translateY(-10px) rotate(16deg)!important}
 .jl{cursor:pointer}
-.pxn{font-family:'Jersey 10',sans-serif;font-size:38px;line-height:1;letter-spacing:1px;display:flex;align-items:flex-end;cursor:default}
-.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.5px var(--s);text-shadow:0 2px 0 var(--s);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.pxn:hover span{transform:translateY(-5px)}
-.pxn span:nth-child(2){transition-delay:0.03s}.pxn span:nth-child(3){transition-delay:0.06s}.pxn span:nth-child(4){transition-delay:0.09s}.pxn span:nth-child(5){transition-delay:0.12s}.pxn span:nth-child(6){transition-delay:0.15s}.pxn span:nth-child(7){transition-delay:0.18s}.pxn span:nth-child(8){transition-delay:0.21s}.pxn span:nth-child(9){transition-delay:0.24s}.pxn span:nth-child(10){transition-delay:0.27s}
+.pxn{--n:.244px;display:inline-flex;align-items:flex-end;gap:calc(4*var(--n));text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pxn{position:relative}.pxn::before{content:'';position:absolute;inset:-12px}
+.pxn img{display:block;flex:none;transition:translate .35s cubic-bezier(.3,1.8,.5,1)}
+.pxn:hover img,.pxn:active img{translate:0 -4px}
+.pxn img:nth-child(2){transition-delay:.03s}.pxn img:nth-child(3){transition-delay:.06s}.pxn img:nth-child(4){transition-delay:.09s}.pxn img:nth-child(5){transition-delay:.12s}
+@media (prefers-reduced-motion: reduce){.pxn img{transition:none}}
 .bx{animation:bx 6.2s linear infinite alternate}.by{animation:by 4.1s linear infinite alternate}
 @keyframes bx{from{transform:translateX(0)}to{transform:translateX(524px)}}
 @keyframes by{from{transform:translateY(0)}to{transform:translateY(255px)}}
@@ -129,10 +131,8 @@ h1 .bead:nth-child(8){animation-delay:0.95s}
 /* the pull cord drops in, then sways a little */
 .cord{transform-origin:50% 0;animation:cordin 1s cubic-bezier(.3,1.35,.5,1) backwards,sway 5s ease-in-out 1s infinite alternate}
 @keyframes cordin{from{transform:translateY(-100%)}}@keyframes sway{from{rotate:-.45deg}to{rotate:.45deg}}
-@media (prefers-reduced-motion: reduce){.cord{animation:none}.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover,.pxn span{transition:none}}
+@media (prefers-reduced-motion: reduce){.cord{animation:none}.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover{transition:none}}
 .big{font-size:16px!important;padding:12px 24px!important}
-.pxn{font-family:'Jersey 10',sans-serif;font-size:38px;line-height:1;letter-spacing:1px;display:inline-flex;align-items:flex-end;text-decoration:none}
-.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.5px var(--s);text-shadow:0 2px 0 var(--s)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:20px}
 .navb{display:flex;align-items:center;gap:14px}
 </style>
@@ -151,7 +151,7 @@ h1 .bead:nth-child(8){animation-delay:0.95s}
 <template id="tpl">
 <div data-room onMouseMove="{{look}}" style="width:1440px;height:900px;position:relative;font-family:'Instrument Sans',sans-serif;color:#24201C;">
 <div style="position:absolute;left:160px;top:0;width:1120px;z-index:3"><header class="nav">
-<a class="pxn" href="/" aria-label="Ellie Feng, home"><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="--f:#E2B9EB;--s:#B784C6">L</span><span style="--f:#FFE38A;--s:#D9B04A">L</span><span style="--f:#A9DBD1;--s:#6FB3A4">I</span><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="width:12px"></span><span style="--f:#B9D7F5;--s:#7FA9D6">F</span><span style="--f:#FFD0A8;--s:#E09A66">E</span><span style="--f:#C9E6A6;--s:#90BD68">N</span><span style="--f:#E2B9EB;--s:#B784C6">G</span></a>
+<a class="pxn" href="/" aria-label="Ellie Feng, home"><img src="/assets/3314adb0b2a318051d69f56bc9d5278e.png" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-6deg)"><img src="/assets/a8cdd67766a78906da0a21204f7c8145.png" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(4deg)"><img src="/assets/fcd763e2033b760f5652a9e313200729.png" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(-3deg)"><img src="/assets/7eff90b4385432044a441f60c95b0a9d.png" alt="" style="width:calc(45*var(--n));height:calc(95.6*var(--n));transform:rotate(7deg)"><img src="/assets/bed24b8aaf68f0ce4e777f12ea232c4a.png" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-4deg)"></a>
 <nav class="navb" aria-label="Main"><a class="jelly j-lilac" href="/#about"><span>about</span></a><a class="jelly j-pink" href="/#projects"><span>projects</span></a><a class="jelly j-mint" href="/ellie-feng-resume.pdf" download="Ellie Feng resume.pdf"><span>resumé</span></a></nav>
 </header></div>
 <div class="rv" style="position:absolute;left:160px;top:100px;text-align:left">
@@ -421,7 +421,7 @@ h1 .bead:nth-child(8){animation-delay:0.95s}
 </div>
 <div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;line-height:1.15;margin-top:10px;color:#2E2B27">{{sel.tag}}</div>
 <p style="margin:6px 0 0;font-size:12px;line-height:1.48;color:#2E2B27">{{sel.blurb}}</p>
-<div style="margin-top:auto;border-top:1px dashed #BDB6A8;padding-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:11px;line-height:1.4">
+<div style="margin-top:auto;border-top:1px dashed #B0A591;padding-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:11px;line-height:1.4">
 <div><div style="color:#6E675C;font-weight:700;letter-spacing:1px;font-size:9px;margin-bottom:3px">SCENE SELECTION</div>
 <sc-for list="{{sel.scenes}}" as="sc" hint-placeholder-count="3"><div>{{sc.n}} {{sc.t}}</div></sc-for>
 </div>
@@ -791,6 +791,31 @@ class Component extends DCLogic {
 
 const app = document.getElementById('app');
 mount(Component, document.getElementById('tpl'), app);
+// The phone and desktop versions are separate pages. When the window is resized
+// past 700px, go to the other one, at the same section of the page.
+function swapAt(other, phone) {
+  const fits = () => matchMedia('(min-width:700px)').matches !== phone;
+  let at = '', timer;
+  addEventListener('scroll', () => {
+    if (!fits()) return;  // mid-resize: keep the section from before
+    const S = document.scrollingElement;
+    at = '';
+    for (const id of ['about', 'projects', 'contact']) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < innerHeight * 0.4) at = '#' + id;
+    }
+    if (at && document.getElementById('contact') && S.scrollTop + innerHeight > S.scrollHeight - 4) at = '#contact';
+  }, { passive: true });
+  addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      // a phone turned on its side stays on the phone page
+      if (fits() || (phone && Math.min(screen.width, screen.height) < 500)) return;
+      location.replace(other + at);
+    }, 150);
+  });
+}
+swapAt('/ipod/', false);
 if (innerWidth < 700) location.replace('/ipod/');
 function fit() {
   // the whole shelf, screen and player stay in view, however short the window

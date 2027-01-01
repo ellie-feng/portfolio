@@ -113,11 +113,13 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 .tray{transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .3s}
 .knob{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .pop2{animation:pop .4s cubic-bezier(.3,1.3,.5,1)}@keyframes pop{from{transform:translateY(30px) scale(.9);opacity:0}}
-.pxn{font-family:'Jersey 10',sans-serif;font-size:27px;line-height:1;letter-spacing:.5px;display:flex;align-items:flex-end;cursor:default;-webkit-tap-highlight-color:transparent}
-.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.2px var(--s);text-shadow:0 1.5px 0 var(--s);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.pxn:hover span,.pxn:active span{transform:translateY(-4px)}
-.pxn span:nth-child(2){transition-delay:0.03s}.pxn span:nth-child(3){transition-delay:0.06s}.pxn span:nth-child(4){transition-delay:0.09s}.pxn span:nth-child(5){transition-delay:0.12s}.pxn span:nth-child(6){transition-delay:0.15s}.pxn span:nth-child(7){transition-delay:0.18s}.pxn span:nth-child(8){transition-delay:0.21s}.pxn span:nth-child(9){transition-delay:0.24s}.pxn span:nth-child(10){transition-delay:0.27s}
-@media (prefers-reduced-motion: reduce){.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover,.pxn span{transition:none}}
+.pxn{--n:.175px;display:inline-flex;align-items:flex-end;gap:calc(4*var(--n));text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pxn{position:relative}.pxn::before{content:'';position:absolute;inset:-12px}
+.pxn img{display:block;flex:none;transition:translate .35s cubic-bezier(.3,1.8,.5,1)}
+.pxn:hover img,.pxn:active img{translate:0 -4px}
+.pxn img:nth-child(2){transition-delay:.03s}.pxn img:nth-child(3){transition-delay:.06s}.pxn img:nth-child(4){transition-delay:.09s}.pxn img:nth-child(5){transition-delay:.12s}
+@media (prefers-reduced-motion: reduce){.pxn img{transition:none}}
+@media (prefers-reduced-motion: reduce){.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover{transition:none}}
 .bead:hover{transform:none!important}
 .m-sheet{animation:up .45s cubic-bezier(.3,1.1,.5,1)}@keyframes up{from{transform:translateY(200px) scale(.5);opacity:0}}
 .m-cover{transform-origin:left center;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .8s}
@@ -165,7 +167,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <img class="stk" src="assets/86d9fcf229441e3b5858434744086619.webp" alt="" style="position:absolute;left:236px;top:706px;width:44px;height:auto;transform:rotate(12deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
 <img class="stk" src="assets/7f1d6df7e090231a49c6cbd3d489299b.webp" alt="" style="position:absolute;left:266px;top:640px;width:60px;height:auto;transform:rotate(-7deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
 <div class="navin" style="position:absolute;left:20px;right:20px;top:14px;height:36px;display:flex;align-items:center;justify-content:space-between">
-<span class="pxn" role="img" aria-label="Ellie Feng"><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="--f:#E2B9EB;--s:#B784C6">L</span><span style="--f:#FFE38A;--s:#D9B04A">L</span><span style="--f:#A9DBD1;--s:#6FB3A4">I</span><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="width:8px"></span><span style="--f:#B9D7F5;--s:#7FA9D6">F</span><span style="--f:#FFD0A8;--s:#E09A66">E</span><span style="--f:#C9E6A6;--s:#90BD68">N</span><span style="--f:#E2B9EB;--s:#B784C6">G</span></span>
+<a class="pxn" href="#top" aria-label="Ellie Feng, back to the top"><img src="assets/3314adb0b2a318051d69f56bc9d5278e.png" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-6deg)"><img src="assets/a8cdd67766a78906da0a21204f7c8145.png" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(4deg)"><img src="assets/fcd763e2033b760f5652a9e313200729.png" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(-3deg)"><img src="assets/7eff90b4385432044a441f60c95b0a9d.png" alt="" style="width:calc(45*var(--n));height:calc(95.6*var(--n));transform:rotate(7deg)"><img src="assets/bed24b8aaf68f0ce4e777f12ea232c4a.png" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-4deg)"></a>
 <div style="display:flex;align-items:center;gap:6px;font-weight:500">
 <a class="jelly j-lilac sm" href="#about"><span>about</span></a>
 <a class="jelly j-pink sm" href="#projects"><span>projects</span></a>
@@ -210,7 +212,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <p class="beadline" role="img" aria-label="hello world" style="margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:auto"><span style="display:inline-flex;align-items:center"><img class="bead" src="assets/b3c77ba7d6247c00835d50d7d9c085ab.png" alt="" style="width:26px;height:auto;transform:rotate(-5deg);animation-delay:1.00s,1.90s"><img class="bead" src="assets/0800d8024af2dace5eeaec5e105299dc.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(4deg);animation-delay:1.06s,2.06s"><img class="bead" src="assets/c947e95b7846652b04ba7d0d2144b877.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-3deg);animation-delay:1.12s,2.22s"><img class="bead" src="assets/205e34b5662c54f3d855092f929df6e4.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(6deg);animation-delay:1.18s,2.38s"><img class="bead" src="assets/32731319eddbab7d0ec688010bbba205.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-4deg);animation-delay:1.24s,2.54s"></span><span style="display:inline-flex;align-items:center"><img class="bead" src="assets/4580e19ee69054c6a0cbdc8c8f90e7ca.png" alt="" style="width:26px;height:auto;transform:rotate(5deg);animation-delay:1.30s,2.70s"><img class="bead" src="assets/a13afb3a20e519b8560cedf6418eb050.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-6deg);animation-delay:1.36s,2.86s"><img class="bead" src="assets/3c82b285075668b8a3d153cb6a5847ba.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(3deg);animation-delay:1.42s,3.02s"><img class="bead" src="assets/2ec5e8d462f1fbe61d982b23605223c2.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(-2deg);animation-delay:1.48s,3.18s"><img class="bead" src="assets/e4b7329c26d31495ed13abf8b8810acf.png" alt="" style="width:26px;height:auto;margin-left:-2px;transform:rotate(4deg);animation-delay:1.54s,3.34s"></span></p>
 </div>
 </div>
-<div style="margin:0 20px;border-top:1px dashed #CFC6B6;border-bottom:1px dashed #CFC6B6;padding:18px 0 20px;font-size:13px;display:flex;flex-direction:column;gap:18px">
+<div style="margin:0 20px;border-top:1px dashed #B0A591;border-bottom:1px dashed #B0A591;padding:18px 0 20px;font-size:13px;display:flex;flex-direction:column;gap:18px">
 <div>
 <div style="font-size:10px;color:#6E675C;letter-spacing:1.5px">WHERE I'M AT</div>
 <div style="display:grid;grid-template-columns:104px auto;grid-auto-rows:28px;align-items:center;margin-top:6px"><span style="color:#6E675C">2026 – current</span><span>platform engineer intern @ suncorp</span><span style="color:#6E675C">2026 – current</span><span>treasurer @ uqlit</span><span style="color:#6E675C">2025 – current</span><span>freelance design @ studio_17</span></div>
@@ -258,33 +260,33 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <img src="assets/619dd4dfdaa5442fb3dc64e4a14fe38a.png" alt="" style="position:absolute;left:262px;top:0px;width:72px;height:20px;object-fit:cover;opacity:.88;transform:rotate(-3deg);clip-path:polygon(3% 0,97% 0,100% 18%,96% 34%,100% 50%,96% 66%,100% 82%,97% 100%,3% 100%,0 82%,4% 66%,0 50%,4% 34%,0 18%)">
 </div>
 </div>
-<section id="projects" style="position:relative;padding:40px 20px 0;margin-top:30px;border-top:1px dashed #CFC6B6"><div style="container-type:inline-size">
+<section id="projects" style="position:relative;padding:40px 20px 0;margin-top:30px;border-top:1px dashed #B0A591"><div style="container-type:inline-size">
 <div class="rv">
 <h2 aria-label="projects" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap"><span aria-hidden="true" style="display:inline-flex;align-items:center"><img class="bead" src="assets/73d5828eab02ce5995447b13bdd1cc97.png" alt="" style="width:38px;height:auto;transform:rotate(-6deg)"><img class="bead" src="assets/3c82b285075668b8a3d153cb6a5847ba.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="assets/a13afb3a20e519b8560cedf6418eb050.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="assets/4190714fa1452cd6ef7c66a2371c1b48.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(7deg)"><img class="bead" src="assets/1cf379d3e4b2c0b285f89acc9d44b892.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(-5deg)"><img class="bead" src="assets/198de643ae3a665a16f2ce523ef37e03.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(3deg)"><img class="bead" src="assets/dbab89b576d4583585c98f43bfd34e60.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(-7deg)"><img class="bead" src="assets/31d9e31d4d3d2b3accef4ca2bc77a26f.png" alt="" style="width:38px;height:auto;margin-left:-2px;transform:rotate(5deg)"></span></h2>
 <p style="margin:12px 0 0;font-size:15px;line-height:1.5;color:#6E675C">pick one to see how i made it, or <a href="/ipod/" style="font-weight:600;color:#24201C;text-underline-offset:3px">play the ipod</a> if you have time.</p>
 </div>
-<article class="rv" style="margin-top:32px;border-top:1px dashed #CFC6B6;padding-top:44px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+<article class="rv" style="margin-top:32px;border-top:1px dashed #B0A591;padding-top:44px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="assets/07f8aa399a35e940af11525487c6fd5a.jpg" alt="the uqlit home page: a desktop window that says a place to belong in tech, with an icon dock along the bottom" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(-1deg)"><img src="assets/4c9689c0df35876f0fc6aaf19af09fb3.png" alt="" style="position:absolute;left:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(-6deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">uqlit</h3>
 <p style="margin:10px 0 0;font-size:15px;color:#6E675C">design, build + deploy, 2026</p>
 <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#3A3631;text-wrap:pretty">uqlit is a supportive community for women in tech at the university of queensland, where you find your first mentors, your confidence and your closest friends.</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-pink big" href="/uqlit/"><span>read the case study</span></a><a href="https://uqlit.com/" style="font-size:15px;text-underline-offset:3px" target="_blank" rel="noopener">uqlit.com ↗</a></div>
-</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #CFC6B6;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #B0A591;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="assets/fb5f294607c339fc2adde21cfe404495.jpg" alt="the hyphae home page: founders around a dinner table under a small tree, with the words hyphae space" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(0.8deg)"><img src="assets/619dd4dfdaa5442fb3dc64e4a14fe38a.png" alt="" style="position:absolute;right:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(5deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">hyphae</h3>
 <p style="margin:10px 0 0;font-size:15px;color:#6E675C">design consulting, 2026</p>
 <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#3A3631;text-wrap:pretty">a rebrand for a founder community in queensland, to match what the community has turned into.</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-lilac big" href="/hyphae/"><span>read the case study</span></a><a href="https://www.hyphae.space/home" style="font-size:15px;text-underline-offset:3px" target="_blank" rel="noopener">hyphae.space ↗</a></div>
-</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #CFC6B6;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #B0A591;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="assets/7739826d717a7e9b2e6d75630b54def8.jpg" alt="the hope by hand home page: hope, made by hand, beside taped photos of volunteers and pipe cleaner flowers" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(-0.7deg)"><img src="assets/4c9689c0df35876f0fc6aaf19af09fb3.png" alt="" style="position:absolute;left:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(-4deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">hope by hand</h3>
 <p style="margin:10px 0 0;font-size:15px;color:#6E675C">design + build, 2026</p>
 <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#3A3631;text-wrap:pretty">a website for a charity that makes flowers by hand for children with cancer.</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-blue big" href="/hope-by-hand/"><span>read the case study</span></a><a href="https://hopebyhandcharity.org/" style="font-size:15px;text-underline-offset:3px" target="_blank" rel="noopener">hopebyhandcharity.org ↗</a></div>
-</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #CFC6B6;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #B0A591;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="assets/d514378ad54b897573ce36b19e726979.jpg" alt="the main page: the jelly letters ellie and hello world in beads, surrounded by photos, stickers and handwriting" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(0.9deg)"><img src="assets/619dd4dfdaa5442fb3dc64e4a14fe38a.png" alt="" style="position:absolute;right:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(5deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">this website</h3>
@@ -294,10 +296,9 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 </div></article>
 </div></section>
 <div style="height:26px"></div>
-<div id="contact" class="rv" style="position:relative;margin:30px 20px 0;border-top:1px dashed #CFC6B6;padding-top:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:15px">
+<div id="contact" class="rv" style="position:relative;margin:30px 20px 0;border-top:1px dashed #B0A591;padding-top:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:15px">
 <div style="display:flex;gap:22px"><a href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener">linkedin</a><a href="https://letterboxd.com/elliefeng1658/" target="_blank" rel="noopener">letterboxd</a><a href="https://www.goodreads.com/user/show/169577206-ellie-feng" target="_blank" rel="noopener">goodreads</a></div>
-<div style="border-top:1px dashed #CFC6B6;margin-top:8px;padding-top:10px;font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;max-width:300px">do it for the little girls who dream big. aim for the stars, always.</div>
-<div style="font-size:12px;color:#6E675C">© ellie feng 2026</div>
+<div style="margin-top:6px;font-size:12px;color:#6E675C">© ellie feng 2026</div>
 <img class="stk" src="assets/600872119f7852925c6efdcd71f70e85.webp" alt="" style="position:absolute;left:6px;top:4px;width:38px;height:auto;transform:rotate(10deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
 </div>
 <div style="position:relative;height:150px;margin-top:4px;overflow:hidden">
@@ -320,6 +321,31 @@ class Component extends DCLogic {
 }
 
 if (innerWidth >= 700) location.replace('./' + location.hash);
+// The phone and desktop versions are separate pages. When the window is resized
+// past 700px, go to the other one, at the same section of the page.
+function swapAt(other, phone) {
+  const fits = () => matchMedia('(min-width:700px)').matches !== phone;
+  let at = '', timer;
+  addEventListener('scroll', () => {
+    if (!fits()) return;  // mid-resize: keep the section from before
+    const S = document.scrollingElement;
+    at = '';
+    for (const id of ['about', 'projects', 'contact']) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < innerHeight * 0.4) at = '#' + id;
+    }
+    if (at && document.getElementById('contact') && S.scrollTop + innerHeight > S.scrollHeight - 4) at = '#contact';
+  }, { passive: true });
+  addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      // a phone turned on its side stays on the phone page
+      if (fits() || (phone && Math.min(screen.width, screen.height) < 500)) return;
+      location.replace(other + at);
+    }, 150);
+  });
+}
+swapAt('./', true);
 const app = document.getElementById('app');
 mount(Component, document.getElementById('tpl'), app);
 function fit() { app.style.zoom = document.documentElement.clientWidth / 390; }
@@ -332,6 +358,47 @@ function toHash() {
 }
 toHash();
 addEventListener('load', toHash, { once: true });
+// Links to a section of the same page scroll there, so you can see it's all one
+// page. Touching, scrolling or pressing a key takes over straight away.
+addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const top = a.hash === '#top';  // my name in the corner
+  const el = top ? document.body : document.getElementById(a.hash.slice(1));
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  const to = top ? '' : a.hash;
+  if (location.hash !== to) history.pushState(null, '', to || location.pathname + location.search);
+  // the section itself is already in place by the time we get there
+  if (el.matches('.rv')) { el.style.transition = 'none'; el.classList.add('in'); }
+  // the nav sits at the top already, so the letters hop to show the click landed
+  if (top) a.querySelectorAll('img').forEach((l, i) => l.animate(
+    [{ translate: '0 0' }, { translate: '0 -9px', offset: 0.35 }, { translate: '0 2px', offset: 0.7 }, { translate: '0 0' }],
+    { duration: 480, delay: i * 60, easing: 'ease-out' }));
+  const keys = a.matches(':focus-visible');  // reached with the keyboard, not a mouse or a tap
+  const S = document.scrollingElement, from = S.scrollTop;
+  const goal = () => top ? 0 : Math.max(0, Math.min(S.scrollTop + el.getBoundingClientRect().top, S.scrollHeight - innerHeight));
+  const time = Math.max(600, Math.min(1200, 500 + Math.abs(goal() - from) * 0.3));
+  const ways = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  let start, stopped = false;
+  const stop = () => { stopped = true; ways.forEach(w => removeEventListener(w, stop)); };
+  ways.forEach(w => addEventListener(w, stop, { passive: true }));
+  const step = now => {
+    if (stopped) return;
+    start ??= now;
+    const t = Math.min(1, (now - start) / time);
+    const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+    scrollTo(0, from + (goal() - from) * k);
+    if (t < 1) return requestAnimationFrame(step);
+    stop();
+    // keyboard and screen reader users carry on from the section. a mouse click
+    // doesn't move the focus: Firefox can draw a text cursor wherever it goes
+    if (top || !keys) return;
+    if (!el.hasAttribute('tabindex')) { el.tabIndex = -1; el.style.outline = 'none'; }
+    el.focus({ preventScroll: true });
+  };
+  requestAnimationFrame(step);
+});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const room = app.querySelector('[data-room]');
   room.classList.add('rv-on');
