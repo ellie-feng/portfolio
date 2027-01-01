@@ -116,11 +116,13 @@ h1 .bead:nth-child(8){animation-delay:0.95s}
 .tray{transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .3s}
 .knob{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .pop2{animation:pop .4s cubic-bezier(.3,1.3,.5,1)}@keyframes pop{from{transform:translateY(30px) scale(.9);opacity:0}}
-.pxn{font-family:'Jersey 10',sans-serif;font-size:27px;line-height:1;letter-spacing:.5px;display:flex;align-items:flex-end;cursor:default;-webkit-tap-highlight-color:transparent}
-.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.2px var(--s);text-shadow:0 1.5px 0 var(--s);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.pxn:hover span,.pxn:active span{transform:translateY(-4px)}
-.pxn span:nth-child(2){transition-delay:0.03s}.pxn span:nth-child(3){transition-delay:0.06s}.pxn span:nth-child(4){transition-delay:0.09s}.pxn span:nth-child(5){transition-delay:0.12s}.pxn span:nth-child(6){transition-delay:0.15s}.pxn span:nth-child(7){transition-delay:0.18s}.pxn span:nth-child(8){transition-delay:0.21s}.pxn span:nth-child(9){transition-delay:0.24s}.pxn span:nth-child(10){transition-delay:0.27s}
-@media (prefers-reduced-motion: reduce){.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover,.pxn span{transition:none}}
+.pxn{--n:.175px;display:inline-flex;align-items:flex-end;gap:calc(4*var(--n));text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pxn{position:relative}.pxn::before{content:'';position:absolute;inset:-12px}
+.pxn img{display:block;flex:none;transition:translate .35s cubic-bezier(.3,1.8,.5,1)}
+.pxn:hover img,.pxn:active img{translate:0 -4px}
+.pxn img:nth-child(2){transition-delay:.03s}.pxn img:nth-child(3){transition-delay:.06s}.pxn img:nth-child(4){transition-delay:.09s}.pxn img:nth-child(5){transition-delay:.12s}
+@media (prefers-reduced-motion: reduce){.pxn img{transition:none}}
+@media (prefers-reduced-motion: reduce){.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover{transition:none}}
 .bead:hover{transform:none!important}
 .m-sheet{animation:up .45s cubic-bezier(.3,1.1,.5,1)}@keyframes up{from{transform:translateY(200px) scale(.5);opacity:0}}
 .m-cover{transform-origin:left center;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .8s}
@@ -145,7 +147,7 @@ h1 .bead:nth-child(8){animation-delay:0.95s}
 <template id="tpl">
 <div data-room style="width:390px;position:relative;overflow:hidden;overflow:clip;font-family:'Instrument Sans',sans-serif;color:#24201C;background-color:#F6F2EA;background-image:radial-gradient(rgba(70,60,50,.13) 1px,transparent 1.4px);background-size:20px 20px">
 <div class="navin" style="position:absolute;z-index:5;left:20px;right:20px;top:14px;height:36px;display:flex;align-items:center;justify-content:space-between">
-<a href="/" class="pxn" style="text-decoration:none" aria-label="Ellie Feng"><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="--f:#E2B9EB;--s:#B784C6">L</span><span style="--f:#FFE38A;--s:#D9B04A">L</span><span style="--f:#A9DBD1;--s:#6FB3A4">I</span><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="width:8px"></span><span style="--f:#B9D7F5;--s:#7FA9D6">F</span><span style="--f:#FFD0A8;--s:#E09A66">E</span><span style="--f:#C9E6A6;--s:#90BD68">N</span><span style="--f:#E2B9EB;--s:#B784C6">G</span></a>
+<a href="/" class="pxn" aria-label="Ellie Feng"><img src="/assets/3314adb0b2a318051d69f56bc9d5278e.png" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-6deg)"><img src="/assets/a8cdd67766a78906da0a21204f7c8145.png" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(4deg)"><img src="/assets/fcd763e2033b760f5652a9e313200729.png" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(-3deg)"><img src="/assets/7eff90b4385432044a441f60c95b0a9d.png" alt="" style="width:calc(45*var(--n));height:calc(95.6*var(--n));transform:rotate(7deg)"><img src="/assets/bed24b8aaf68f0ce4e777f12ea232c4a.png" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-4deg)"></a>
 <div style="display:flex;align-items:center;gap:6px;font-weight:500">
 <a class="jelly j-lilac sm" href="/#about"><span>about</span></a>
 <a class="jelly j-pink sm" href="/#projects"><span>projects</span></a>
@@ -207,6 +209,15 @@ h1 .bead:nth-child(8){animation-delay:0.95s}
 <a href="{{ipUrl}}" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;font-size:14px;color:#24201C">visit {{ipHost}} ↗</a>
 <div style="margin-top:10px;font-size:11px;color:#9A917F">tap the centre button to open the site</div>
 </div>
+</div>
+<div id="contact" class="rv" style="position:relative;margin:30px 20px 0;border-top:1px dashed #B0A591;padding-top:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:15px">
+<div style="display:flex;gap:22px"><a href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener">linkedin</a><a href="https://letterboxd.com/elliefeng1658/" target="_blank" rel="noopener">letterboxd</a><a href="https://www.goodreads.com/user/show/169577206-ellie-feng" target="_blank" rel="noopener">goodreads</a></div>
+<div style="margin-top:6px;font-size:12px;color:#6E675C">© ellie feng 2026</div>
+<img class="stk" src="/assets/600872119f7852925c6efdcd71f70e85.webp" alt="" style="position:absolute;left:6px;top:4px;width:38px;height:auto;transform:rotate(10deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
+</div>
+<div style="position:relative;height:150px;margin-top:4px;overflow:hidden">
+<img class="stk" src="/assets/96e8b414b10f16d129374323df171593.webp" alt="" style="position:absolute;left:296px;top:2px;width:70px;height:auto;transform:rotate(8deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.22))">
+<img src="/assets/313a8a53e0643ffb79ccd68c6b51488f.webp" alt="Ellie's desk: an e-ink reader, a Nokia phone, a keyboard, a Fujifilm camera, a fountain pen, a trackball mouse and in-ear monitors" style="position:absolute;left:0;bottom:0;width:390px;height:auto;display:block;pointer-events:none">
 </div>
 </div>
 </template>
@@ -333,6 +344,31 @@ class Component extends DCLogic {
 
 const app = document.getElementById('app');
 mount(Component, document.getElementById('tpl'), app);
+// The phone and desktop versions are separate pages. When the window is resized
+// past 700px, go to the other one, at the same section of the page.
+function swapAt(other, phone) {
+  const fits = () => matchMedia('(min-width:700px)').matches !== phone;
+  let at = '', timer;
+  addEventListener('scroll', () => {
+    if (!fits()) return;  // mid-resize: keep the section from before
+    const S = document.scrollingElement;
+    at = '';
+    for (const id of ['about', 'projects', 'contact']) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < innerHeight * 0.4) at = '#' + id;
+    }
+    if (at && document.getElementById('contact') && S.scrollTop + innerHeight > S.scrollHeight - 4) at = '#contact';
+  }, { passive: true });
+  addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      // a phone turned on its side stays on the phone page
+      if (fits() || (phone && Math.min(screen.width, screen.height) < 500)) return;
+      location.replace(other + at);
+    }, 150);
+  });
+}
+swapAt('/dvds/', true);
 if (innerWidth >= 700) location.replace('/dvds/');
 function fit() { app.style.zoom = document.documentElement.clientWidth / 390; }
 fit();

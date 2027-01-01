@@ -17,10 +17,12 @@ a{color:#24201C}a:hover{color:#A64563}
 .bead{filter:drop-shadow(0 5px 4px rgba(70,45,20,.3));transition:transform .35s cubic-bezier(.3,1.6,.5,1);will-change:transform}
 .bead:not(.jl):hover{transform:translateY(-10px) rotate(16deg)!important}
 .jl{cursor:pointer}
-.pxn{font-family:'Jersey 10',sans-serif;font-size:38px;line-height:1;letter-spacing:1px;display:flex;align-items:flex-end;cursor:default}
-.pxn span{display:inline-block;color:var(--f);-webkit-text-stroke:1.5px var(--s);text-shadow:0 2px 0 var(--s);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.pxn:hover span{transform:translateY(-5px)}
-.pxn span:nth-child(2){transition-delay:0.03s}.pxn span:nth-child(3){transition-delay:0.06s}.pxn span:nth-child(4){transition-delay:0.09s}.pxn span:nth-child(5){transition-delay:0.12s}.pxn span:nth-child(6){transition-delay:0.15s}.pxn span:nth-child(7){transition-delay:0.18s}.pxn span:nth-child(8){transition-delay:0.21s}.pxn span:nth-child(9){transition-delay:0.24s}.pxn span:nth-child(10){transition-delay:0.27s}
+.pxn{--n:.244px;display:inline-flex;align-items:flex-end;gap:calc(4*var(--n));text-decoration:none;-webkit-tap-highlight-color:transparent}
+.pxn{position:relative}.pxn::before{content:'';position:absolute;inset:-12px}
+.pxn img{display:block;flex:none;transition:translate .35s cubic-bezier(.3,1.8,.5,1)}
+.pxn:hover img,.pxn:active img{translate:0 -4px}
+.pxn img:nth-child(2){transition-delay:.03s}.pxn img:nth-child(3){transition-delay:.06s}.pxn img:nth-child(4){transition-delay:.09s}.pxn img:nth-child(5){transition-delay:.12s}
+@media (prefers-reduced-motion: reduce){.pxn img{transition:none}}
 .bx{animation:bx 6.2s linear infinite alternate}.by{animation:by 4.1s linear infinite alternate}
 @keyframes bx{from{transform:translateX(0)}to{transform:translateX(524px)}}
 @keyframes by{from{transform:translateY(0)}to{transform:translateY(255px)}}
@@ -129,7 +131,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 /* the pull cord drops in, then sways a little */
 .cord{transform-origin:50% 0;animation:cordin 1s cubic-bezier(.3,1.35,.5,1) backwards,sway 5s ease-in-out 1s infinite alternate}
 @keyframes cordin{from{transform:translateY(-100%)}}@keyframes sway{from{rotate:-.45deg}to{rotate:.45deg}}
-@media (prefers-reduced-motion: reduce){.cord{animation:none}.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover,.pxn span{transition:none}}
+@media (prefers-reduced-motion: reduce){.cord{animation:none}.hero>*,.hero>.inforow,.navin,h1 .bead,.sub>span:first-child,.sub .bead,.beadline .bead{animation:none}.bx,.by,.blink,.pwr,.case,.mq,.pop2,.gl::after,.grip span.bar{animation:none}.proj,.tray,.knob,.Lb,.Lm,.Lf,.bead,.cover{transition:none}}
 .big{font-size:16px!important;padding:12px 24px!important}
 </style>
 </helmet>
@@ -150,7 +152,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <img class="stk" src="/_blob/bd00876ad1f92aca3ed3c7963ad28eb1" alt="" style="position:absolute;left:438px;top:322px;width:52px;height:auto;transform:rotate(-10deg);pointer-events:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.22))">
 
 <div class="navin" style="position:absolute;left:160px;right:160px;top:20px;height:44px;display:flex;align-items:center;justify-content:space-between">
-<span class="pxn" role="img" aria-label="Ellie Feng"><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="--f:#E2B9EB;--s:#B784C6">L</span><span style="--f:#FFE38A;--s:#D9B04A">L</span><span style="--f:#A9DBD1;--s:#6FB3A4">I</span><span style="--f:#FFC0E5;--s:#E58BB8">E</span><span style="width:12px"></span><span style="--f:#B9D7F5;--s:#7FA9D6">F</span><span style="--f:#FFD0A8;--s:#E09A66">E</span><span style="--f:#C9E6A6;--s:#90BD68">N</span><span style="--f:#E2B9EB;--s:#B784C6">G</span></span>
+<a class="pxn" href="#top" aria-label="Ellie Feng, back to the top"><img src="/_blob/3314adb0b2a318051d69f56bc9d5278e" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-6deg)"><img src="/_blob/a8cdd67766a78906da0a21204f7c8145" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(4deg)"><img src="/_blob/fcd763e2033b760f5652a9e313200729" alt="" style="width:calc(52*var(--n));height:calc(98.4*var(--n));transform:rotate(-3deg)"><img src="/_blob/7eff90b4385432044a441f60c95b0a9d" alt="" style="width:calc(45*var(--n));height:calc(95.6*var(--n));transform:rotate(7deg)"><img src="/_blob/bed24b8aaf68f0ce4e777f12ea232c4a" alt="" style="width:calc(88*var(--n));height:calc(85.2*var(--n));transform:rotate(-4deg)"></a>
 <div style="display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500">
 <a class="jelly j-lilac" href="#about"><span>about</span></a>
 <a class="jelly j-pink" href="#projects"><span>projects</span></a>
@@ -191,7 +193,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 </div>
 
 <!-- where i'm at · find me · skills -->
-<div class="inforow" style="position:absolute;left:160px;right:160px;top:886px;transform:translateY(-100%);display:flex;justify-content:space-between;gap:40px;border-top:1px dashed #CFC6B6;border-bottom:1px dashed #CFC6B6;padding:20px 0;font-size:15px">
+<div class="inforow" style="position:absolute;left:160px;right:160px;top:886px;transform:translateY(-100%);display:flex;justify-content:space-between;gap:40px;border-top:1px dashed #B0A591;border-bottom:1px dashed #B0A591;padding:20px 0;font-size:15px">
 <div style="flex:none">
 <div style="font-size:11px;color:#6E675C;letter-spacing:1.5px">WHERE I'M AT</div>
 <div style="display:grid;grid-template-columns:120px auto;grid-auto-rows:34px;align-items:center;margin-top:8px"><span style="color:#6E675C">2026 – current</span><span>platform engineer intern @ suncorp</span><span style="color:#6E675C">2026 – current</span><span>treasurer @ uqlit</span><span style="color:#6E675C">2025 – current</span><span>freelance design @ studio_17</span></div>
@@ -238,7 +240,7 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 </div>
 
 <!-- ============ about: straight after the title page ============ -->
-<div id="about" style="position:absolute;left:160px;right:160px;top:900px;padding:40px 0;border-bottom:1px dashed #CFC6B6">
+<div id="about" style="position:absolute;left:160px;right:160px;top:900px;padding:40px 0;border-bottom:1px dashed #B0A591">
 <div style="display:flex;gap:40px;align-items:center">
 <div class="rv" style="flex:1 1 0;min-width:0">
 <h2 aria-label="hi, i'm ellie" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:42px;line-height:1;display:flex;align-items:flex-end;gap:12px"><span aria-hidden="true" style="padding-bottom:3px">hi, i'm</span><span aria-hidden="true" style="display:inline-flex;align-items:center;padding-bottom:9px"><img class="bead" src="/_blob/1cf379d3e4b2c0b285f89acc9d44b892" alt="" style="width:46px;height:auto;transform:rotate(-5deg)"><img class="bead" src="/_blob/86dcde1a8f0b3f7054b5a64452dd6cde" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/_blob/205e34b5662c54f3d855092f929df6e4" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/_blob/cd7ba39136caa03cec15571010fbea37" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(6deg)"><img class="bead" src="/_blob/8576985d3fbd1d331f690f43d9ab22de" alt="" style="width:46px;height:auto;margin-left:-2px;transform:rotate(-4deg)"></span></h2>
@@ -261,28 +263,28 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <h2 aria-label="projects" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap"><span aria-hidden="true" style="display:inline-flex;align-items:center"><img class="bead" src="/_blob/73d5828eab02ce5995447b13bdd1cc97" alt="" style="width:50px;height:auto;transform:rotate(-6deg)"><img class="bead" src="/_blob/3c82b285075668b8a3d153cb6a5847ba" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(4deg)"><img class="bead" src="/_blob/a13afb3a20e519b8560cedf6418eb050" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-3deg)"><img class="bead" src="/_blob/4190714fa1452cd6ef7c66a2371c1b48" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(7deg)"><img class="bead" src="/_blob/1cf379d3e4b2c0b285f89acc9d44b892" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-5deg)"><img class="bead" src="/_blob/198de643ae3a665a16f2ce523ef37e03" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(3deg)"><img class="bead" src="/_blob/dbab89b576d4583585c98f43bfd34e60" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(-7deg)"><img class="bead" src="/_blob/31d9e31d4d3d2b3accef4ca2bc77a26f" alt="" style="width:50px;height:auto;margin-left:-2px;transform:rotate(5deg)"></span></h2>
 <p style="margin:12px 0 0;font-size:16px;line-height:1.5;color:#6E675C">pick one to see how i made it, or <a href="/dvds/" style="font-weight:600;color:#24201C;text-underline-offset:3px">play the dvds</a> if you have time.</p>
 </div>
-<article class="rv" style="margin-top:40px;border-top:1px dashed #CFC6B6;padding-top:44px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+<article class="rv" style="margin-top:40px;border-top:1px dashed #B0A591;padding-top:44px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="/_blob/07f8aa399a35e940af11525487c6fd5a" alt="the uqlit home page: a desktop window that says a place to belong in tech, with an icon dock along the bottom" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(-1deg)"><img src="/_blob/4c9689c0df35876f0fc6aaf19af09fb3" alt="" style="position:absolute;left:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(-6deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">uqlit</h3>
 <p style="margin:10px 0 0;font-size:15px;color:#6E675C">design, build + deploy, 2026</p>
 <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#3A3631;text-wrap:pretty">uqlit is a supportive community for women in tech at the university of queensland, where you find your first mentors, your confidence and your closest friends.</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-pink big" href="/uqlit/"><span>read the case study</span></a><a href="https://uqlit.com/" style="font-size:15px;text-underline-offset:3px" target="_blank" rel="noopener">uqlit.com ↗</a></div>
-</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #CFC6B6;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #B0A591;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="/_blob/fb5f294607c339fc2adde21cfe404495" alt="the hyphae home page: founders around a dinner table under a small tree, with the words hyphae space" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(0.8deg)"><img src="/_blob/619dd4dfdaa5442fb3dc64e4a14fe38a" alt="" style="position:absolute;right:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(5deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">hyphae</h3>
 <p style="margin:10px 0 0;font-size:15px;color:#6E675C">design consulting, 2026</p>
 <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#3A3631;text-wrap:pretty">a rebrand for a founder community in queensland, to match what the community has turned into.</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-lilac big" href="/hyphae/"><span>read the case study</span></a><a href="https://www.hyphae.space/home" style="font-size:15px;text-underline-offset:3px" target="_blank" rel="noopener">hyphae.space ↗</a></div>
-</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #CFC6B6;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #B0A591;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="/_blob/7739826d717a7e9b2e6d75630b54def8" alt="the hope by hand home page: hope, made by hand, beside taped photos of volunteers and pipe cleaner flowers" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(-0.7deg)"><img src="/_blob/4c9689c0df35876f0fc6aaf19af09fb3" alt="" style="position:absolute;left:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(-4deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">hope by hand</h3>
 <p style="margin:10px 0 0;font-size:15px;color:#6E675C">design + build, 2026</p>
 <p style="margin:16px 0 0;font-size:17px;line-height:1.6;color:#3A3631;text-wrap:pretty">a website for a charity that makes flowers by hand for children with cancer.</p>
 <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center"><a class="jelly j-blue big" href="/hope-by-hand/"><span>read the case study</span></a><a href="https://hopebyhandcharity.org/" style="font-size:15px;text-underline-offset:3px" target="_blank" rel="noopener">hopebyhandcharity.org ↗</a></div>
-</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #CFC6B6;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
+</div></article><article class="rv" style="margin-top:56px;border-top:1px dashed #B0A591;padding-top:56px;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center">
 <div style="flex:1.35 1 min(520px,100%);min-width:0;position:relative;box-sizing:border-box;padding:0 6px"><img src="/_blob/d514378ad54b897573ce36b19e726979" alt="the main page: the jelly letters ellie and hello world in beads, surrounded by photos, stickers and handwriting" style="display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;box-sizing:border-box;border:10px solid #FFFDF8;box-shadow:0 12px 26px rgba(60,40,20,.18);transform:rotate(0.9deg)"><img src="/_blob/619dd4dfdaa5442fb3dc64e4a14fe38a" alt="" style="position:absolute;right:36px;top:-13px;width:100px;height:27px;object-fit:cover;opacity:.9;transform:rotate(5deg)"></div>
 <div style="flex:1 1 min(360px,100%);min-width:0">
 <h3 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,5.6cqw,64px);line-height:1">this website</h3>
@@ -308,12 +310,11 @@ h1 .bead:nth-child(5){animation-delay:0.65s}
 <div style="position:relative;height:254px;margin-top:88px">
 <!-- ============ footer ============ -->
 <div style="position:absolute;left:160px;right:160px;top:0;display:flex;flex-direction:column;gap:44px">
-<div id="contact" class="rv" style="display:flex;gap:32px;align-items:flex-end;justify-content:space-between;border-top:1px dashed #CFC6B6;padding-top:28px">
+<div id="contact" class="rv" style="display:flex;gap:32px;align-items:flex-end;justify-content:space-between;border-top:1px dashed #B0A591;padding-top:28px">
 <div aria-hidden="true" style="flex:0 0 800px;height:150px"></div>
 <div style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;font-size:15px;min-width:260px">
 <a href="https://www.linkedin.com/in/elliebfeng/" target="_blank" rel="noopener">linkedin</a><a href="https://letterboxd.com/elliefeng1658/" target="_blank" rel="noopener">letterboxd</a><a href="https://www.goodreads.com/user/show/169577206-ellie-feng" target="_blank" rel="noopener">goodreads</a>
-<div style="border-top:1px dashed #CFC6B6;margin-top:8px;padding-top:10px;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;max-width:320px">do it for the little girls who dream big. aim for the stars, always.</div>
-<div style="font-size:12px;color:#6E675C">© ellie feng 2026</div>
+<div style="margin-top:6px;font-size:12px;color:#6E675C">© ellie feng 2026</div>
 </div>
 </div>
 </div>

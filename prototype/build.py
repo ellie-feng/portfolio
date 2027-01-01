@@ -19,6 +19,8 @@ helmet = re.search(r"<helmet>(.*?)</helmet>", src, re.S).group(1)
 markup = re.search(r"</helmet>(.*?)</x-dc>", src, re.S).group(1)
 logic = re.search(r"<script[^>]*data-dc-script[^>]*>(.*?)</script>", src, re.S).group(1)
 
+def part(name):
+    return open(os.path.join(here, "source", name), encoding="utf-8").read()
 ext = {f.split(".")[0]: f for f in os.listdir(os.path.join(here, "assets"))}
 def blob(m):
     i = m.group(1)
@@ -66,6 +68,7 @@ page = f"""<!doctype html>
 import {{ DCLogic, mount }} from './runtime.js';
 {logic}
 if (HAS_MOBILE && innerWidth < 700) location.replace('mobile.html' + location.hash);
+{part('swap.js')}if (HAS_MOBILE) swapAt('mobile.html', false);
 const app = document.getElementById('app');
 mount(Component, document.getElementById('tpl'), app);
 // the mockup is drawn at 1440px wide: scale it to the window
@@ -130,7 +133,7 @@ function toHash() {{
 }}
 toHash();
 addEventListener('load', toHash, {{ once: true }});
-// scroll animations: sections rise in, stickers pop on, as they come into view
+{part('glide.js')}// scroll animations: sections rise in, stickers pop on, as they come into view
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
   const room = app.querySelector('[data-room]');
   room.querySelectorAll('[data-stickers] > img').forEach((el, i) => {{ el.classList.add('rvp'); el.style.setProperty('--rd', (i % 4) * 0.08 + 's'); }});
@@ -178,8 +181,6 @@ def nav(p):
                    rf'<a class="\1" href="/{RESUME}" download="Ellie Feng resume.pdf"><span>resumé</span></a>', p)
     assert n == 1, "expected one contact button in the nav"
     return p
-def part(name):
-    return open(os.path.join(here, "source", name), encoding="utf-8").read()
 def with_intro(p, sizes, extra=""):
     """Add the intro to a title page. sizes: the window widths this page keeps for itself."""
     # the letters are shown twice their size, so they use the bigger, smoother files
@@ -229,6 +230,7 @@ if len(args) > 1:
 import {{ DCLogic, mount }} from './runtime.js';
 {mlogic}
 if (innerWidth >= 700) location.replace('./' + location.hash);
+{part('swap.js')}swapAt('./', true);
 const app = document.getElementById('app');
 mount(Component, document.getElementById('tpl'), app);
 function fit() {{ app.style.zoom = document.documentElement.clientWidth / 390; }}
@@ -241,7 +243,7 @@ function toHash() {{
 }}
 toHash();
 addEventListener('load', toHash, {{ once: true }});
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
+{part('glide.js')}if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {{
   const room = app.querySelector('[data-room]');
   room.classList.add('rv-on');
   const io = new IntersectionObserver(es => es.forEach(e => {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }}), {{ threshold: 0.12 }});
@@ -274,7 +276,8 @@ FITS = {
   const w = document.documentElement.clientWidth;
   app.style.zoom = w >= 1200 ? w / 1440 : 1;
 }""",
-    "dvds": """if (innerWidth < 700) location.replace('/ipod/');
+    "dvds": part("swap.js") + """swapAt('/ipod/', false);
+if (innerWidth < 700) location.replace('/ipod/');
 function fit() {
   // the whole shelf, screen and player stay in view, however short the window
   const w = document.documentElement.clientWidth;
@@ -283,7 +286,8 @@ function fit() {
   app.style.marginLeft = Math.max(0, (w / z - 1440) / 2) + 'px';
   document.body.style.backgroundSize = 22 * z + 'px ' + 22 * z + 'px';
 }""",
-    "ipod": """if (innerWidth >= 700) location.replace('/dvds/');
+    "ipod": part("swap.js") + """swapAt('/dvds/', true);
+if (innerWidth >= 700) location.replace('/dvds/');
 function fit() { app.style.zoom = document.documentElement.clientWidth / 390; }""",
 }
 # ---------- the case studies' scroll animations ----------
@@ -346,7 +350,7 @@ mount(Component, document.getElementById('tpl'), app);
 {FITS[kind]}
 fit();
 addEventListener('resize', fit);
-{part("motion-case.js") if kind == "case" else ""}</script>
+{part("glide.js") + part("motion-case.js") if kind == "case" else ""}</script>
 </body>
 </html>
 """
