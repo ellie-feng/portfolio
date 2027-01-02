@@ -267,7 +267,7 @@ PAGES = [
     ("CaseUqlit", "uqlit", "uqlit", "the website for uq ladies in technology, designed and built by ellie feng", "case"),
     ("CaseHyphae", "hyphae", "hyphae", "a rebrand for a founder community in queensland, by ellie feng", "case"),
     ("CaseHope", "hope-by-hand", "hope by hand", "a website for a charity that makes flowers by hand for children with cancer, by ellie feng", "case"),
-    ("CaseSite", "this-website", "this website", "how ellie feng made this portfolio", "case"),
+    ("CaseSite", "my-portfolio", "my portfolio", "how ellie feng made this portfolio", "case"),
     ("Dvds", "dvds", "the dvds", "ellie feng's projects, on dvd", "dvds"),
     ("Ipod", "ipod", "the ipod", "ellie feng's projects, on an ipod", "ipod"),
 ]
@@ -357,3 +357,18 @@ addEventListener('resize', fit);
         os.makedirs(os.path.join(here, folder), exist_ok=True)
         open(os.path.join(here, folder, "index.html"), "w", encoding="utf-8").write(nav(out))
         print(f"wrote prototype/{folder}/index.html")
+
+# the portfolio's case study used to live at /this-website/, so the old address still works
+os.makedirs(os.path.join(here, "this-website"), exist_ok=True)
+open(os.path.join(here, "this-website", "index.html"), "w", encoding="utf-8").write("""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>my portfolio · Ellie Feng</title>
+<link rel="canonical" href="https://elliefeng.xyz/my-portfolio/">
+<script>location.replace('/my-portfolio/' + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=/my-portfolio/">
+</head>
+<body><a href="/my-portfolio/">my portfolio</a></body>
+</html>
+""")
